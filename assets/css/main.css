@@ -74,6 +74,7 @@
   --color-bg-inverse-deep: #021b10;  /* color-bg-inverse-deep */
   --color-text-on-inverse: #ffffff;
   --color-text-on-inverse-muted: #b3c8bd;
+  --color-text-on-dark: #e6f2ea;     /* light text on photos (engagements) */
   --color-border: rgb(0 72 34 / 0.1);
   --color-border-subtle: #e0e6dd;
   --color-border-strong: #aec4b4;
@@ -1306,6 +1307,380 @@ button {
 .service-panel__photo--team img      { object-position: 54% 50%; }
 .service-panel__photo--launchpad img { object-position: 100% 50%; }
 
+/* --- Engagements (Figma "08 Multi-year partnerships"; behaviour from
+   Developer HTML/engagements-section.html) ---
+   Base styles = stacked layout: one full-screen slide per engagement, photo
+   behind, text at the bottom. Used on phones, short windows, with reduced
+   motion and without JavaScript. animations.js adds .is-pinned on larger
+   screens (see "Pinned" below). */
+.cases {
+  /* Registration grid (Figma 1920 × 992: x 80 / 1173 / 1840,
+     y 644 / 881 = 64.9% / 88.8%) */
+  --gx1: var(--gutter);
+  --gx2: 61.1%;
+  --gy1: 64.9%;
+  --gy2: 88.8%;
+  --case-shade:
+    linear-gradient(0deg, rgb(2 27 16 / 0.92) 0%, rgb(2 27 16 / 0.72) 30%, rgb(2 27 16 / 0.18) 62%, rgb(2 27 16 / 0.35) 100%),
+    linear-gradient(90deg, rgb(2 27 16 / 0.55) 0%, rgb(2 27 16 / 0) 45%);
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--viewport-h);
+  overflow-x: clip;
+  background: var(--color-bg-inverse-deep);
+  color: var(--color-lime);
+}
+
+.cases__nav,
+.cases__guides {
+  display: none;
+}
+
+.case {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: var(--viewport-h);
+  overflow: hidden;
+}
+
+.case__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.case__photo,
+.case__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case__photo img {
+  object-fit: cover;
+  object-position: var(--case-pos, 50% 50%);
+}
+
+/* Photo focal points per slide (from the developer file) */
+.case--partnerships { --case-pos: 62% 40%; }
+.case--review       { --case-pos: 24% 40%; }
+.case--engineers    { --case-pos: 80% 40%; }
+.case--migrations   { --case-pos: 72% 35%; }
+
+.case__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--case-shade);
+  pointer-events: none;
+}
+
+.case__body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-4);
+  padding: 0 var(--gutter) clamp(40px, 10vh, 88px);
+}
+
+/* Lime guide line above the text (the grid's top line, stacked version) */
+.case__body::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(173 255 0 / 0.42);
+}
+
+.case__kicker {
+  color: rgb(230 242 234 / 0.7);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.case__title {
+  max-width: 10.5em;
+}
+
+.case__text {
+  max-width: 21.2em;
+}
+
+/* Headline words sit in masks so they can rise into view */
+.case__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.case__word > span {
+  display: inline-block;
+}
+
+/* Stacked: text fades up as each slide arrives (animations.js adds
+   .is-revealing; without it the text is simply visible) */
+.cases.is-revealing .case__body > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.cases.is-revealing .case__body > :nth-child(2) { transition-delay: 0.08s; }
+.cases.is-revealing .case__body > :nth-child(3) { transition-delay: 0.16s; }
+
+.cases.is-revealing .case.is-revealed .case__body > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pinned (>= 768 wide, >= 520 tall, motion allowed; set by animations.js):
+   the stage fills the screen and stays put while the track scrolls past,
+   about 90% of a screen per slide. Slides are stacked on the stage;
+   animations.js opens each new photo from the grid's top line and swaps
+   the headlines as you scroll. */
+.cases.is-pinned .cases__track {
+  height: calc(var(--viewport-h) + 3 * 90vh);
+}
+
+.cases.is-pinned .cases__stage {
+  position: sticky;
+  top: 0;
+  height: var(--viewport-h);
+  overflow: hidden;
+}
+
+.cases.is-pinned .cases__slides,
+.cases.is-pinned .case {
+  position: absolute;
+  inset: 0;
+}
+
+.cases.is-pinned .case {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+}
+
+.cases.is-pinned .case__photo img {
+  will-change: transform;
+}
+
+/* Copy band between the two horizontal guides (Figma "Frame 190":
+   headline 16 in from the first line, text 57 in from the middle line,
+   both bottom-aligned 48 above the lower line) */
+.cases.is-pinned .case__body {
+  position: absolute;
+  top: var(--gy1);
+  bottom: calc(100% - var(--gy2));
+  left: 0;
+  right: 0;
+  grid-template-columns: var(--gx1) calc(var(--gx2) - var(--gx1)) minmax(0, 1fr) var(--gx1);
+  align-items: end;
+  gap: 0;
+  padding: 0 0 calc(48 * var(--px));
+  visibility: hidden;
+}
+
+.cases.is-pinned .case.is-active .case__body {
+  visibility: visible;
+}
+
+.cases.is-pinned .case__body::before,
+.cases.is-pinned .case__kicker {
+  display: none;
+}
+
+.cases.is-pinned .case__title {
+  grid-column: 2;
+  max-width: none;
+  padding-left: calc(16 * var(--px));
+  padding-right: var(--space-6);
+}
+
+.cases.is-pinned .case__text {
+  grid-column: 3;
+  padding-left: calc(57 * var(--px));
+}
+
+/* Top bar: one name per slide, with an underline that fills in lime */
+.cases.is-pinned .cases__nav {
+  position: absolute;
+  z-index: 3;
+  top: clamp(20px, 4.5vh, 48px);
+  left: var(--gx1);
+  right: var(--gx1);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 32px);
+}
+
+.cases__nav-item {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  align-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(230 242 234 / 0.62);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.cases__nav-item span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cases__nav-item i {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(230 242 234 / 0.22);
+}
+
+.cases__nav-item b {
+  position: absolute;
+  inset: 0;
+  background: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.cases__nav-item:first-child b {
+  transform: scaleX(1);
+}
+
+.cases__nav-item:hover {
+  color: var(--color-text-on-dark);
+}
+
+.cases__nav-item[aria-current="true"] {
+  color: var(--color-lime);
+}
+
+.cases__nav-item:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+}
+
+/* Registration grid (Figma: 1px lime lines, 10 × 10 lime squares where
+   they cross). Drawn in by animations.js the first time it is seen. */
+.cases.is-pinned .cases__guides {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
+
+.cases__line {
+  position: absolute;
+  background: var(--color-lime);
+  transition: transform 1.1s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.cases__line--v1,
+.cases__line--v2,
+.cases__line--v3 {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: center bottom;
+}
+
+.cases__line--v1 { left: var(--gx1); transition-delay: 0.1s; }
+.cases__line--v2 { left: var(--gx2); transition-delay: 0.18s; }
+.cases__line--v3 { right: var(--gx1); transition-delay: 0.26s; }
+
+.cases__line--h1,
+.cases__line--h2 {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.cases__line--h1 { top: var(--gy1); }
+.cases__line--h2 { top: var(--gy2); transition-delay: 0.1s; }
+
+.cases__node {
+  position: absolute;
+  width: calc(10 * var(--px));
+  height: calc(10 * var(--px));
+  min-width: 8px;
+  min-height: 8px;
+  background: var(--color-lime);
+  translate: -50% -50%;
+  transition: transform 0.4s cubic-bezier(0.34, 1.9, 0.64, 1);
+}
+
+.cases__node--1 { left: var(--gx1); top: var(--gy1); transition-delay: 0.7s; }
+.cases__node--2 { left: var(--gx2); top: var(--gy1); transition-delay: 0.74s; }
+.cases__node--3 { left: calc(100% - var(--gx1)); top: var(--gy1); transition-delay: 0.78s; }
+.cases__node--4 { left: var(--gx1); top: var(--gy2); transition-delay: 0.82s; }
+.cases__node--5 { left: var(--gx2); top: var(--gy2); transition-delay: 0.86s; }
+.cases__node--6 { left: calc(100% - var(--gx1)); top: var(--gy2); transition-delay: 0.9s; }
+
+/* Before the grid is drawn in */
+.cases.is-pinned:not(.is-drawn) .cases__line--v1,
+.cases.is-pinned:not(.is-drawn) .cases__line--v2,
+.cases.is-pinned:not(.is-drawn) .cases__line--v3 {
+  transform: scaleY(0);
+}
+
+.cases.is-pinned:not(.is-drawn) .cases__line--h1,
+.cases.is-pinned:not(.is-drawn) .cases__line--h2 {
+  transform: scaleX(0);
+}
+
+.cases.is-pinned:not(.is-drawn) .cases__node {
+  transform: scale(0);
+}
+
+/* First headline rises once the grid is drawn (later ones are animated
+   by animations.js while scrolling) */
+.cases.is-pinned .case:first-child .case__word > span {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cases.is-pinned .case:first-child .case__text {
+  transition: opacity 0.6s var(--ease-out) 0.8s, transform 0.6s var(--ease-out) 0.8s;
+}
+
+.cases.is-pinned:not(.is-drawn) .case:first-child .case__word > span {
+  transform: translateY(110%);
+}
+
+.cases.is-pinned:not(.is-drawn) .case:first-child .case__text {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.cases.is-pinned .case:first-child .case__word:nth-child(1) > span { transition-delay: 0.5s; }
+.cases.is-pinned .case:first-child .case__word:nth-child(2) > span { transition-delay: 0.53s; }
+.cases.is-pinned .case:first-child .case__word:nth-child(3) > span { transition-delay: 0.56s; }
+.cases.is-pinned .case:first-child .case__word:nth-child(4) > span { transition-delay: 0.59s; }
+
+/* After the intro, scrolling drives the first slide too: no CSS easing lag */
+.cases.is-settled .case:first-child .case__word > span,
+.cases.is-settled .case:first-child .case__text {
+  transition: none;
+}
+
 /* Without JavaScript: no index, all three services shown in turn */
 .services:not(.is-enhanced) .services__index {
   display: none;
@@ -1673,6 +2048,11 @@ button {
 
   .process-step__desc {
     max-width: none;
+  }
+
+  /* Engagements (pinned on tablets): narrower gap before the body text */
+  .cases.is-pinned .case__text {
+    padding-left: var(--space-6);
   }
 
   /* Services: no pinning; names above, then the chosen service with its

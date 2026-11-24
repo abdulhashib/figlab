@@ -2,6 +2,7 @@
  * animations.js — JavaScript animation setup
  * 1. Client logo marquee
  * 2. Hero architecture diagram
+ * 3. Engagement slides
  */
 
 /* ==========================================================================
@@ -693,4 +694,305 @@
     if (document.hidden) stop();
     else if (booted && !REDUCE) start();
   });
+})();
+
+
+/* ==========================================================================
+   3. Engagement slides
+   Port of Developer HTML/engagements-section.html without GSAP.
+   - Pinned (>= 768 wide, >= 520 tall, motion allowed): the stage is sticky
+     inside a tall track (CSS). Scroll position -> P (0 … slides-1), smoothed
+     like a 0.6 s scrub. render(P) sets every slide's state from P alone, so
+     scrolling back always restores the right state. Each step: headline
+     words slide up and out, the next photo opens from the grid's top line
+     (clip-path) while settling 1.12 -> 1, the new headline rises word by
+     word, the text fades up and the grid nodes pulse. Stops snap to the
+     nearest slide. The top bar fills per slide; click a name or use the
+     arrow keys to jump.
+   - Otherwise (phones, short windows, reduced motion): CSS stacks one
+     full-screen slide per engagement; text fades up as each one arrives
+     (skipped with reduced motion).
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var section = document.querySelector("[data-cases]");
+  if (!section) return;
+  var track = section.querySelector(".cases__track");
+  var stage = section.querySelector(".cases__stage");
+  var lineV1 = section.querySelector(".cases__line--v1");
+  var slides = Array.prototype.slice.call(section.querySelectorAll(".case"));
+  var navItems = Array.prototype.slice.call(section.querySelectorAll(".cases__nav-item"));
+  var nodes = Array.prototype.slice.call(section.querySelectorAll(".cases__node"));
+  var N = slides.length;
+  if (!track || !stage || N < 2) return;
+
+  var parts = slides.map(function (s) {
+    return {
+      media: s.querySelector(".case__media"),
+      img: s.querySelector(".case__photo img"),
+      words: Array.prototype.slice.call(s.querySelectorAll(".case__word > span")),
+      text: s.querySelector(".case__text")
+    };
+  });
+
+  /* Easing (GSAP names from the developer file) */
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  var power2In = function (t) { return t * t * t; };
+  var power2Out = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var power3Out = function (t) { return 1 - Math.pow(1 - t, 4); };
+  var power3InOut = function (t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };
+  var expoOut = function (t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
+
+  var pinnedQuery = window.matchMedia("(min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var pinned = false;
+  var P = 0;        // shown position (smoothed)
+  var target = 0;   // position from the scroll bar
+  var raf = 0;
+  var lastTime = 0;
+  var settled = false;
+  var active = -1;
+
+  // Step timing runs a little faster than the scroll (x1.15) so every
+  // change has finished before the next slide is reached
+  var SPEED = 1.15;
+
+  function percentVar(name, fallback) {
+    var v = parseFloat(getComputedStyle(section).getPropertyValue(name));
+    return isNaN(v) ? fallback : v;
+  }
+
+  function render(pos) {
+    var gy1 = percentVar("--gy1", 63);
+    var stageW = stage.clientWidth || 1;
+    var side = lineV1 ? ((lineV1.getBoundingClientRect().left - stage.getBoundingClientRect().left) / stageW) * 100 : 4.2;
+
+    for (var k = 0; k < N; k++) {
+      var p = parts[k];
+      var tIn = k > 0 ? (pos - (k - 1)) * SPEED : Infinity;   // time inside the step that brings this slide in
+      var tOut = k < N - 1 ? (pos - k) * SPEED : -Infinity;   // time inside the step that takes it out
+
+      // Photo: opens from a zero-height line on the band's top guide
+      if (k > 0) {
+        var c = power3InOut(clamp01((tIn - 0.2) / 0.7));
+        var inv = 1 - c;
+        p.media.style.clipPath = "inset(" + (gy1 * inv).toFixed(3) + "% " + (side * inv).toFixed(3) + "% " +
+          ((100 - gy1) * inv).toFixed(3) + "% " + (side * inv).toFixed(3) + "%)";
+        p.media.style.visibility = c > 0 ? "visible" : "hidden";
+        if (p.img) p.img.style.transform = "scale(" + (1.12 - 0.12 * power2Out(clamp01((tIn - 0.2) / 0.9))).toFixed(4) + ")";
+      }
+
+      // Copy is shown from mid-way through its arrival until mid-way through its exit
+      var shown = (k === 0 || tIn >= 0.45) && (k === N - 1 || tOut < 0.47);
+      slides[k].classList.toggle("is-active", shown);
+
+      // Before the intro has played, CSS animates the first headline
+      if (k === 0 && !settled) continue;
+
+      // Headline words: rise in (expo.out, staggered), slide up out (power2.in)
+      for (var j = 0; j < p.words.length; j++) {
+        var y;
+        var out = power2In(clamp01((tOut - 0.05 - 0.01 * j) / 0.35));
+        if (out > 0) y = -110 * out;
+        else y = k === 0 ? 0 : 110 * (1 - expoOut(clamp01((tIn - 0.5 - 0.025 * j) / 0.5)));
+        p.words[j].style.transform = "translateY(" + y.toFixed(2) + "%)";
+      }
+
+      // Text: fades up in, fades up out
+      if (p.text) {
+        var bin = k === 0 ? 1 : power3Out(clamp01((tIn - 0.65) / 0.4));
+        var bout = power2In(clamp01((tOut - 0.05) / 0.3));
+        p.text.style.opacity = (bin * (1 - bout)).toFixed(3);
+        p.text.style.transform = "translateY(" + (20 * (1 - bin) - 14 * bout).toFixed(2) + "px)";
+      }
+    }
+
+    // Grid nodes pulse once in each step
+    var step = Math.floor(pos);
+    var tt = (pos - step) * SPEED;
+    var pulse = step < N - 1 ? Math.max(0, 1 - Math.abs(tt - 0.57) / 0.12) : 0;
+    nodes.forEach(function (n) { n.style.transform = pulse > 0 ? "scale(" + (1 + 0.9 * pulse).toFixed(3) + ")" : ""; });
+
+    // Top bar: underline fills slide by slide; the nearest slide is current
+    navItems.forEach(function (b, i) {
+      var fill = b.querySelector("b");
+      if (fill) fill.style.transform = "scaleX(" + clamp01(pos - i + 1).toFixed(3) + ")";
+    });
+    var now = Math.min(N - 1, Math.round(pos));
+    if (now !== active) {
+      active = now;
+      navItems.forEach(function (b, i) {
+        if (i === now) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+    }
+  }
+
+  function clearInline() {
+    parts.forEach(function (p) {
+      p.media.style.clipPath = "";
+      p.media.style.visibility = "";
+      if (p.img) p.img.style.transform = "";
+      p.words.forEach(function (w) { w.style.transform = ""; });
+      if (p.text) { p.text.style.opacity = ""; p.text.style.transform = ""; }
+    });
+    nodes.forEach(function (n) { n.style.transform = ""; });
+    navItems.forEach(function (b) { var f = b.querySelector("b"); if (f) f.style.transform = ""; });
+    slides.forEach(function (s) { s.classList.remove("is-active"); });
+  }
+
+  /* Scroll position -> target slide position */
+  function metrics() {
+    var rect = track.getBoundingClientRect();
+    var distance = Math.max(1, track.offsetHeight - stage.offsetHeight);
+    return { rect: rect, distance: distance, top: window.scrollY + rect.top };
+  }
+
+  function readScroll() {
+    var m = metrics();
+    target = clamp01(-m.rect.top / m.distance) * (N - 1);
+  }
+
+  // Smooth towards the scroll position (like GSAP scrub: 0.6). Frames come
+  // from requestAnimationFrame, with a timer as back-up for when the
+  // browser throttles frames (background tabs), so a slide never stays
+  // half-switched.
+  var fallback = 0;
+  var running = false;
+
+  function frame() {
+    cancelAnimationFrame(raf);
+    clearTimeout(fallback);
+    raf = 0;
+    var now = performance.now();
+    var dt = Math.min(0.1, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
+    P += (target - P) * (1 - Math.exp(-dt / 0.18));
+    if (Math.abs(target - P) < 0.0005) P = target;
+    render(P);
+    if (P === target) { running = false; return; }
+    raf = requestAnimationFrame(frame);
+    fallback = setTimeout(frame, 100);
+  }
+
+  function kick() {
+    if (running) return;
+    running = true;
+    lastTime = performance.now();
+    raf = requestAnimationFrame(frame);
+    fallback = setTimeout(frame, 100);
+  }
+
+  /* Snap to the nearest slide when scrolling stops inside the pinned stretch */
+  var snapTimer = 0;
+  var snapping = false;      // a jump (click, key or snap) is in progress
+  var jumpTarget = 0;
+  var jumpTimer = 0;
+  function scheduleSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () {
+      if (!pinned || snapping) return;
+      var m = metrics();
+      if (m.rect.top > 0 || -m.rect.top >= m.distance) return;   // not inside the pinned stretch
+      var nearest = Math.round(target);
+      if (Math.abs(target - nearest) < 0.02) return;
+      goTo(nearest);
+    }, 160);
+  }
+
+  // Jumps run until the page arrives (long smooth scrolls can pause on the
+  // way, which must not count as "scrolling stopped"); 3 s safety limit
+  function goTo(index) {
+    var m = metrics();
+    jumpTarget = Math.round(m.top + (index / (N - 1)) * m.distance + 1);
+    snapping = true;
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(function () { snapping = false; }, 3000);
+    window.scrollTo({ top: jumpTarget, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+
+  function onScroll() {
+    if (!pinned) return;
+    if (snapping && Math.abs(window.scrollY - jumpTarget) < 3) {
+      snapping = false;
+      clearTimeout(jumpTimer);
+    }
+    readScroll();
+    if (!settled && target > 0.02) settle();
+    kick();
+    scheduleSnap();
+  }
+
+  /* Arrival: draw the grid, raise the first headline, then hand over to scroll */
+  function settle() {
+    if (settled) return;
+    section.classList.add("is-drawn");
+    settled = true;
+    section.classList.add("is-settled");
+    render(P);
+  }
+
+  var introObserver = null;
+  function watchIntro() {
+    if (!("IntersectionObserver" in window)) { section.classList.add("is-drawn"); settle(); return; }
+    introObserver = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      introObserver.disconnect();
+      section.classList.add("is-drawn");
+      setTimeout(settle, 1700);
+    }, { rootMargin: "0px 0px -35% 0px" });
+    introObserver.observe(section);
+  }
+
+  /* Stacked: fade each slide's text up as it arrives */
+  var revealObserver = null;
+  function watchReveals() {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+    section.classList.add("is-revealing");
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-revealed"); revealObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -40% 0px" });
+    slides.forEach(function (s) { revealObserver.observe(s); });
+  }
+
+  function applyMode() {
+    pinned = pinnedQuery.matches;
+    section.classList.toggle("is-pinned", pinned);
+    if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+    section.classList.remove("is-revealing");
+    slides.forEach(function (s) { s.classList.remove("is-revealed"); });
+    if (pinned) {
+      if (!settled && !introObserver) watchIntro();
+      readScroll();
+      P = target;
+      render(P);
+    } else {
+      clearInline();
+      watchReveals();
+    }
+  }
+
+  /* Top bar: click a name or use the arrow keys to jump */
+  navItems.forEach(function (b, i) {
+    b.addEventListener("click", function () { goTo(i); });
+  });
+  var nav = section.querySelector(".cases__nav");
+  if (nav) {
+    nav.addEventListener("keydown", function (event) {
+      var d = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+      if (!d) return;
+      event.preventDefault();
+      var next = Math.max(0, Math.min(N - 1, (active < 0 ? 0 : active) + d));
+      navItems[next].focus();
+      goTo(next);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { if (pinned) { readScroll(); P = target; render(P); } });
+  if (pinnedQuery.addEventListener) pinnedQuery.addEventListener("change", applyMode);
+  applyMode();
 })();

@@ -6,8 +6,9 @@ Plain HTML, CSS and vanilla JavaScript: no frameworks, no Node.js, no build step
 
 Built so far: **navigation**, **hero** (including the animated architecture
 diagram), the **client-logo strip**, the **process section** ("From idea
-to software that runs") and the **services section** ("We build software
-that moves businesses forward").
+to software that runs"), the **services section** ("We build software
+that moves businesses forward") and the **engagements section** (four
+full-screen slides starting with "Multi-year product partnerships").
 
 ## What to upload
 
@@ -75,6 +76,15 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Engagements section:** four full-screen slides (Product partnerships,
+  Technical review, Senior engineers, Migrations). On screens at least 768px
+  wide and 520px tall the section pins and scrolling steps through the
+  slides: each new photo opens from the lime grid line and the headline
+  rises word by word; scrolling stops on the nearest slide. The top bar shows
+  progress, and clicking a name (or ←/→) jumps to it. Phones, short windows,
+  reduced motion and no JavaScript get one full-screen slide per engagement
+  with the text at the bottom. Built without GSAP (the developer file used
+  it); everything runs from `assets/js/animations.js`.
 - **Services section:** three services (Fractional CTO, Embedded Product
   Team, Product Launchpad). On desktop the section stays pinned while you
   scroll, and scrolling moves through the three services; clicking a name or
