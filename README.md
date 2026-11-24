@@ -22,7 +22,8 @@ website/                ← upload everything inside this folder
     └── fonts/          Self-hosted web fonts
 ```
 
-You do not need to upload `README.md`, `.gitignore` or the `.git` folder.
+You do not need to upload `README.md`, `CLAUDE.md`, `.gitignore` or the
+`.git` folder.
 
 ## Preview locally
 
@@ -63,6 +64,9 @@ All are free to use under the SIL Open Font License.
 
 - **Navigation:** full menu from 1280px wide. Below that, a menu button opens
   a panel (closes with Escape, by picking a link, or by clicking outside).
+  Let's Talk stays in the header on tablets and moves into the menu on phones.
+- **Buttons:** on hover the arrow box turns green with a lime arrow; pressed,
+  both parts turn green.
 - **AI switch:** turns the AI service in the diagram on and off. It is a
   keyboard-accessible switch (`role="switch"`).
 - **Diagram:** boots in ~2.3 s, then shows live request traffic. Hover a block
@@ -82,15 +86,24 @@ All are free to use under the SIL Open Font License.
 
 ## Layout sizes
 
-The Figma file has a 1920px desktop frame only, so smaller layouts were inferred:
+Breakpoints and type sizes follow the Figma page "03 — Interactions &
+developer handoff":
 
 | Width | Layout |
 |---|---|
-| 1280px and up | Design layout; type and spacing scale down from the 1920 values |
-| 1200–1279px | Same, with the menu button instead of the full navigation |
-| Below 1200px | Hero stacks: text first, diagram below |
-| Below 768px | Smaller text, squarer diagram, logo strip stacks (label above logos) |
-| Down to 320px | No horizontal scrolling |
+| 1280px and up | The 1920 design scaled as a whole (smaller at 1280/1440, larger at 2560/3840) |
+| 768–1279px (tablet) | Menu button + Let's Talk in the header; hero stacks; 32px margins |
+| 320–767px (mobile) | Single column; Let's Talk inside the menu; 20px margins (16px at 320) |
+
+Text sizes come from the handoff page's fluid type table, so they adjust
+smoothly between these widths.
+
+## Building new sections
+
+`CLAUDE.md` lists the rules: shared text-style classes named after the Figma
+styles (`.text-display`, `.text-h2`, `.text-caption` …), color and spacing
+tokens, `.section`, `.section-head`, `.button` and `.tag`. New sections reuse
+these, so font sizes and breakpoints are never redefined per section.
 
 ## Still to do
 

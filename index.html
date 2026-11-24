@@ -26,11 +26,6 @@
         <span class="logo__text" aria-hidden="true">FIGLAB</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
-
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul class="site-nav__list">
           <li><a class="site-nav__link site-nav__link--more" href="#services">Services</a></li>
@@ -41,11 +36,22 @@
           <li><a class="site-nav__link" href="#blog">Blog</a></li>
           <li><a class="site-nav__link" href="#contact">Contact Us</a></li>
         </ul>
+        <!-- Shown inside the menu on mobile only -->
         <a class="button button--primary site-nav__cta" href="#contact">
           <span class="button__label">Let’s Talk</span>
-          <span class="button__icon" aria-hidden="true"><img src="assets/images/icon-arrow.svg" width="22" height="22" alt=""></span>
+          <span class="button__icon" aria-hidden="true"></span>
         </a>
       </nav>
+
+      <a class="button button--primary site-header__cta" href="#contact">
+        <span class="button__label">Let’s Talk</span>
+        <span class="button__icon" aria-hidden="true"></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
     </div>
   </header>
 
@@ -60,14 +66,14 @@
               <button class="ai-toggle" type="button" role="switch" aria-checked="true" aria-label="AI features" id="aiToggle"></button>
               <span>One of the best</span>
             </p>
-            <h1 class="hero__title text-display" id="hero-title">Laravel-Powered Software Studio</h1>
+            <h1 class="hero__title text-display-xl" id="hero-title">Laravel-Powered Software Studio</h1>
           </div>
           <div class="hero__body">
             <p class="hero__lede text-body-lg">We build and operate products ourselves. We help other companies lead, build and launch technology products the same way.</p>
             <div class="button-row">
               <a class="button button--primary" href="#contact">
                 <span class="button__label">Start a project</span>
-                <span class="button__icon" aria-hidden="true"><img src="assets/images/icon-arrow.svg" width="22" height="22" alt=""></span>
+                <span class="button__icon" aria-hidden="true"></span>
               </a>
               <a class="button button--secondary" href="#portfolio">
                 <span class="button__label">View our work</span>

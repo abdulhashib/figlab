@@ -1,0 +1,82 @@
+# Figlab website — build rules
+
+Static site: plain HTML, CSS and vanilla JavaScript. No frameworks, no build
+step, no CDN dependencies. Everything in this folder (except README.md,
+CLAUDE.md and .git) is uploaded to the hosting server as-is.
+
+## Source of truth
+
+- Figma file `Bsjv9nnL8vzP0sjN1bJtDV` ("Figlab – Adaptive").
+- Homepage design: frame `1182:879` ("Homepage / 1920 — Process C2").
+- Rules for breakpoints, type, images and interactions: page
+  **"03 — Interactions & developer handoff"** (`5:462`). Follow it.
+- Components can have variants holding content for other states (for
+  example "Process shelf" `1186:806` has Step=1…5). Always check the main
+  component and its variants, not only the instance on the page.
+- Tablet/mobile frames live on "02 — Homepage / All adaptive versions"
+  (`5:459`), but some are from an older design; confirm they match the
+  current section before using them.
+
+## Reuse what exists — never re-derive per section
+
+All shared styles are in `assets/css/main.css`.
+
+| Need | Use |
+|---|---|
+| Any Figma measurement (1920 frame) | `calc(N * var(--px))` |
+| Text style "Display XL" | `.text-display-xl` |
+| Text style "Display" | `.text-display` |
+| Text style "H2" | `.text-h2` |
+| Text style "H3" | `.text-h3` |
+| Text style "Body large" | `.text-body-lg` |
+| Text style "Body" | `.text-body` |
+| Text style "Body small" | `.text-body-sm` |
+| Text style "Caption" | `.text-caption` |
+| Secondary text color | `.text-secondary` |
+| Colors | `--color-*` tokens (named after Figma variables) |
+| Spacing | `--space-*` tokens (Figma `--space-N`) |
+| Side margins | `var(--gutter)` or `.container` |
+| Section top/bottom spacing | `.section` |
+| Big title + side paragraph | `.section-head` |
+| Buttons | `.button.button--primary` / `--secondary` with `.button__label` (+ `.button__icon`) |
+| Bordered labels ("Chip" in Figma) | `.tag` (`.tag--inverse` on dark green), inside `.tag-list` |
+
+- Do not set `font-size` inside a section. If Figma uses a text style that
+  has no class yet, add it to section 4 of main.css (Typography), not to
+  the section.
+- Exception: if Figma's 1280/1440 frames show a text scaling with the
+  layout instead of following the type table, set
+  `font-size: calc(N * var(--px))` for that element inside the desktop
+  media query, with a comment saying so (example: `.clients__title`).
+- New colors or spacing values go into the tokens (section 2) first.
+- Section-specific CSS goes in section 7 (Page sections) and should only
+  contain that section's layout.
+
+## Breakpoints (from the handoff page)
+
+| Range | `--px` | Margins | Notes |
+|---|---|---|---|
+| Desktop ≥1280 | scales: `100vw / 1920` | 80 (scaled) | whole 1920 composition scales, incl. 2560/3840 |
+| Tablet 768–1279 | 1px | 32 | hamburger + Let's Talk in header; content stacks |
+| Mobile 320–767 | 1px | 20 (16 at ≤359) | single column |
+
+Use only these media queries: `(max-width: 1279px)`, `(max-width: 767px)`,
+`(max-width: 359px)` (and `min-width: 1921px` for the large type range).
+
+## Code rules
+
+- CSS only in `assets/css/main.css` (no inline styles, no `<style>`).
+- General behavior in `assets/js/main.js`; animation logic in
+  `assets/js/animations.js`. No inline scripts or `onclick`.
+- Scripts load with `defer`. Respect `prefers-reduced-motion`. Content must
+  stay visible and usable if JavaScript fails.
+- Images from Figma go in `assets/images/` (download them; never link to
+  Figma's temporary URLs). Use relative paths.
+- Interactive pieces use real buttons/links with ARIA state
+  (`aria-expanded`, `aria-checked`…), visible focus, touch targets ≥44px.
+
+## Checking work
+
+Preview with `python3 -m http.server 8000` in this folder. Compare against
+Figma at 1920 × 980 by measuring element positions, then check 1440, 1280,
+1024, 768, 390 and 320 for overflow, and the console for errors.

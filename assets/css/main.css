@@ -1,18 +1,28 @@
 /* ==========================================================================
    Figlab — main.css
-   Source: Figma "Figlab - Adaptive", frame "01–04 Header, hero & logos"
-   (1920px desktop). Tablet and mobile layouts are inferred.
+   Source: Figma "Figlab - Adaptive". Rules follow the file's
+   "03 — Interactions & developer handoff" page.
+
+   HOW TO BUILD A NEW SECTION (see also CLAUDE.md)
+   - Measurements: copy the 1920px Figma number N and write
+     calc(N * var(--px)). On desktop (>=1280) --px scales with the window,
+     so the whole layout scales like the Figma 1280/1440/2560/3840 frames.
+     Below 1280 --px is 1px, matching the tablet and mobile frames.
+   - Text: use the type classes in section 4 (.text-display-xl, .text-h2 …),
+     named after the Figma text styles. Never set font sizes in a section.
+   - Colors, spacing, radii: use the tokens in section 2.
+   - Reuse components from section 6 (.button, .tag, .section-head …).
 
    1. Fonts
    2. Design tokens
    3. Reset / base
    4. Typography
    5. Layout
-   6. Components   (logo, buttons, AI toggle, mobile menu button)
-   7. Page sections (header + navigation, hero, hero diagram)
+   6. Components   (logo, buttons, tags, AI toggle, menu button)
+   7. Page sections (header, hero, hero diagram, client logos)
    8. Utilities
    9. Animations
-   10. Responsive rules
+   10. Responsive rules   (tablet <=1279, mobile <=767, small <=359)
    ========================================================================== */
 
 
@@ -46,16 +56,28 @@
 
 /* 2. Design tokens -------------------------------------------------------- */
 :root {
-  /* Colors (Figma variables: Primary, Lime, Orange, Base/White) */
-  --color-primary: #004822;
+  /* Scale unit: 1 Figma pixel. 1px below 1280; on desktop it scales with
+     the window (see section 10), e.g. 0.667px at 1280, 2px at 3840. */
+  --px: 1px;
+
+  /* Colors (Figma variables) */
+  --color-primary: #004822;          /* Primary / color-text-primary */
+  --color-text-secondary: #3d6f55;   /* color-text-secondary */
   --color-logo: #004024;
-  --color-lime: #adff00;
-  --color-lime-hover: #9cf000;
-  --color-orange: #f32801;
-  --color-white: #ffffff;
-  --color-bg: #f8f9f3;
+  --color-lime: #adff00;             /* Lime / color-bg-accent */
+  --color-lime-soft: #d1fb6f;
+  --color-orange: #f32801;           /* Orange */
+  --color-white: #ffffff;            /* Base/White */
+  --color-bg: #f8f9f3;               /* page canvas */
+  --color-surface: #eef1e6;          /* light green panel */
+  --color-bg-inverse: #004822;       /* color-bg-inverse */
+  --color-bg-inverse-deep: #021b10;  /* color-bg-inverse-deep */
+  --color-text-on-inverse: #ffffff;
+  --color-text-on-inverse-muted: #b3c8bd;
   --color-border: rgb(0 72 34 / 0.1);
-  --color-muted: #3d6f55;
+  --color-border-subtle: #e0e6dd;
+  --color-border-strong: #aec4b4;
+  --color-border-inverse: #296545;
   --color-toggle-off: #c9d1c4;
   --color-chip-border: #dce3d6;
   --color-ai: #e5431d;
@@ -65,41 +87,47 @@
   --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  /* Type scale (Figma: Display XL 112, H3 28, Body large 22, Button 16) */
-  --type-display-xl: 112px;
-  --type-h3: 28px;
-  --type-body-lg: 22px;
-  --type-button: 16px;
-  --type-nav: 16px;
+  /* Type scale — fluid sizes from the handoff page (values at 1920 in
+     brackets). Above 1920 the larger range in section 10 takes over. */
+  --type-display-xl: clamp(2.625rem, 1.51rem + 4.58vw, 7rem);      /* [112] */
+  --type-display: clamp(2.25rem, 1.676rem + 2.35vw, 4.5rem);       /* [72] */
+  --type-h2: clamp(1.75rem, 1.559rem + 0.78vw, 2.5rem);            /* [40] */
+  --type-h3: clamp(1.3125rem, 1.201rem + 0.46vw, 1.75rem);         /* [28] */
+  --type-body-lg: clamp(1.0625rem, 0.983rem + 0.33vw, 1.375rem);   /* [22] */
+  --type-body: clamp(1rem, 0.968rem + 0.13vw, 1.125rem);           /* [18] */
+  --type-button: clamp(0.9375rem, 0.922rem + 0.07vw, 1rem);        /* [16] nav + buttons */
+  --type-body-sm: calc(16 * var(--px));                            /* [16] */
+  --type-caption: calc(14 * var(--px));                            /* [14] */
 
-  /* Spacing */
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-18: 18px;
-  --space-24: 24px;
-  --space-40: 40px;
-  --space-48: 48px;
-  --space-64: 64px;
+  /* Spacing (Figma --space-N tokens; values are design pixels) */
+  --space-1: calc(4 * var(--px));
+  --space-2: calc(8 * var(--px));
+  --space-3: calc(12 * var(--px));
+  --space-4: calc(16 * var(--px));
+  --space-6: calc(24 * var(--px));
+  --space-8: calc(32 * var(--px));
+  --space-10: calc(40 * var(--px));
+  --space-12: calc(48 * var(--px));
+  --space-16: calc(64 * var(--px));
+  --space-20: calc(80 * var(--px));
 
-  /* Page gutter: 80px at 1920, scales down to 16px */
-  --gutter: clamp(16px, 4.1667vw, 80px);
+  /* Page margins: 80 desktop, 32 tablet, 20 mobile, 16 at 320 */
+  --gutter: calc(80 * var(--px));
+
+  /* Vertical space around a section: 160 desktop, 96 tablet, 64 mobile */
+  --section-space: calc(160 * var(--px));
 
   /* Radii */
-  --radius-sm: 8px;
+  --radius-sm: calc(8 * var(--px));
   --radius-pill: 999px;
 
   /* Sizes */
-  --container-max: 1920px;
-  --control-height: 48px;
-  --header-pad-y: 16px;
+  --control-height: calc(48 * var(--px));  /* buttons (min 48 on touch sizes) */
+  --menu-button: 44px;
 
   /* Client logo strip */
-  --clients-height: 127px;
-  --clients-cell: 288px;
-  --clients-label-col: 339px;
-  --clients-title-width: 291px;
+  --clients-height: calc(127 * var(--px));
+  --clients-cell: calc(288 * var(--px));
   --clients-speed: 45s; /* time for one full loop of the logos */
 
   /* Motion */
@@ -127,8 +155,8 @@ body {
   background: var(--color-bg);
   color: var(--color-primary);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: var(--type-body);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -136,12 +164,15 @@ body {
 
 h1,
 h2,
+h3,
 p,
-ul {
+ul,
+ol {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -162,16 +193,18 @@ button {
   color: inherit;
 }
 
+/* Handoff: focus-visible = 2px green outline */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
 
-/* 4. Typography ----------------------------------------------------------- */
+/* 4. Typography -----------------------------------------------------------
+   One class per Figma text style. Use these instead of font sizes. */
 
-/* Display XL — Host Grotesk Regular, 112 / 0.9, uppercase */
-.text-display {
+/* Display XL — Host Grotesk Regular, 0.9, uppercase (hero title) */
+.text-display-xl {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--type-display-xl);
@@ -180,31 +213,104 @@ button {
   text-transform: uppercase;
 }
 
-/* H3 — Instrument Sans Medium, 28 / 1.2 */
+/* Display — Host Grotesk Regular, 1.0, uppercase (section titles) */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-display);
+  line-height: 1;
+  letter-spacing: -0.0417em;
+  text-transform: uppercase;
+}
+
+/* H2 — Host Grotesk Regular, 1.1 */
+.text-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* H3 — Instrument Sans Medium, 1.2 */
 .text-h3 {
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--type-h3);
   line-height: 1.2;
-  letter-spacing: -0.5012px;
+  letter-spacing: -0.0179em;
 }
 
-/* Body large — Instrument Sans Regular, 22 / 1.3 */
+/* Body large — Instrument Sans Regular, 1.3 */
 .text-body-lg {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: var(--type-body-lg);
   line-height: 1.3;
-  letter-spacing: -0.11px;
+  letter-spacing: -0.005em;
+}
+
+/* Body — Instrument Sans Regular, 1.5 */
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+/* Body small — Instrument Sans Regular, 1.5 (tags, small print) */
+.text-body-sm {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--type-body-sm);
+  line-height: 1.5;
+}
+
+/* Caption — Host Grotesk Regular, 1.1, uppercase ("Step 1 of 5", durations) */
+.text-caption {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-caption);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Secondary text color (Figma color-text-secondary) */
+.text-secondary {
+  color: var(--color-text-secondary);
 }
 
 
 /* 5. Layout --------------------------------------------------------------- */
+
+/* Page-width wrapper with the standard side margins */
 .container {
   width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Standard vertical spacing for a page section */
+.section {
+  padding-block: var(--section-space);
+}
+
+/* Section heading row: big title left, short paragraph right, bottom-aligned
+   (Figma "Frame 257": title 776 wide, text 422 wide, 80 below) */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-20);
+}
+
+.section-head__title {
+  max-width: calc(776 * var(--px));
+}
+
+.section-head__text {
+  flex: none;
+  width: calc(422 * var(--px));
 }
 
 
@@ -214,7 +320,7 @@ button {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 5.882px;
+  gap: calc(5.882 * var(--px));
   flex: none;
   color: var(--color-logo);
   text-decoration: none;
@@ -232,27 +338,33 @@ button {
 }
 
 .logo__mark-inner {
-  margin-left: 11.22px;
+  width: calc(19.4516 * var(--px));
+  height: auto;
+  margin-left: calc(11.22 * var(--px));
 }
 
 .logo__mark-outer {
-  margin-top: 2.42px;
+  width: calc(28.2452 * var(--px));
+  height: auto;
+  margin-top: calc(2.42 * var(--px));
 }
 
 .logo__text {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 39.82px;
-  line-height: 39.422px;
-  letter-spacing: -1.7647px;
+  font-size: calc(39.82 * var(--px));
+  line-height: 0.99;
+  letter-spacing: -0.0443em;
   white-space: nowrap;
 }
 
-/* Buttons: label box + optional 48px arrow box (Figma "Button") */
+/* Buttons (Figma "Button"): label box + optional square arrow box.
+   Handoff: hover = arrow box turns green with a lime arrow (200ms ease-out);
+   pressed = both boxes green; focus-visible = 2px green outline. */
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-8);
+  gap: var(--space-2);
 }
 
 .button {
@@ -271,11 +383,14 @@ button {
   justify-content: center;
   height: var(--control-height);
   border-radius: var(--radius-sm);
-  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .button__label {
-  padding: 12px var(--space-18);
+  padding: 0 calc(18 * var(--px));
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--type-button);
@@ -284,13 +399,20 @@ button {
   white-space: nowrap;
 }
 
+/* Arrow drawn from assets/images/icon-arrow.svg as a mask, so it can
+   change color on hover */
 .button__icon {
   width: var(--control-height);
-  padding: 13px;
+  color: var(--color-primary);
 }
 
-.button__icon img {
-  transition: transform var(--duration-fast) var(--ease-out);
+.button__icon::before {
+  content: "";
+  width: calc(22 * var(--px));
+  height: calc(22 * var(--px));
+  background: currentColor;
+  -webkit-mask: url("../images/icon-arrow.svg") center / contain no-repeat;
+  mask: url("../images/icon-arrow.svg") center / contain no-repeat;
 }
 
 .button--primary .button__label,
@@ -298,30 +420,66 @@ button {
   background: var(--color-lime);
 }
 
+.button--primary:hover .button__icon,
+.button--primary:focus-visible .button__icon {
+  background: var(--color-primary);
+  color: var(--color-lime);
+}
+
+.button--primary:active .button__label,
+.button--primary:active .button__icon {
+  background: var(--color-primary);
+  color: var(--color-lime);
+}
+
 .button--secondary .button__label {
   background: var(--color-white);
   border: 1px solid var(--color-border);
-}
-
-.button--primary:hover .button__label,
-.button--primary:hover .button__icon {
-  background: var(--color-lime-hover);
-}
-
-.button--primary:hover .button__icon img {
-  transform: translateX(3px);
 }
 
 .button--secondary:hover .button__label {
   border-color: var(--color-primary);
 }
 
+.button--secondary:active .button__label {
+  background: var(--color-primary);
+  color: var(--color-lime);
+}
+
+/* Tag (Figma "Chip"): bordered label, e.g. deliverables */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  display: inline-flex;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* On dark green backgrounds */
+.tag--inverse {
+  border-color: var(--color-border-inverse);
+  color: var(--color-text-on-inverse);
+}
+
 /* AI toggle (role="switch") — Figma "Button - Toggle AI" */
 .ai-toggle {
+  --toggle-w: calc(59.947 * var(--px));
+  --toggle-h: calc(34 * var(--px));
+  --knob: calc(27.956 * var(--px));
+  --inset: calc(3.02 * var(--px));
   position: relative;
   flex: none;
-  width: 59.947px;
-  height: 34px;
+  width: var(--toggle-w);
+  height: var(--toggle-h);
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
@@ -334,19 +492,18 @@ button {
   transition: background-color var(--duration-toggle) var(--ease-out), filter var(--duration-toggle) var(--ease-out);
 }
 
-/* Knob: 27.956px, 3.02px inset */
 .ai-toggle::after {
   content: "";
   position: absolute;
-  top: 3.02px;
-  left: 3.02px;
-  width: 27.956px;
-  height: 27.956px;
-  border: 1.308px solid rgb(255 255 255 / 0.8);
+  top: var(--inset);
+  left: var(--inset);
+  width: var(--knob);
+  height: var(--knob);
+  border: calc(1.308 * var(--px)) solid rgb(255 255 255 / 0.8);
   border-radius: 50%;
   background: #fafafa;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
-  transform: translateX(25.95px);
+  transform: translateX(calc(var(--toggle-w) - var(--knob) - 2 * var(--inset)));
   transition: transform var(--duration-toggle) var(--ease-out);
 }
 
@@ -363,16 +520,16 @@ button {
   outline-offset: 4px;
 }
 
-/* Mobile menu button (shown below 1280px) */
+/* Menu button (shown below 1280px) — 44 × 44 per the tablet/mobile frames */
 .nav-toggle {
   display: none;
   position: relative;
   flex: none;
-  width: var(--control-height);
-  height: var(--control-height);
+  width: var(--menu-button);
+  height: var(--menu-button);
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   background: var(--color-white);
   cursor: pointer;
 }
@@ -430,21 +587,17 @@ button {
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: var(--space-40);
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: var(--header-pad-y) var(--gutter);
+  gap: var(--space-10);
+  padding: var(--space-4) var(--gutter);
 }
 
 .site-header .logo {
-  width: 173px;
+  width: calc(173 * var(--px));
 }
 
 .site-nav {
   display: flex;
-  align-items: center;
   flex: 1 1 auto;
-  gap: var(--space-40);
   min-width: 0;
 }
 
@@ -453,17 +606,16 @@ button {
   align-items: center;
   justify-content: center;
   flex: 1 1 auto;
-  /* 48px at 1920, 24px at 1280 */
-  gap: clamp(24px, calc(3.75vw - 24px), 48px);
+  gap: var(--space-12);
 }
 
 .site-nav__link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-1);
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--type-nav);
+  font-size: var(--type-button);
   line-height: 1.1;
   text-transform: uppercase;
   text-decoration: none;
@@ -471,15 +623,15 @@ button {
   border-radius: 2px;
 }
 
-/* "+" icon on menu items with more content (two 12 × 2px bars in an 18px box) */
+/* "+" icon on menu items with more content (two 12 × 2 bars in an 18 box) */
 .site-nav__link--more::after {
   content: "";
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
   background:
-    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+    linear-gradient(currentColor, currentColor) center / calc(12 * var(--px)) calc(2 * var(--px)) no-repeat,
+    linear-gradient(currentColor, currentColor) center / calc(2 * var(--px)) calc(12 * var(--px)) no-repeat;
   transition: transform var(--duration-fast) ease;
 }
 
@@ -493,14 +645,20 @@ button {
   transform: rotate(90deg);
 }
 
-.site-nav__cta {
+/* Let's Talk: in the header on desktop and tablet; a second copy inside
+   the menu is shown on mobile only */
+.site-header__cta {
   flex: none;
+}
+
+.site-nav__cta {
+  display: none;
 }
 
 /* --- Hero (Figma "Frame 239" + "Hero diagram") ---
    Desktop grid: three tracks taken from the 1920 frame (gutter 80):
    884 | 133 | 823. Copy spans tracks 1–2, diagram spans 2–3, so they
-   overlap by 133px exactly as in the design. */
+   overlap by 133 exactly as in the design. */
 .hero {
   position: relative;
   overflow: clip;
@@ -510,9 +668,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 884fr) minmax(0, 133fr) minmax(0, 823fr);
   align-items: start;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: clamp(48px, 5.8333vw, 112px) 0 clamp(48px, 5.8333vw, 112px) var(--gutter);
+  padding: calc(112 * var(--px)) 0 calc(112 * var(--px)) var(--gutter);
 }
 
 .hero__copy {
@@ -523,43 +679,45 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-64);
+  gap: var(--space-16);
 }
 
 .hero__heading-group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-24);
+  gap: var(--space-6);
 }
 
 .hero__kicker {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-3);
   white-space: nowrap;
 }
 
-/* 112px at 1920, scaling with the window so the title keeps its two lines */
+/* Handoff: "text boxes grow with their type so line breaks match the
+   original" — 9.2em always breaks after LARAVEL-POWERED */
 .hero__title {
-  font-size: clamp(56px, 5.8333vw, var(--type-display-xl));
+  width: max-content;
+  max-width: min(9.2em, calc(100vw - 2 * var(--gutter)));
 }
 
 .hero__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-48);
-  max-width: 540px;
+  gap: var(--space-12);
+  max-width: calc(540 * var(--px));
 }
 
 /* --- Hero diagram --- */
 .hero__visual {
   grid-column: 2 / 4;
   grid-row: 1;
-  margin-top: clamp(24px, 2.6vw, 50px);
+  margin-top: calc(50 * var(--px));
   /* The log + legend may run into the hero's bottom padding, so the hero
-     keeps the design's height (bottom at 812px on the 1920 frame). */
-  margin-bottom: calc(-1 * clamp(48px, 5.8333vw, 112px));
+     keeps the design's height (bottom at 812 on the 1920 frame). */
+  margin-bottom: calc(-112 * var(--px));
   min-width: 0;
 }
 
@@ -585,7 +743,7 @@ button {
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
   text-align: center;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -601,7 +759,7 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  margin-top: var(--space-8);
+  margin-top: 8px;
 }
 
 .chip {
@@ -609,7 +767,7 @@ button {
   border: 1px solid var(--color-chip-border);
   border-radius: var(--radius-pill);
   background: var(--color-white);
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.4;
@@ -632,27 +790,25 @@ button {
 }
 
 /* --- Client logos (Figma "Frame 241" + "Frame 244", 1920 × 128) ---
-   White band with 1px lime lines. Label column = gutter + 339px
-   (24px inset, 291px text, 24px gap); logos run to the right edge in
-   288px cells, with a white fade over the left end of the row. */
+   White band with 1px lime lines. Label column = gutter + 339
+   (24 inset, 291 text, 24 gap); logos run to the right edge in 288 cells,
+   with a white fade over the left end of the row. */
 .clients {
-  margin-bottom: var(--space-40);
+  margin-bottom: var(--space-10);
   background: var(--color-white);
   border-block: 1px solid var(--color-lime);
 }
 
 .clients__inner {
   display: grid;
-  grid-template-columns: calc(var(--gutter) + var(--clients-label-col)) minmax(0, 1fr);
+  grid-template-columns: calc(var(--gutter) + 339 * var(--px)) minmax(0, 1fr);
   align-items: center;
-  max-width: var(--container-max);
   min-height: var(--clients-height);
-  margin-inline: auto;
 }
 
 .clients__title {
-  max-width: var(--clients-title-width);
-  padding-left: calc(var(--gutter) + var(--space-24));
+  max-width: calc(291 * var(--px));
+  padding-left: calc(var(--gutter) + var(--space-6));
   box-sizing: content-box;
 }
 
@@ -663,24 +819,20 @@ button {
   overflow: hidden;
 }
 
-/* Figma "Rectangle 28": white → transparent fade, 141px wide, 9px in */
+/* Figma "Rectangle 28": white → transparent fade, 141 wide, 9 in */
 .clients__viewport::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 9px;
+  left: calc(9 * var(--px));
   z-index: 1;
-  width: 141px;
+  width: calc(141 * var(--px));
   background: linear-gradient(to left, rgb(255 255 255 / 0), var(--color-white) 74.038%);
   pointer-events: none;
 }
 
-.clients__track {
-  display: flex;
-  flex: none;
-}
-
+.clients__track,
 .clients__list {
   display: flex;
   flex: none;
@@ -701,11 +853,11 @@ button {
   max-width: none;
 }
 
-.client-logo--akaunting  { height: 32px; }
-.client-logo--metrodesk  { height: 48px; }
-.client-logo--thrivedesk { height: 24px; }
-.client-logo--devnet     { height: 42px; }
-.client-logo--softzino   { height: 26.25px; }
+.client-logo--akaunting  { height: calc(32 * var(--px)); }
+.client-logo--metrodesk  { height: calc(48 * var(--px)); }
+.client-logo--thrivedesk { height: calc(24 * var(--px)); }
+.client-logo--devnet     { height: calc(42 * var(--px)); }
+.client-logo--softzino   { height: calc(26.25 * var(--px)); }
 
 
 /* 8. Utilities ------------------------------------------------------------ */
@@ -724,17 +876,17 @@ button {
 .skip-link {
   position: absolute;
   top: -100px;
-  left: var(--space-16);
+  left: 16px;
   z-index: 100;
-  padding: var(--space-8) var(--space-16);
-  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  border-radius: 8px;
   background: var(--color-primary);
   color: var(--color-white);
   text-decoration: none;
 }
 
 .skip-link:focus {
-  top: var(--space-16);
+  top: 16px;
 }
 
 
@@ -792,20 +944,63 @@ button {
 }
 
 
-/* 10. Responsive rules ---------------------------------------------------- */
+/* 10. Responsive rules ----------------------------------------------------
+   Breakpoints from the handoff page:
+   desktop >= 1280 · tablet 768–1279 · mobile 320–767 */
 
-/* Below 1600: tighten the header gaps so the full nav still fits */
-@media (max-width: 1599px) {
-  .site-header__inner,
-  .site-nav {
-    gap: var(--space-24);
+/* Desktop: the whole 1920 composition scales with the window.
+   100cqw = the page width without the scrollbar (body is the size
+   container, see below); 100vw is the fallback for older browsers. */
+@media (min-width: 1280px) {
+  :root {
+    --px: calc(100vw / 1920);
+  }
+
+  @supports (width: 1cqw) {
+    :root {
+      --px: calc(100cqw / 1920);
+    }
+
+    body {
+      container-type: inline-size;
+    }
+  }
+
+  /* Exception to the type table: Figma's 1280/1440/2560/3840 frames scale
+     this label with the layout (22 at 1920 → ~15 at 1280), keeping 2 lines */
+  .clients__title {
+    font-size: calc(22 * var(--px));
   }
 }
 
-/* Below 1280: collapse the navigation into a menu panel */
+/* Above 1920: larger type range from the handoff page */
+@media (min-width: 1921px) {
+  :root {
+    --type-display-xl: clamp(7rem, 0.5rem + 5.42vw, 13.5rem);
+    --type-display: clamp(4.5rem, 0.25rem + 3.54vw, 8.75rem);
+    --type-h2: clamp(2.5rem, 0.25rem + 1.88vw, 4.75rem);
+    --type-h3: clamp(1.75rem, 0.25rem + 1.25vw, 3.25rem);
+    --type-body-lg: clamp(1.375rem, 0.25rem + 0.94vw, 2.5rem);
+    --type-body: clamp(1.125rem, 0.125rem + 0.83vw, 2.125rem);
+    --type-button: clamp(1rem, 0.125rem + 0.73vw, 1.875rem);
+  }
+}
+
+/* Tablet (768–1279) and below */
 @media (max-width: 1279px) {
+  :root {
+    --gutter: 32px;
+    --section-space: 96px;
+  }
+
+  /* Header: logo · Let's Talk · menu button; nav opens as a panel */
   .site-header__inner {
-    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: 12px;
+  }
+
+  .site-header__cta {
+    margin-left: auto;
   }
 
   .nav-toggle {
@@ -820,8 +1015,8 @@ button {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-24);
-    padding: var(--space-8) var(--gutter) var(--space-24);
+    gap: var(--space-6);
+    padding: var(--space-2) var(--gutter) var(--space-6);
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     box-shadow: 0 16px 32px rgb(0 72 34 / 0.08);
@@ -845,21 +1040,15 @@ button {
   .site-nav__link {
     display: flex;
     justify-content: space-between;
-    padding: var(--space-16) 0;
+    padding: 16px 0;
     font-size: 18px;
   }
 
-  .site-nav__cta {
-    align-self: flex-start;
-  }
-}
-
-/* Below 1200: the hero stacks — copy first, diagram underneath */
-@media (max-width: 1199px) {
+  /* Hero: copy first, diagram underneath */
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-24);
-    padding-right: var(--gutter);
+    row-gap: var(--space-6);
+    padding: 48px var(--gutter);
   }
 
   .hero__copy,
@@ -868,39 +1057,58 @@ button {
     grid-row: auto;
   }
 
+  .hero__copy {
+    gap: var(--space-10);
+  }
+
   .hero__visual {
     width: 100%;
     max-width: 955px;
     margin: 0 auto;
   }
 
-  /* LARAVEL-POWERED is ~8.75em wide: size it to the available width */
-  .hero__title {
-    font-size: min(96px, calc((100vw - 2 * var(--gutter)) / 8.9));
+  /* Section heading stacks: title, then paragraph (Figma 768 frame) */
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-head__title,
+  .section-head__text {
+    width: auto;
+    max-width: none;
   }
 }
 
-/* Tablet and smaller: smaller type */
+/* Mobile (320–767) */
 @media (max-width: 767px) {
-  .hero__copy {
-    gap: var(--space-40);
+  :root {
+    --gutter: 20px;
+    --section-space: 64px;
   }
 
-  .hero__heading-group {
-    gap: var(--space-16);
+  /* Let's Talk moves into the menu */
+  .site-header__cta {
+    display: none;
   }
 
-  .hero__kicker {
-    gap: var(--space-8) var(--space-12);
-    font-size: 20px;
+  .nav-toggle {
+    margin-left: auto;
+  }
+
+  .site-nav__cta {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .hero__inner {
+    padding-block: 40px;
   }
 
   .hero__body {
-    gap: var(--space-24);
-  }
-
-  .hero__lede {
-    font-size: 18px;
+    gap: var(--space-6);
   }
 
   /* Client strip stacks: label above, logos below */
@@ -916,8 +1124,7 @@ button {
 
   .clients__title {
     max-width: none;
-    padding: var(--space-24) var(--gutter) 0;
-    font-size: 18px;
+    padding: var(--space-6) var(--gutter) 0;
   }
 
   .clients__viewport::before {
@@ -933,16 +1140,18 @@ button {
   }
 }
 
-/* Small phones: logo wordmark a little smaller, buttons can stack */
-@media (max-width: 379px) {
+/* Small phones (<= 359): 16px margins, slightly smaller wordmark */
+@media (max-width: 359px) {
+  :root {
+    --gutter: 16px;
+  }
+
   .site-header .logo {
     width: auto;
   }
 
   .logo__text {
     font-size: 32px;
-    line-height: 32px;
-    letter-spacing: -1.4px;
   }
 
   .button__label {
