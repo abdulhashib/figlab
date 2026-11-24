@@ -38,6 +38,7 @@ All shared styles are in `assets/css/main.css`.
 | Colors | `--color-*` tokens (named after Figma variables) |
 | Spacing | `--space-*` tokens (Figma `--space-N`) |
 | Side margins | `var(--gutter)` or `.container` |
+| Full-screen height | `var(--viewport-h)` (100dvh, 100vh fallback) as `min-height`, never a fixed `height`, so content can grow on short screens |
 | Section top/bottom spacing | `.section` |
 | Big title + side paragraph | `.section-head` (`.section-head--wide` for a 1000-wide title) |
 | List with tick icons | `.tick-list` |

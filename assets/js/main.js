@@ -198,22 +198,22 @@
       go(next, true);
     });
 
-    // The pinned panel is at least 1080 design px tall, or as tall as the
-    // tallest service. CSS needs that height for the sticky offset and the
-    // scroll length, so measure it and hand it over.
+    // The pinned panel is at least one screen tall (100dvh), or as tall as
+    // the tallest service. CSS needs that height for the sticky offset and
+    // the scroll length, so measure it and hand it over.
     function measurePin() {
       if (!pin) return;
       section.style.setProperty("--services-pin-height", pin.offsetHeight + "px");
     }
 
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; syncToScroll(); });
-    }, { passive: true });
+    // Cheap (a couple of measurements), so it runs on every scroll event
+    window.addEventListener("scroll", syncToScroll, { passive: true });
     window.addEventListener("resize", function () { measurePin(); syncToScroll(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePin);
+    // Re-measure whenever the panel's size changes (fonts, images, text wrap)
+    if ("ResizeObserver" in window && pin) {
+      new ResizeObserver(function () { measurePin(); syncToScroll(); }).observe(pin);
+    }
 
     var initial = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
     select(initial === -1 ? 0 : initial, false);

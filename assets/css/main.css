@@ -113,6 +113,10 @@
   --space-16: calc(64 * var(--px));
   --space-20: calc(80 * var(--px));
 
+  /* Visible screen height. 100dvh follows mobile browser toolbars as they
+     show and hide; older browsers fall back to 100vh (see @supports below). */
+  --viewport-h: 100vh;
+
   /* Page margins: 80 desktop, 32 tablet, 20 mobile, 16 at 320 */
   --gutter: calc(80 * var(--px));
 
@@ -139,6 +143,13 @@
   --duration-accordion: 280ms;  /* handoff: accordion height transition */
   --duration-shelf: 550ms;      /* process shelf open/close ("Smart animate") */
   --duration-toggle: 350ms;
+}
+
+
+@supports (height: 100dvh) {
+  :root {
+    --viewport-h: 100dvh;
+  }
 }
 
 
@@ -1142,12 +1153,23 @@ button {
    active service: content 640 wide and a 620 × 700 photo 80 to its right.
    Panels share one grid cell and cross-fade. On desktop main.js pins the
    section and maps scroll to the active service (see section 10). */
+/* Full-viewport section: at least 100% of the visible screen (100dvh) on
+   every device, full width, never wider than the screen. If the content is
+   taller than the screen (short laptops, phones) the section grows with it,
+   so nothing is cut off; when there is spare height the content is centred. */
 .services {
-  --services-pin-height: calc(1080 * var(--px));
+  --services-pin-height: var(--viewport-h);
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .services__pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--viewport-h);
   padding-top: calc(72 * var(--px));
   padding-bottom: calc(90 * var(--px));
 }
@@ -1410,20 +1432,20 @@ button {
     }
   }
 
-  /* Services pin: the section is taller than the pinned panel so scrolling
-     can step through the three services (about 70% of a screen each).
-     If the panel is taller than the window, it pins with its bottom edge
-     aligned to the bottom of the window instead. */
+  /* Services pin: the pinned panel fills the screen (min 100dvh) and the
+     section is taller than it, so scrolling steps through the three
+     services (about 70% of a screen each). If the panel's content is taller
+     than the screen, it pins with its bottom edge at the bottom of the
+     screen instead, so every part stays reachable. */
   .services.is-enhanced {
     height: calc(var(--services-pin-height) + 140vh);
   }
 
-  /* --services-pin-height: 1080 design px, or the measured height of the
-     tallest service if larger (main.js sets it) */
+  /* --services-pin-height: the panel's measured height (main.js sets it):
+     the screen height, or the tallest service if that is taller */
   .services.is-enhanced .services__pin {
     position: sticky;
-    top: min(0px, calc(100vh - var(--services-pin-height)));
-    min-height: calc(1080 * var(--px));
+    top: min(0px, calc(var(--viewport-h) - var(--services-pin-height)));
   }
 
   /* Exception to the type table: Figma's 1280/1440/2560/3840 frames scale
