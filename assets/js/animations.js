@@ -1,5 +1,68 @@
 /**
- * animations.js — hero architecture diagram
+ * animations.js — JavaScript animation setup
+ * 1. Client logo marquee
+ * 2. Hero architecture diagram
+ */
+
+/* ==========================================================================
+   1. Client logo marquee
+   Copies the logo list until the row is long enough to loop without a gap,
+   then lets CSS (@keyframes clients-scroll in main.css) move it by exactly
+   one list's width. Copies are hidden from screen readers. Skipped when the
+   visitor prefers reduced motion; the row then stays still and scrollable.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var section = document.querySelector(".clients");
+  if (!section) return;
+  var viewport = section.querySelector(".clients__viewport");
+  var track = section.querySelector(".clients__track");
+  var list = section.querySelector(".clients__list");
+  if (!viewport || !track || !list) return;
+
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function makeCopy() {
+    var copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.classList.add("clients__list--copy");
+    copy.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+    return copy;
+  }
+
+  function setup() {
+    // Start fresh: remove earlier copies
+    track.querySelectorAll(".clients__list--copy").forEach(function (c) { c.remove(); });
+
+    if (motion.matches) {
+      section.classList.remove("is-marquee");
+      return;
+    }
+
+    var listWidth = list.getBoundingClientRect().width;
+    if (!listWidth) return;
+
+    // Enough copies that one list width of movement never shows a gap
+    var needed = Math.ceil(viewport.clientWidth / listWidth) + 1;
+    for (var i = 0; i < needed; i++) track.appendChild(makeCopy());
+
+    section.style.setProperty("--clients-shift", listWidth + "px");
+    section.classList.add("is-marquee");
+  }
+
+  setup();
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(setup, 150);
+  });
+  if (motion.addEventListener) motion.addEventListener("change", setup);
+})();
+
+/* ==========================================================================
+   2. Hero architecture diagram
  *
  * Ported from "Developer HTML/hero-animation.html" (Figlab hero diagram,
  * Option A). Same drawing, data and timings, but without GSAP: a small

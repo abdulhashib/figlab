@@ -4,7 +4,8 @@ A static website built from the Figma file **Figlab – Adaptive**
 (frame "01–04 Header, hero & logos", 1920px desktop).
 Plain HTML, CSS and vanilla JavaScript: no frameworks, no Node.js, no build step.
 
-Built so far: **navigation** and **hero** (including the animated architecture diagram).
+Built so far: **navigation**, **hero** (including the animated architecture
+diagram) and the **client-logo strip**.
 
 ## What to upload
 
@@ -16,8 +17,8 @@ website/                ← upload everything inside this folder
 └── assets/
     ├── css/main.css    All styling
     ├── js/main.js      Navigation, mobile menu, AI switch
-    ├── js/animations.js  Hero diagram animation
-    ├── images/         Logo and icon SVGs exported from Figma
+    ├── js/animations.js  Logo marquee + hero diagram animation
+    ├── images/         Logo, icons and client logos exported from Figma
     └── fonts/          Self-hosted web fonts
 ```
 
@@ -68,10 +69,16 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Client logos:** the row scrolls slowly in a seamless loop and pauses while
+  the pointer is over it. Change the speed with `--clients-speed` in
+  `main.css` (time for one full loop; default 45s). To add or remove a logo,
+  edit the `<ul class="clients__list">` in `index.html` and give the image a
+  height class like the others (`.client-logo--…` in `main.css`).
 - **Reduced motion:** visitors with "reduce motion" turned on see the finished
-  diagram with no traffic, and no transitions.
-- If JavaScript fails, all text, links and buttons still show and work; only
-  the diagram is missing.
+  diagram with no traffic, a still logo row they can scroll sideways, and no
+  transitions.
+- If JavaScript fails, all text, links and buttons still show and work; the
+  diagram is missing and the logos show as a still, scrollable row.
 
 ## Layout sizes
 
@@ -82,7 +89,7 @@ The Figma file has a 1920px desktop frame only, so smaller layouts were inferred
 | 1280px and up | Design layout; type and spacing scale down from the 1920 values |
 | 1200–1279px | Same, with the menu button instead of the full navigation |
 | Below 1200px | Hero stacks: text first, diagram below |
-| Below 768px | Smaller text, squarer diagram |
+| Below 768px | Smaller text, squarer diagram, logo strip stacks (label above logos) |
 | Down to 320px | No horizontal scrolling |
 
 ## Still to do
@@ -94,6 +101,8 @@ The Figma file has a 1920px desktop frame only, so smaller layouts were inferred
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they
   are plain links for now.
-- The **client-logo strip** below the hero ("Powering digital products for
-  ambitious businesses") is part of the same Figma frame but was left out,
-  because only the nav and hero were requested.
+- **Logo strip motion is an interpretation.** Figma shows a still row that
+  runs past the right edge, with a white fade over the first logo; the
+  scrolling loop is inferred from that. The design's sixth cell (a second
+  Studio Metrodesk, cut off at the frame edge) is not repeated; the loop
+  shows the five different logos.

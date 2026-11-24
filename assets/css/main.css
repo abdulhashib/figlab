@@ -95,6 +95,13 @@
   --control-height: 48px;
   --header-pad-y: 16px;
 
+  /* Client logo strip */
+  --clients-height: 127px;
+  --clients-cell: 288px;
+  --clients-label-col: 339px;
+  --clients-title-width: 291px;
+  --clients-speed: 45s; /* time for one full loop of the logos */
+
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 200ms;
@@ -128,6 +135,7 @@ body {
 }
 
 h1,
+h2,
 p,
 ul {
   margin: 0;
@@ -623,6 +631,82 @@ button {
   color: var(--color-ai);
 }
 
+/* --- Client logos (Figma "Frame 241" + "Frame 244", 1920 × 128) ---
+   White band with 1px lime lines. Label column = gutter + 339px
+   (24px inset, 291px text, 24px gap); logos run to the right edge in
+   288px cells, with a white fade over the left end of the row. */
+.clients {
+  margin-bottom: var(--space-40);
+  background: var(--color-white);
+  border-block: 1px solid var(--color-lime);
+}
+
+.clients__inner {
+  display: grid;
+  grid-template-columns: calc(var(--gutter) + var(--clients-label-col)) minmax(0, 1fr);
+  align-items: center;
+  max-width: var(--container-max);
+  min-height: var(--clients-height);
+  margin-inline: auto;
+}
+
+.clients__title {
+  max-width: var(--clients-title-width);
+  padding-left: calc(var(--gutter) + var(--space-24));
+  box-sizing: content-box;
+}
+
+.clients__viewport {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Figma "Rectangle 28": white → transparent fade, 141px wide, 9px in */
+.clients__viewport::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  z-index: 1;
+  width: 141px;
+  background: linear-gradient(to left, rgb(255 255 255 / 0), var(--color-white) 74.038%);
+  pointer-events: none;
+}
+
+.clients__track {
+  display: flex;
+  flex: none;
+}
+
+.clients__list {
+  display: flex;
+  flex: none;
+}
+
+.clients__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--clients-cell);
+  height: var(--clients-height);
+}
+
+/* Logo heights from the Figma frames (widths follow each image's ratio) */
+.client-logo {
+  width: auto;
+  max-width: none;
+}
+
+.client-logo--akaunting  { height: 32px; }
+.client-logo--metrodesk  { height: 48px; }
+.client-logo--thrivedesk { height: 24px; }
+.client-logo--devnet     { height: 42px; }
+.client-logo--softzino   { height: 26.25px; }
+
 
 /* 8. Utilities ------------------------------------------------------------ */
 .visually-hidden {
@@ -666,7 +750,38 @@ button {
   }
 }
 
+/* Client logo marquee: animations.js adds copies of the list, sets
+   --clients-shift to one list's width and adds .is-marquee, so moving the
+   track by that width loops seamlessly. Without JavaScript the logos stay
+   as a still row. */
+@keyframes clients-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--clients-shift, 0px)));
+  }
+}
+
+.clients.is-marquee .clients__track {
+  animation: clients-scroll var(--clients-speed) linear infinite;
+}
+
+.clients.is-marquee .clients__viewport:hover .clients__track {
+  animation-play-state: paused;
+}
+
+/* No marquee: let people scroll the row sideways to see every logo */
+.clients:not(.is-marquee) .clients__viewport {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .clients.is-marquee .clients__track {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -786,6 +901,28 @@ button {
 
   .hero__lede {
     font-size: 18px;
+  }
+
+  /* Client strip stacks: label above, logos below */
+  .clients {
+    --clients-height: 96px;
+    --clients-cell: 220px;
+  }
+
+  .clients__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .clients__title {
+    max-width: none;
+    padding: var(--space-24) var(--gutter) 0;
+    font-size: 18px;
+  }
+
+  .clients__viewport::before {
+    left: 0;
+    width: 64px;
   }
 
   /* Taller diagram box on phones: the drawing is limited by width here */
