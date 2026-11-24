@@ -258,6 +258,97 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ Services (Figma component "Services (full screen)", 3 variants) ============
+         Desktop: the section pins while scrolling moves through the three services.
+         Click a name or use ↑/↓ to switch. main.js adds .is-enhanced; without
+         JavaScript all three services are shown one after another. -->
+    <section class="services" id="services" aria-labelledby="services-title" data-services>
+      <div class="services__pin container">
+        <div class="section-head section-head--wide">
+          <h2 class="section-head__title text-display" id="services-title">We build software that moves businesses forward.</h2>
+          <p class="section-head__text text-body-lg text-secondary">Three ways to work with us, depending on where you are.</p>
+        </div>
+
+        <div class="services__layout">
+          <div class="services__index" role="tablist" aria-orientation="vertical" aria-label="Ways to work with us">
+            <button class="services__tab text-h4" type="button" role="tab" id="service-tab-1" aria-controls="service-panel-1" aria-selected="true">Fractional CTO</button>
+            <button class="services__tab text-h4" type="button" role="tab" id="service-tab-2" aria-controls="service-panel-2" aria-selected="false" tabindex="-1">Embedded Product Team</button>
+            <button class="services__tab text-h4" type="button" role="tab" id="service-tab-3" aria-controls="service-panel-3" aria-selected="false" tabindex="-1">Product Launchpad</button>
+          </div>
+
+          <div class="services__panels">
+            <article class="service-panel is-active" role="tabpanel" id="service-panel-1" aria-labelledby="service-tab-1">
+              <div class="service-panel__content">
+                <h3 class="service-panel__promise text-statement">Senior technology leadership without hiring a full-time CTO.</h3>
+                <div class="service-panel__details">
+                  <p class="text-body-lg text-secondary">For founders and non-technical leaders making big technology decisions without an expert in the room.</p>
+                  <ul class="tick-list text-body">
+                    <li>Architecture and technology decisions you can trust</li>
+                    <li>Hiring help: interviewing, vetting and onboarding developers</li>
+                    <li>Code and vendor audits before you spend more</li>
+                  </ul>
+                </div>
+                <a class="button button--primary" href="#contact">
+                  <span class="button__label">Talk to a CTO</span>
+                  <span class="button__icon" aria-hidden="true"></span>
+                </a>
+              </div>
+              <picture class="service-panel__photo service-panel__photo--cto">
+                <source type="image/avif" srcset="assets/images/service-fractional-cto-640.avif 640w, assets/images/service-fractional-cto-1024.avif 1024w, assets/images/service-fractional-cto-1536.avif 1536w, assets/images/service-fractional-cto-2048.avif 2048w" sizes="(min-width: 1280px) 49vw, 120vw">
+                <img src="assets/images/service-fractional-cto-1024.webp" srcset="assets/images/service-fractional-cto-640.webp 640w, assets/images/service-fractional-cto-1024.webp 1024w, assets/images/service-fractional-cto-1536.webp 1536w, assets/images/service-fractional-cto-2048.webp 2048w" sizes="(min-width: 1280px) 49vw, 120vw" width="2048" height="1536" alt="A Figlab team member mapping out ideas with sticky notes on a glass wall" loading="lazy" decoding="async">
+              </picture>
+            </article>
+
+            <article class="service-panel" role="tabpanel" id="service-panel-2" aria-labelledby="service-tab-2">
+              <div class="service-panel__content">
+                <h3 class="service-panel__promise text-statement">An experienced, AI-native product engineering team inside your organisation.</h3>
+                <div class="service-panel__details">
+                  <p class="text-body-lg text-secondary">For companies with a product already running that need to ship faster than their current team can.</p>
+                  <ul class="tick-list text-body">
+                    <li>A dedicated squad: engineers, QA and a delivery lead</li>
+                    <li>Works in your tools and codebase from week one</li>
+                    <li>Scale the team up or down with your roadmap</li>
+                  </ul>
+                </div>
+                <a class="button button--primary" href="#contact">
+                  <span class="button__label">Book a team call</span>
+                  <span class="button__icon" aria-hidden="true"></span>
+                </a>
+              </div>
+              <picture class="service-panel__photo service-panel__photo--team">
+                <source type="image/avif" srcset="assets/images/service-embedded-team-640.avif 640w, assets/images/service-embedded-team-1024.avif 1024w, assets/images/service-embedded-team-1536.avif 1536w, assets/images/service-embedded-team-2048.avif 2048w" sizes="(min-width: 1280px) 49vw, 120vw">
+                <img src="assets/images/service-embedded-team-1024.webp" srcset="assets/images/service-embedded-team-640.webp 640w, assets/images/service-embedded-team-1024.webp 1024w, assets/images/service-embedded-team-1536.webp 1536w, assets/images/service-embedded-team-2048.webp 2048w" sizes="(min-width: 1280px) 49vw, 120vw" width="2048" height="1536" alt="A Figlab engineer explaining a plan in front of a whiteboard" loading="lazy" decoding="async">
+              </picture>
+            </article>
+
+            <article class="service-panel" role="tabpanel" id="service-panel-3" aria-labelledby="service-tab-3">
+              <div class="service-panel__content">
+                <h3 class="service-panel__promise text-statement">Turn an opportunity into a production-ready product, fast.</h3>
+                <div class="service-panel__details">
+                  <p class="text-body-lg text-secondary">For founders and businesses with a validated idea who need an MVP or first version built properly.</p>
+                  <ul class="tick-list text-body">
+                    <li>Discovery and scope workshop to define the must-haves</li>
+                    <li>UX design, clickable prototype and architecture</li>
+                    <li>A production-ready Laravel build, with AI features where they add value</li>
+                    <li>Launch, hosting setup and monitoring</li>
+                    <li>Full code ownership, with no lock-in</li>
+                  </ul>
+                </div>
+                <a class="button button--primary" href="#contact">
+                  <span class="button__label">Plan your MVP</span>
+                  <span class="button__icon" aria-hidden="true"></span>
+                </a>
+              </div>
+              <picture class="service-panel__photo service-panel__photo--launchpad">
+                <source type="image/avif" srcset="assets/images/service-product-launchpad-640.avif 640w, assets/images/service-product-launchpad-1024.avif 1024w, assets/images/service-product-launchpad-1536.avif 1536w, assets/images/service-product-launchpad-2048.avif 2048w" sizes="(min-width: 1280px) 49vw, 120vw">
+                <img src="assets/images/service-product-launchpad-1024.webp" srcset="assets/images/service-product-launchpad-640.webp 640w, assets/images/service-product-launchpad-1024.webp 1024w, assets/images/service-product-launchpad-1536.webp 1536w, assets/images/service-product-launchpad-2048.webp 2048w" sizes="(min-width: 1280px) 49vw, 120vw" width="2048" height="1536" alt="Three Figlab team members reviewing work together on a laptop" loading="lazy" decoding="async">
+              </picture>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

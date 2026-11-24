@@ -5,8 +5,9 @@ A static website built from the Figma file **Figlab – Adaptive**
 Plain HTML, CSS and vanilla JavaScript: no frameworks, no Node.js, no build step.
 
 Built so far: **navigation**, **hero** (including the animated architecture
-diagram), the **client-logo strip** and the **process section** ("From idea
-to software that runs").
+diagram), the **client-logo strip**, the **process section** ("From idea
+to software that runs") and the **services section** ("We build software
+that moves businesses forward").
 
 ## What to upload
 
@@ -74,6 +75,12 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Services section:** three services (Fractional CTO, Embedded Product
+  Team, Product Launchpad). On desktop the section stays pinned while you
+  scroll, and scrolling moves through the three services; clicking a name or
+  pressing ↑/↓ jumps to it. On tablets and phones the names sit above the
+  chosen service. Without JavaScript all three are shown one after another.
+  Photos are served as AVIF/WebP in four sizes, so phones download small files.
 - **Process section:** five steps, one open at a time. On desktop the steps
   sit side by side and the open one slides wide; on tablets and phones they
   stack and the open one expands underneath. The line below fills to show
@@ -114,7 +121,7 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process` exists so far; the others do not go anywhere until those
+  Only `#process` and `#services` exist so far; the others do not go anywhere until those
   sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they

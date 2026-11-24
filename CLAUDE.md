@@ -26,7 +26,9 @@ All shared styles are in `assets/css/main.css`.
 | Any Figma measurement (1920 frame) | `calc(N * var(--px))` |
 | Text style "Display XL" | `.text-display-xl` |
 | Text style "Display" | `.text-display` |
+| Unstyled 64px sentence headline | `.text-statement` |
 | Text style "H2" | `.text-h2` |
+| Unstyled 26px names (index lists) | `.text-h4` |
 | Text style "H3" | `.text-h3` |
 | Text style "Body large" | `.text-body-lg` |
 | Text style "Body" | `.text-body` |
@@ -37,7 +39,9 @@ All shared styles are in `assets/css/main.css`.
 | Spacing | `--space-*` tokens (Figma `--space-N`) |
 | Side margins | `var(--gutter)` or `.container` |
 | Section top/bottom spacing | `.section` |
-| Big title + side paragraph | `.section-head` |
+| Big title + side paragraph | `.section-head` (`.section-head--wide` for a 1000-wide title) |
+| List with tick icons | `.tick-list` |
+| Photos | `<picture>` with AVIF + WebP at 640/1024/1536/2048w (`cwebp`, `avifenc`), `object-fit: cover` with the Figma crop as `object-position` |
 | Buttons | `.button.button--primary` / `--secondary` with `.button__label` (+ `.button__icon`) |
 | Bordered labels ("Chip" in Figma) | `.tag` (`.tag--inverse` on dark green), inside `.tag-list` |
 
@@ -48,6 +52,8 @@ All shared styles are in `assets/css/main.css`.
   layout instead of following the type table, set
   `font-size: calc(N * var(--px))` for that element inside the desktop
   media query, with a comment saying so (example: `.clients__title`).
+- Unstyled Figma text (no text style) gets a shared class scaled from the
+  nearest style (as the handoff page says), e.g. `.text-statement`.
 - New colors or spacing values go into the tokens (section 2) first.
 - Section-specific CSS goes in section 7 (Page sections) and should only
   contain that section's layout.

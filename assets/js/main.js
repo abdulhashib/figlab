@@ -123,7 +123,107 @@
     });
   }
 
+  /* Services ---------------------------------------------------------------
+     Vertical tabs (Figma "Services (full screen)"): click a name or use
+     ↑/↓/Home/End to switch. On desktop the section is pinned (CSS sticky)
+     and the scroll position inside it picks the service; clicking a name
+     scrolls to that service's spot so scroll and tabs stay in sync.
+     Hidden panels are inert so their buttons are skipped by Tab. */
+  function initServices() {
+    var section = document.querySelector("[data-services]");
+    if (!section) return;
+    var pin = section.querySelector(".services__pin");
+    var tabs = Array.prototype.slice.call(section.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
+    if (!tabs.length || panels.indexOf(null) !== -1) return;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var active = -1;
+
+    function select(index, moveFocus) {
+      if (index === active) return;
+      active = index;
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].classList.toggle("is-active", on);
+        panels[i].inert = !on;
+      });
+      if (moveFocus) tabs[index].focus({ preventScroll: true });
+    }
+
+    function isPinned() {
+      return DESKTOP_NAV.matches && pin && getComputedStyle(pin).position === "sticky";
+    }
+
+    // How far through the pinned stretch the page has scrolled (0–1)
+    function pinMetrics() {
+      var rect = section.getBoundingClientRect();
+      var pinHeight = pin.offsetHeight;
+      var topOffset = Math.min(0, window.innerHeight - pinHeight);
+      var distance = Math.max(1, section.offsetHeight - pinHeight);
+      return { rect: rect, topOffset: topOffset, distance: distance };
+    }
+
+    function syncToScroll() {
+      if (!isPinned()) return;
+      var m = pinMetrics();
+      var progress = Math.max(0, Math.min(0.999, (m.topOffset - m.rect.top) / m.distance));
+      select(Math.floor(progress * tabs.length), false);
+    }
+
+    function go(index, moveFocus) {
+      if (isPinned()) {
+        var m = pinMetrics();
+        var sectionTop = window.scrollY + m.rect.top;
+        var target = sectionTop - m.topOffset + ((index + 0.5) / tabs.length) * m.distance;
+        window.scrollTo({ top: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      }
+      select(index, moveFocus);
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { go(i, false); });
+    });
+
+    section.querySelector('[role="tablist"]').addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (active + 1) % tabs.length;
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (active - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      go(next, true);
+    });
+
+    // The pinned panel is at least 1080 design px tall, or as tall as the
+    // tallest service. CSS needs that height for the sticky offset and the
+    // scroll length, so measure it and hand it over.
+    function measurePin() {
+      if (!pin) return;
+      section.style.setProperty("--services-pin-height", pin.offsetHeight + "px");
+    }
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; syncToScroll(); });
+    }, { passive: true });
+    window.addEventListener("resize", function () { measurePin(); syncToScroll(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePin);
+
+    var initial = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
+    select(initial === -1 ? 0 : initial, false);
+    section.classList.add("is-enhanced");
+    measurePin();
+    syncToScroll();
+  }
+
   initMobileMenu();
   initAiToggle();
   initProcessShelves();
+  initServices();
 })();
