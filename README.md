@@ -1,28 +1,31 @@
-# Website
+# Figlab website
 
-A static website built with plain HTML, CSS and vanilla JavaScript.
-No frameworks, no Node.js, no build step: the files in this folder are exactly
-what gets uploaded to the server.
+A static website built from the Figma file **Figlab – Adaptive**
+(frame "01–04 Header, hero & logos", 1920px desktop).
+Plain HTML, CSS and vanilla JavaScript: no frameworks, no Node.js, no build step.
 
-## Structure
+Built so far: **navigation** and **hero** (including the animated architecture diagram).
+
+## What to upload
+
+Upload the **contents of the `website` folder** to your hosting server:
 
 ```
-website/
-├── index.html          Home page
-├── about.html          About page
-├── services.html       Services page (includes tabs + accordion examples)
-├── assets/
-│   ├── css/main.css    Shared styling: colors, fonts, spacing, layouts, components, responsive rules
-│   ├── js/main.js      Behavior: navigation, mobile menu, tabs, accordions
-│   ├── js/animations.js  Scroll reveal, scroll effects and animation triggers
-│   ├── images/         Images, icons and exported Figma assets
-│   └── fonts/          Locally hosted fonts (where licensing permits)
-└── README.md
+website/                ← upload everything inside this folder
+├── index.html
+└── assets/
+    ├── css/main.css    All styling
+    ├── js/main.js      Navigation, mobile menu, AI switch
+    ├── js/animations.js  Hero diagram animation
+    ├── images/         Logo and icon SVGs exported from Figma
+    └── fonts/          Self-hosted web fonts
 ```
 
-## Local preview
+You do not need to upload `README.md`, `.gitignore` or the `.git` folder.
 
-From inside this `website` folder, run:
+## Preview locally
+
+From inside the `website` folder, run:
 
 ```bash
 python3 -m http.server 8000
@@ -30,47 +33,67 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. Stop the server with `Ctrl + C`.
 
-(Python 3 ships with macOS developer tools and most Linux systems. You can also
-open `index.html` directly in a browser, but a local server behaves more like
-real hosting.)
+(A local server is recommended over double-clicking `index.html`, because
+browsers restrict local fonts when a page is opened straight from disk.)
 
-## Uploading to your hosting server
+## Upload to your hosting server
 
-1. Connect to your host with FTP/SFTP (e.g. FileZilla, Cyberduck) or the host's
-   File Manager.
-2. Open the web root folder (often `public_html`, `www` or `htdocs`).
-3. Upload the **contents** of this `website` folder: the `.html` files and the
-   `assets` folder. Keep the folder structure as it is.
-4. You do not need to upload `README.md`, `.gitignore` or the `.git` folder.
+1. Connect with your host's File Manager, or an FTP/SFTP app such as
+   FileZilla or Cyberduck.
+2. Open the web root folder (usually `public_html`, `www` or `htdocs`).
+3. Upload `index.html` and the whole `assets` folder, keeping the folder
+   structure exactly as it is.
+4. Visit your domain. All paths are relative, so the site also works in a
+   subfolder (for example `example.com/figlab/`).
 
-All links and asset paths are relative, so the site also works if it is placed
-in a subfolder (e.g. `example.com/site/`).
+## Fonts
 
-## Working on the site
+All three fonts are self-hosted from `assets/fonts/` (Latin character set),
+so the site makes no requests to Google or any other outside service.
+All are free to use under the SIL Open Font License.
 
-- **New page:** copy an existing page (e.g. `about.html`), change its `<title>`,
-  description and content, then add a link to it in the `<nav>` of every page.
-  Set `aria-current="page"` on that page's own nav link.
-- **Colors, fonts, spacing:** edit the variables at the top of
-  `assets/css/main.css` (section "Design tokens").
-- **Local fonts:** put `.woff2` files in `assets/fonts/` and uncomment the
-  `@font-face` block at the top of `main.css`.
-- **Scroll animations:** add `data-animate="fade-up"` to any element. Options:
-  `fade-up`, `fade-down`, `fade-left`, `fade-right`, `zoom-in`. Add
-  `data-animate-delay="200"` for a delay in milliseconds, or
-  `data-animate-repeat` to replay it each time it scrolls into view.
-  Animations are skipped for visitors who have "reduce motion" turned on.
-- **Tabs / accordions:** see the markup in `services.html`. Use
-  `data-accordion="single"` to allow only one open item at a time.
+| Font | Used for | File |
+|---|---|---|
+| Host Grotesk | Logo, navigation, headline, buttons | `host-grotesk-latin.woff2` |
+| Instrument Sans | "AI-enabled" line, intro paragraph | `instrument-sans-latin.woff2` |
+| JetBrains Mono | Diagram labels, status line, legend | `jetbrains-mono-latin.woff2` |
 
-## Version control
+## Behavior
 
-The project uses Git:
+- **Navigation:** full menu from 1280px wide. Below that, a menu button opens
+  a panel (closes with Escape, by picking a link, or by clicking outside).
+- **AI switch:** turns the AI service in the diagram on and off. It is a
+  keyboard-accessible switch (`role="switch"`).
+- **Diagram:** boots in ~2.3 s, then shows live request traffic. Hover a block
+  or a legend chip (or tab to a chip) to see what that service does. The core
+  layers spread apart as you scroll the hero away. It pauses when off-screen
+  or in a background tab.
+- **Reduced motion:** visitors with "reduce motion" turned on see the finished
+  diagram with no traffic, and no transitions.
+- If JavaScript fails, all text, links and buttons still show and work; only
+  the diagram is missing.
 
-```bash
-git status
-```
+## Layout sizes
 
-```bash
-git add -A && git commit -m "Describe the change"
-```
+The Figma file has a 1920px desktop frame only, so smaller layouts were inferred:
+
+| Width | Layout |
+|---|---|
+| 1280px and up | Design layout; type and spacing scale down from the 1920 values |
+| 1200–1279px | Same, with the menu button instead of the full navigation |
+| Below 1200px | Hero stacks: text first, diagram below |
+| Below 768px | Smaller text, squarer diagram |
+| Down to 320px | No horizontal scrolling |
+
+## Still to do
+
+- **Link targets:** the navigation and buttons point to `#services`,
+  `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
+  Those sections are not built yet, so the links do not go anywhere until they
+  are added (or until you replace the links with real page URLs).
+- **Services / Technologies / Portfolio** show a "+" in the design, which
+  suggests drop-down menus. Their contents are not in the design yet, so they
+  are plain links for now.
+- The **client-logo strip** below the hero ("Powering digital products for
+  ambitious businesses") is part of the same Figma frame but was left out,
+  because only the nav and hero were requested.

@@ -1,10 +1,14 @@
 /**
- * main.js — general website behavior
- * Navigation, mobile menu, tabs, accordions and small helpers.
- * Plain JavaScript, no dependencies. Loaded with `defer`, so the DOM is ready.
+ * main.js — navigation and general interactions
+ * - Mobile menu (below 1280px)
+ * - AI toggle switch in the hero
+ * Plain JavaScript, no dependencies. Loaded with `defer`.
  */
 (function () {
   "use strict";
+
+  // Must match the navigation breakpoint in main.css (max-width: 1279px)
+  var DESKTOP_NAV = window.matchMedia("(min-width: 1280px)");
 
   /* Mobile menu ----------------------------------------------------------- */
   function initMobileMenu() {
@@ -12,111 +16,62 @@
     var nav = document.getElementById("site-nav");
     if (!toggle || !nav) return;
 
+    function isOpen() {
+      return toggle.getAttribute("aria-expanded") === "true";
+    }
+
     function setOpen(open) {
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
     }
 
     toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+      setOpen(!isOpen());
+      if (isOpen()) {
+        var firstLink = nav.querySelector("a");
+        if (firstLink) firstLink.focus();
+      }
     });
 
-    // Close on Escape
+    // Escape closes the menu and returns focus to the button
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      if (event.key === "Escape" && isOpen()) {
         setOpen(false);
         toggle.focus();
       }
     });
 
-    // Close when a link is chosen
+    // Choosing a link closes the menu
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) setOpen(false);
     });
 
-    // Reset when resizing back to desktop
-    window.matchMedia("(min-width: 721px)").addEventListener("change", function (mq) {
+    // Clicking outside the header closes the menu
+    document.addEventListener("click", function (event) {
+      if (isOpen() && !event.target.closest(".site-header")) setOpen(false);
+    });
+
+    // Reset when the window grows to the desktop layout
+    DESKTOP_NAV.addEventListener("change", function (mq) {
       if (mq.matches) setOpen(false);
     });
   }
 
-  /* Tabs ------------------------------------------------------------------
-     Markup: [data-tabs] > [role=tablist] > [role=tab][aria-controls]
-             plus [role=tabpanel] elements with matching ids. */
-  function initTabs() {
-    document.querySelectorAll("[data-tabs]").forEach(function (container) {
-      var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
+  /* AI toggle -------------------------------------------------------------
+     A role="switch" button. It flips aria-checked and announces the change
+     with a "figlab:ai-toggle" event that animations.js listens for.
+     The switch keeps working even if the animation script does not load. */
+  function initAiToggle() {
+    var toggle = document.getElementById("aiToggle");
+    if (!toggle) return;
 
-      function select(tab) {
-        tabs.forEach(function (t) {
-          var selected = t === tab;
-          t.setAttribute("aria-selected", String(selected));
-          t.tabIndex = selected ? 0 : -1;
-          var panel = document.getElementById(t.getAttribute("aria-controls"));
-          if (panel) panel.hidden = !selected;
-        });
-      }
-
-      tabs.forEach(function (tab, index) {
-        tab.addEventListener("click", function () {
-          select(tab);
-        });
-
-        // Arrow keys move between tabs
-        tab.addEventListener("keydown", function (event) {
-          var next = null;
-          if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
-          if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
-          if (event.key === "Home") next = tabs[0];
-          if (event.key === "End") next = tabs[tabs.length - 1];
-          if (next) {
-            event.preventDefault();
-            select(next);
-            next.focus();
-          }
-        });
-      });
-    });
-  }
-
-  /* Accordions ------------------------------------------------------------
-     Markup: [data-accordion] .accordion-trigger[aria-controls]
-     Add data-accordion="single" to keep only one item open at a time. */
-  function initAccordions() {
-    document.querySelectorAll("[data-accordion]").forEach(function (accordion) {
-      var single = accordion.getAttribute("data-accordion") === "single";
-      var triggers = accordion.querySelectorAll(".accordion-trigger");
-
-      triggers.forEach(function (trigger) {
-        trigger.addEventListener("click", function () {
-          var open = trigger.getAttribute("aria-expanded") !== "true";
-
-          if (single && open) {
-            triggers.forEach(function (other) {
-              if (other !== trigger) toggleItem(other, false);
-            });
-          }
-          toggleItem(trigger, open);
-        });
-      });
-    });
-
-    function toggleItem(trigger, open) {
-      trigger.setAttribute("aria-expanded", String(open));
-      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
-      if (panel) panel.hidden = !open;
-    }
-  }
-
-  /* Footer year ----------------------------------------------------------- */
-  function initYear() {
-    document.querySelectorAll("[data-year]").forEach(function (el) {
-      el.textContent = new Date().getFullYear();
+    toggle.addEventListener("click", function () {
+      var on = toggle.getAttribute("aria-checked") !== "true";
+      toggle.setAttribute("aria-checked", String(on));
+      document.dispatchEvent(new CustomEvent("figlab:ai-toggle", { detail: { on: on } }));
     });
   }
 
   initMobileMenu();
-  initTabs();
-  initAccordions();
-  initYear();
+  initAiToggle();
 })();

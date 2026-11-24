@@ -1,66 +1,108 @@
 /* ==========================================================================
-   main.css — shared styling for every page
+   Figlab — main.css
+   Source: Figma "Figlab - Adaptive", frame "01–04 Header, hero & logos"
+   (1920px desktop). Tablet and mobile layouts are inferred.
+
    1. Fonts
-   2. Design tokens (colors, type, spacing)
-   3. Base / reset
-   4. Layout
-   5. Components
-   6. Animation states (used by animations.js)
-   7. Responsive rules
+   2. Design tokens
+   3. Reset / base
+   4. Typography
+   5. Layout
+   6. Components   (logo, buttons, AI toggle, mobile menu button)
+   7. Page sections (header + navigation, hero, hero diagram)
+   8. Utilities
+   9. Animations
+   10. Responsive rules
    ========================================================================== */
 
-/* 1. Fonts ---------------------------------------------------------------
-   To host a font locally, put the .woff2 file in assets/fonts/ and
-   uncomment the block below (check the font's license first).
-   Paths are relative to this CSS file.
 
+/* 1. Fonts ----------------------------------------------------------------
+   Self-hosted variable fonts (Latin subset), all SIL Open Font License.
+   One file per family covers every weight in the range. */
 @font-face {
-  font-family: "BrandFont";
-  src: url("../fonts/BrandFont-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Host Grotesk";
+  src: url("../fonts/host-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 800;
   font-style: normal;
   font-display: swap;
 }
-*/
 
-/* 2. Design tokens ------------------------------------------------------- */
-:root {
-  /* Colors */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f5f4;
-  --color-text: #1c1917;
-  --color-muted: #57534e;
-  --color-border: #e7e5e4;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
-  --color-on-primary: #ffffff;
-
-  /* Type */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-body);
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: clamp(2rem, 5vw, 3.25rem);
-
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-7: 5rem;
-
-  /* Misc */
-  --container: 72rem;
-  --radius: 8px;
-  --header-height: 4rem;
-  --transition: 200ms ease;
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
 }
 
-/* 3. Base / reset -------------------------------------------------------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* 2. Design tokens -------------------------------------------------------- */
+:root {
+  /* Colors (Figma variables: Primary, Lime, Orange, Base/White) */
+  --color-primary: #004822;
+  --color-logo: #004024;
+  --color-lime: #adff00;
+  --color-lime-hover: #9cf000;
+  --color-orange: #f32801;
+  --color-white: #ffffff;
+  --color-bg: #f8f9f3;
+  --color-border: rgb(0 72 34 / 0.1);
+  --color-muted: #3d6f55;
+  --color-toggle-off: #c9d1c4;
+  --color-chip-border: #dce3d6;
+  --color-ai: #e5431d;
+
+  /* Font families */
+  --font-display: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Type scale (Figma: Display XL 112, H3 28, Body large 22, Button 16) */
+  --type-display-xl: 112px;
+  --type-h3: 28px;
+  --type-body-lg: 22px;
+  --type-button: 16px;
+  --type-nav: 16px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Page gutter: 80px at 1920, scales down to 16px */
+  --gutter: clamp(16px, 4.1667vw, 80px);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --container-max: 1920px;
+  --control-height: 48px;
+  --header-pad-y: 16px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-toggle: 350ms;
+}
+
+
+/* 3. Reset / base --------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -69,55 +111,522 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--color-text);
+  min-width: 320px;
   background: var(--color-bg);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-  margin: 0 0 var(--space-3);
+h1,
+p,
+ul {
+  margin: 0;
 }
 
-h1 { font-size: var(--text-2xl); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-lg); }
-
-p {
-  margin: 0 0 var(--space-3);
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 img,
 svg,
-video {
+canvas {
   display: block;
   max-width: 100%;
-  height: auto;
 }
 
 a {
-  color: var(--color-primary);
+  color: inherit;
 }
 
-a:hover {
-  color: var(--color-primary-hover);
+button {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.visually-hidden {
+
+/* 4. Typography ----------------------------------------------------------- */
+
+/* Display XL — Host Grotesk Regular, 112 / 0.9, uppercase */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-display-xl);
+  line-height: 0.9;
+  letter-spacing: -0.0446em;
+  text-transform: uppercase;
+}
+
+/* H3 — Instrument Sans Medium, 28 / 1.2 */
+.text-h3 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--type-h3);
+  line-height: 1.2;
+  letter-spacing: -0.5012px;
+}
+
+/* Body large — Instrument Sans Regular, 22 / 1.3 */
+.text-body-lg {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--type-body-lg);
+  line-height: 1.3;
+  letter-spacing: -0.11px;
+}
+
+
+/* 5. Layout --------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+
+/* 6. Components ----------------------------------------------------------- */
+
+/* Logo: two-part mark stacked in one grid cell, plus the wordmark */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.882px;
+  flex: none;
+  color: var(--color-logo);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.logo__mark {
+  display: inline-grid;
+  grid-template-areas: "mark";
+  place-items: start;
+}
+
+.logo__mark > img {
+  grid-area: mark;
+}
+
+.logo__mark-inner {
+  margin-left: 11.22px;
+}
+
+.logo__mark-outer {
+  margin-top: 2.42px;
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 39.82px;
+  line-height: 39.422px;
+  letter-spacing: -1.7647px;
+  white-space: nowrap;
+}
+
+/* Buttons: label box + optional 48px arrow box (Figma "Button") */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.button {
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.button__label,
+.button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.button__label {
+  padding: 12px var(--space-18);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--type-button);
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.button__icon {
+  width: var(--control-height);
+  padding: 13px;
+}
+
+.button__icon img {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.button--primary .button__label,
+.button--primary .button__icon {
+  background: var(--color-lime);
+}
+
+.button--secondary .button__label {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.button--primary:hover .button__label,
+.button--primary:hover .button__icon {
+  background: var(--color-lime-hover);
+}
+
+.button--primary:hover .button__icon img {
+  transform: translateX(3px);
+}
+
+.button--secondary:hover .button__label {
+  border-color: var(--color-primary);
+}
+
+/* AI toggle (role="switch") — Figma "Button - Toggle AI" */
+.ai-toggle {
+  position: relative;
+  flex: none;
+  width: 59.947px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange);
+  cursor: pointer;
+  filter:
+    drop-shadow(0.895px 1.789px 1.789px rgb(243 40 1 / 0.1))
+    drop-shadow(1.789px 5.368px 3.132px rgb(243 40 1 / 0.09))
+    drop-shadow(4.474px 13.421px 4.026px rgb(243 40 1 / 0.05));
+  transition: background-color var(--duration-toggle) var(--ease-out), filter var(--duration-toggle) var(--ease-out);
+}
+
+/* Knob: 27.956px, 3.02px inset */
+.ai-toggle::after {
+  content: "";
   position: absolute;
+  top: 3.02px;
+  left: 3.02px;
+  width: 27.956px;
+  height: 27.956px;
+  border: 1.308px solid rgb(255 255 255 / 0.8);
+  border-radius: 50%;
+  background: #fafafa;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+  transform: translateX(25.95px);
+  transition: transform var(--duration-toggle) var(--ease-out);
+}
+
+.ai-toggle[aria-checked="false"] {
+  background: var(--color-toggle-off);
+  filter: none;
+}
+
+.ai-toggle[aria-checked="false"]::after {
+  transform: translateX(0);
+}
+
+.ai-toggle:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Mobile menu button (shown below 1280px) */
+.nav-toggle {
+  display: none;
+  position: relative;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  margin-left: -10px;
+  background: var(--color-primary);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.nav-toggle__bars {
+  top: 50%;
+  margin-top: -1px;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  left: 0;
+  margin-left: 0;
+}
+
+.nav-toggle__bars::before { top: -6px; }
+.nav-toggle__bars::after  { top: 6px; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+
+/* 7. Page sections -------------------------------------------------------- */
+
+/* --- Header + navigation (Figma "Container", 1920 × 81) --- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-40);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--header-pad-y) var(--gutter);
+}
+
+.site-header .logo {
+  width: 173px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: var(--space-40);
+  min-width: 0;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  /* 48px at 1920, 24px at 1280 */
+  gap: clamp(24px, calc(3.75vw - 24px), 48px);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-nav);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+/* "+" icon on menu items with more content (two 12 × 2px bars in an 18px box) */
+.site-nav__link--more::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+  transition: transform var(--duration-fast) ease;
+}
+
+.site-nav__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.site-nav__link--more:hover::after {
+  transform: rotate(90deg);
+}
+
+.site-nav__cta {
+  flex: none;
+}
+
+/* --- Hero (Figma "Frame 239" + "Hero diagram") ---
+   Desktop grid: three tracks taken from the 1920 frame (gutter 80):
+   884 | 133 | 823. Copy spans tracks 1–2, diagram spans 2–3, so they
+   overlap by 133px exactly as in the design. */
+.hero {
+  position: relative;
+  overflow: clip;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 884fr) minmax(0, 133fr) minmax(0, 823fr);
+  align-items: start;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(48px, 5.8333vw, 112px) 0 clamp(48px, 5.8333vw, 112px) var(--gutter);
+}
+
+.hero__copy {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-64);
+}
+
+.hero__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.hero__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  white-space: nowrap;
+}
+
+/* 112px at 1920, scaling with the window so the title keeps its two lines */
+.hero__title {
+  font-size: clamp(56px, 5.8333vw, var(--type-display-xl));
+}
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  max-width: 540px;
+}
+
+/* --- Hero diagram --- */
+.hero__visual {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  margin-top: clamp(24px, 2.6vw, 50px);
+  /* The log + legend may run into the hero's bottom padding, so the hero
+     keeps the design's height (bottom at 812px on the 1920 frame). */
+  margin-bottom: calc(-1 * clamp(48px, 5.8333vw, 112px));
+  min-width: 0;
+}
+
+/* The canvas reads --diagram-rows and --diagram-origin-y (see animations.js):
+   rows    = how many grid units fit vertically (smaller = larger drawing)
+   origin  = vertical position of the Laravel core, as a fraction of height */
+.tech-anim {
+  --diagram-rows: 7.1;
+  --diagram-origin-y: 0.6267;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 955 / 525;
+}
+
+.tech-anim canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.tech-log {
+  min-height: 1.6em;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tech-log b {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.tech-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: var(--space-8);
+}
+
+.chip {
+  padding: 4px 9px;
+  border: 1px solid var(--color-chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.chip:hover,
+.chip:focus-visible,
+.chip.is-active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.chip--ai {
+  border-color: rgb(229 67 29 / 0.35);
+  color: var(--color-ai);
+}
+
+
+/* 8. Utilities ------------------------------------------------------------ */
+.visually-hidden {
+  position: absolute !important;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -130,384 +639,176 @@ a:hover {
 
 .skip-link {
   position: absolute;
-  left: var(--space-3);
-  top: -100%;
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-text);
-  color: var(--color-bg);
+  top: -100px;
+  left: var(--space-16);
   z-index: 100;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: none;
 }
 
 .skip-link:focus {
-  top: var(--space-3);
+  top: var(--space-16);
 }
 
-/* 4. Layout -------------------------------------------------------------- */
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-  padding-inline: var(--space-4);
-}
 
-.container.narrow {
-  max-width: 48rem;
-}
-
-.section {
-  padding-block: var(--space-7);
-}
-
-.section-alt {
-  background: var(--color-bg-alt);
-}
-
-.grid {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.grid-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-6);
-  align-items: center;
-}
-
-/* 5. Components ---------------------------------------------------------- */
-
-/* Header + navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  transition: box-shadow var(--transition);
-}
-
-/* Added by animations.js once the page is scrolled */
-.site-header.is-scrolled {
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: var(--header-height);
-}
-
-.logo {
-  font-weight: 700;
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.site-nav ul {
-  display: flex;
-  gap: var(--space-5);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.site-nav a {
-  color: var(--color-muted);
-  text-decoration: none;
-}
-
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
-  color: var(--color-text);
-}
-
-.site-nav a[aria-current="page"] {
-  font-weight: 600;
-}
-
-/* Mobile menu button (hidden on desktop) */
-.nav-toggle {
-  display: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  position: relative;
-}
-
-.nav-toggle-bar,
-.nav-toggle-bar::before,
-.nav-toggle-bar::after {
-  position: absolute;
-  left: 50%;
-  width: 1.5rem;
-  height: 2px;
-  background: var(--color-text);
-  transition: transform var(--transition), opacity var(--transition);
-}
-
-.nav-toggle-bar {
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.nav-toggle-bar::before,
-.nav-toggle-bar::after {
-  content: "";
-  transform: translateX(-50%);
-}
-
-.nav-toggle-bar::before { top: -7px; }
-.nav-toggle-bar::after { top: 7px; }
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar {
-  background: transparent;
-}
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before {
-  transform: translateX(-50%) translateY(7px) rotate(45deg);
-}
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after {
-  transform: translateX(-50%) translateY(-7px) rotate(-45deg);
-}
-
-/* Hero and page header */
-.hero {
-  padding-block: var(--space-7);
-}
-
-.page-header {
-  padding-block: var(--space-6) var(--space-3);
-}
-
-.lead {
-  font-size: var(--text-lg);
-  color: var(--color-muted);
-  max-width: 40rem;
-}
-
-/* Buttons */
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-
-.button {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background var(--transition), color var(--transition);
-}
-
-.button:hover {
-  background: var(--color-primary-hover);
-  color: var(--color-on-primary);
-}
-
-.button-secondary {
-  background: transparent;
-  color: var(--color-primary);
-}
-
-.button-secondary:hover {
-  background: var(--color-bg-alt);
-  color: var(--color-primary-hover);
-}
-
-/* Cards */
-.card {
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg);
-}
-
-.card p:last-child {
-  margin-bottom: 0;
-}
-
-.image-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  background: var(--color-bg-alt);
-  color: var(--color-muted);
-}
-
-/* Tabs */
-.tab-list {
-  display: flex;
-  gap: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-  overflow-x: auto;
-}
-
-.tab {
-  padding: var(--space-3) var(--space-4);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font: inherit;
-  color: var(--color-muted);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.tab[aria-selected="true"] {
-  color: var(--color-text);
-  border-bottom-color: var(--color-primary);
-  font-weight: 600;
-}
-
-.tab-panel {
-  padding-top: var(--space-5);
-}
-
-/* Accordion */
-.accordion-item {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.accordion-item h3 {
-  margin: 0;
-  font-size: var(--text-base);
-}
-
-.accordion-trigger {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: var(--space-4) 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--color-text);
-  text-align: left;
-  cursor: pointer;
-}
-
-.accordion-trigger::after {
-  content: "+";
-  font-size: var(--text-lg);
-  transition: transform var(--transition);
-}
-
-.accordion-trigger[aria-expanded="true"]::after {
-  transform: rotate(45deg);
-}
-
-.accordion-panel {
-  padding-bottom: var(--space-4);
-  color: var(--color-muted);
-}
-
-/* Footer */
-.site-footer {
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-/* 6. Animation states ----------------------------------------------------
-   animations.js adds .js-animate to <html>, so content stays visible if
-   JavaScript is off. Elements with [data-animate] start hidden and get
-   .is-visible when they scroll into view. */
-.js-animate [data-animate] {
-  opacity: 0;
-  transition: opacity 600ms ease, transform 600ms ease;
-  transition-delay: var(--animate-delay, 0ms);
-}
-
-.js-animate [data-animate="fade-up"]    { transform: translateY(24px); }
-.js-animate [data-animate="fade-down"]  { transform: translateY(-24px); }
-.js-animate [data-animate="fade-left"]  { transform: translateX(24px); }
-.js-animate [data-animate="fade-right"] { transform: translateX(-24px); }
-.js-animate [data-animate="zoom-in"]    { transform: scale(0.95); }
-
-.js-animate [data-animate].is-visible {
-  opacity: 1;
-  transform: none;
+/* 9. Animations ----------------------------------------------------------- */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .js-animate [data-animate] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* 7. Responsive rules ---------------------------------------------------- */
-@media (max-width: 900px) {
-  .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
+
+/* 10. Responsive rules ---------------------------------------------------- */
+
+/* Below 1600: tighten the header gaps so the full nav still fits */
+@media (max-width: 1599px) {
+  .site-header__inner,
+  .site-nav {
+    gap: var(--space-24);
   }
 }
 
-@media (max-width: 720px) {
+/* Below 1280: collapse the navigation into a menu panel */
+@media (max-width: 1279px) {
+  .site-header__inner {
+    justify-content: space-between;
+  }
+
   .nav-toggle {
     display: block;
   }
 
   .site-nav {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-24);
+    padding: var(--space-8) var(--gutter) var(--space-24);
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    display: none;
+    box-shadow: 0 16px 32px rgb(0 72 34 / 0.08);
   }
 
   .site-nav.is-open {
-    display: block;
+    display: flex;
+    animation: menu-in var(--duration-fast) var(--ease-out);
   }
 
-  .site-nav ul {
+  .site-nav__list {
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
-    padding: var(--space-2) var(--space-4) var(--space-4);
   }
 
-  .site-nav a {
-    display: block;
-    padding: var(--space-3) 0;
+  .site-nav__list li + li {
+    border-top: 1px solid var(--color-border);
   }
 
-  .grid-3,
-  .split {
-    grid-template-columns: 1fr;
+  .site-nav__link {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-16) 0;
+    font-size: 18px;
   }
 
-  .section {
-    padding-block: var(--space-6);
+  .site-nav__cta {
+    align-self: flex-start;
+  }
+}
+
+/* Below 1200: the hero stacks — copy first, diagram underneath */
+@media (max-width: 1199px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-24);
+    padding-right: var(--gutter);
+  }
+
+  .hero__copy,
+  .hero__visual {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero__visual {
+    width: 100%;
+    max-width: 955px;
+    margin: 0 auto;
+  }
+
+  /* LARAVEL-POWERED is ~8.75em wide: size it to the available width */
+  .hero__title {
+    font-size: min(96px, calc((100vw - 2 * var(--gutter)) / 8.9));
+  }
+}
+
+/* Tablet and smaller: smaller type */
+@media (max-width: 767px) {
+  .hero__copy {
+    gap: var(--space-40);
+  }
+
+  .hero__heading-group {
+    gap: var(--space-16);
+  }
+
+  .hero__kicker {
+    gap: var(--space-8) var(--space-12);
+    font-size: 20px;
+  }
+
+  .hero__body {
+    gap: var(--space-24);
+  }
+
+  .hero__lede {
+    font-size: 18px;
+  }
+
+  /* Taller diagram box on phones: the drawing is limited by width here */
+  .tech-anim {
+    --diagram-rows: 9.2;
+    --diagram-origin-y: 0.56;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Small phones: logo wordmark a little smaller, buttons can stack */
+@media (max-width: 379px) {
+  .site-header .logo {
+    width: auto;
+  }
+
+  .logo__text {
+    font-size: 32px;
+    line-height: 32px;
+    letter-spacing: -1.4px;
+  }
+
+  .button__label {
+    padding-inline: 14px;
   }
 }
