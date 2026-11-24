@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | Site Name</title>
+  <meta name="description" content="Services offered by Site Name.">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Site Name</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <h1 data-animate="fade-up">Services</h1>
+        <p class="lead" data-animate="fade-up" data-animate-delay="100">
+          An overview of what you offer.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tabs: buttons need role="tab" + aria-controls; panels need role="tabpanel" -->
+    <section class="section">
+      <div class="container">
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Service categories">
+            <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Service one</button>
+            <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Service two</button>
+            <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Service three</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h2>Service one</h2>
+            <p>Describe the first service here.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <h2>Service two</h2>
+            <p>Describe the second service here.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <h2>Service three</h2>
+            <p>Describe the third service here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion: each item is a button followed by its panel -->
+    <section class="section section-alt">
+      <div class="container narrow">
+        <h2 data-animate="fade-up">Frequently asked questions</h2>
+        <div class="accordion" data-accordion>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+                First question?
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+              <p>Answer to the first question.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+                Second question?
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+              <p>Answer to the second question.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Site Name. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Site Name</title>
+  <meta name="description" content="Short description of the website.">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Site Name</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1 data-animate="fade-up">A clear headline for the home page</h1>
+        <p class="lead" data-animate="fade-up" data-animate-delay="100">
+          One or two sentences that say what you do and who it is for.
+        </p>
+        <div class="button-row" data-animate="fade-up" data-animate-delay="200">
+          <a class="button" href="services.html">View services</a>
+          <a class="button button-secondary" href="about.html">About us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-animate="fade-up">What we offer</h2>
+        <div class="grid grid-3">
+          <article class="card" data-animate="fade-up">
+            <h3>First feature</h3>
+            <p>A short description of this feature or benefit.</p>
+          </article>
+          <article class="card" data-animate="fade-up" data-animate-delay="100">
+            <h3>Second feature</h3>
+            <p>A short description of this feature or benefit.</p>
+          </article>
+          <article class="card" data-animate="fade-up" data-animate-delay="200">
+            <h3>Third feature</h3>
+            <p>A short description of this feature or benefit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Site Name. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
