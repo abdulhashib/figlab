@@ -264,12 +264,16 @@
          Click a name or use ↑/↓ to switch. main.js adds .is-enhanced; without
          JavaScript all three services are shown one after another. -->
     <section class="services" id="services" aria-labelledby="services-title" data-services>
-      <div class="services__pin container">
+      <!-- The heading scrolls normally; only the stage below pins on desktop -->
+      <div class="services__head container">
         <div class="section-head section-head--wide">
           <h2 class="section-head__title text-display" id="services-title">We build software that moves businesses forward.</h2>
           <p class="section-head__text text-body-lg text-secondary">Three ways to work with us, depending on where you are.</p>
         </div>
+      </div>
 
+      <div class="services__track">
+       <div class="services__stage container">
         <div class="services__layout">
           <div class="services__index" role="tablist" aria-orientation="vertical" aria-label="Ways to work with us">
             <button class="services__tab text-h4" type="button" role="tab" id="service-tab-1" aria-controls="service-panel-1" aria-selected="true">Fractional CTO</button>
@@ -347,6 +351,7 @@
             </article>
           </div>
         </div>
+       </div>
       </div>
     </section>
   </main>

@@ -132,7 +132,11 @@
   function initServices() {
     var section = document.querySelector("[data-services]");
     if (!section) return;
-    var pin = section.querySelector(".services__pin");
+    // The stage (names, text, photo) pins inside the track; the heading above
+    // scrolls normally
+    var pin = section.querySelector(".services__stage");
+    var track = section.querySelector(".services__track");
+    if (!pin || !track) return;
     var tabs = Array.prototype.slice.call(section.querySelectorAll('[role="tab"]'));
     var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
     if (!tabs.length || panels.indexOf(null) !== -1) return;
@@ -159,10 +163,10 @@
 
     // How far through the pinned stretch the page has scrolled (0–1)
     function pinMetrics() {
-      var rect = section.getBoundingClientRect();
+      var rect = track.getBoundingClientRect();
       var pinHeight = pin.offsetHeight;
       var topOffset = Math.min(0, window.innerHeight - pinHeight);
-      var distance = Math.max(1, section.offsetHeight - pinHeight);
+      var distance = Math.max(1, track.offsetHeight - pinHeight);
       return { rect: rect, topOffset: topOffset, distance: distance };
     }
 
@@ -176,8 +180,8 @@
     function go(index, moveFocus) {
       if (isPinned()) {
         var m = pinMetrics();
-        var sectionTop = window.scrollY + m.rect.top;
-        var target = sectionTop - m.topOffset + ((index + 0.5) / tabs.length) * m.distance;
+        var trackTop = window.scrollY + m.rect.top;
+        var target = trackTop - m.topOffset + ((index + 0.5) / tabs.length) * m.distance;
         window.scrollTo({ top: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
       }
       select(index, moveFocus);

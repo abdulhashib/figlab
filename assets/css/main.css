@@ -451,7 +451,9 @@ button {
 }
 
 /* Arrow drawn from assets/images/icon-arrow.svg as a mask, so it can
-   change color on hover */
+   change color on hover. The SVG is embedded as a data URI because
+   browsers block mask images loaded from files on file:// pages; edit
+   icon-arrow.svg and re-encode if the icon changes. (Same for the tick.) */
 .button__icon {
   width: var(--control-height);
   color: var(--color-primary);
@@ -462,8 +464,8 @@ button {
   width: calc(22 * var(--px));
   height: calc(22 * var(--px));
   background: currentColor;
-  -webkit-mask: url("../images/icon-arrow.svg") center / contain no-repeat;
-  mask: url("../images/icon-arrow.svg") center / contain no-repeat;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg preserveAspectRatio="none" overflow="visible" style="display: block%3B" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"%3E %3Cg id="Frame"%3E %3Cpath id="Vector" d="M18 11L3 11" stroke-width="1.5" stroke="%23004822"/%3E %3Cpath id="Vector_2" d="M13 5.5L18.5 11L13 16.5" stroke-width="1.5" stroke="%23004822"/%3E %3C/g%3E %3C/svg%3E') center / contain no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg preserveAspectRatio="none" overflow="visible" style="display: block%3B" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"%3E %3Cg id="Frame"%3E %3Cpath id="Vector" d="M18 11L3 11" stroke-width="1.5" stroke="%23004822"/%3E %3Cpath id="Vector_2" d="M13 5.5L18.5 11L13 16.5" stroke-width="1.5" stroke="%23004822"/%3E %3C/g%3E %3C/svg%3E') center / contain no-repeat;
 }
 
 .button--primary .button__label,
@@ -544,8 +546,8 @@ button {
   min-height: 14px;
   margin-top: 0.2em;
   background: currentColor;
-  -webkit-mask: url("../images/icon-tick.svg") center / contain no-repeat;
-  mask: url("../images/icon-tick.svg") center / contain no-repeat;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg preserveAspectRatio="none" overflow="visible" style="display: block%3B" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"%3E %3Cg id="Tick"%3E %3Cpath id="Vector" d="M2.5 8.4L5.9 11.8L13.5 3.8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="%23004822"/%3E %3C/g%3E %3C/svg%3E') center / contain no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg preserveAspectRatio="none" overflow="visible" style="display: block%3B" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"%3E %3Cg id="Tick"%3E %3Cpath id="Vector" d="M2.5 8.4L5.9 11.8L13.5 3.8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="%23004822"/%3E %3C/g%3E %3C/svg%3E') center / contain no-repeat;
 }
 
 /* AI toggle (role="switch") — Figma "Button - Toggle AI" */
@@ -1154,28 +1156,30 @@ button {
    Panels share one grid cell and cross-fade. On desktop main.js pins the
    section and maps scroll to the active service (see section 10). */
 /* Full-viewport section: at least 100% of the visible screen (100dvh) on
-   every device, full width, never wider than the screen. If the content is
-   taller than the screen (short laptops, phones) the section grows with it,
-   so nothing is cut off; when there is spare height the content is centred. */
+   every device, full width, never wider than the screen. Content taller
+   than the screen makes the section taller, so nothing is cut off.
+   Structure: .services__head (heading, scrolls normally) then
+   .services__track > .services__stage (names, text, photo). On desktop
+   only the stage pins, so the heading is never cut off while pinned. */
 .services {
   --services-pin-height: var(--viewport-h);
   position: relative;
   width: 100%;
   max-width: 100%;
+  min-height: var(--viewport-h);
   overflow-x: clip;
 }
 
-.services__pin {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: var(--viewport-h);
+.services__head {
   padding-top: calc(72 * var(--px));
-  padding-bottom: calc(90 * var(--px));
 }
 
 .services .section-head {
   margin-bottom: calc(74 * var(--px));
+}
+
+.services__stage {
+  padding-bottom: calc(90 * var(--px));
 }
 
 .services__layout {
@@ -1432,20 +1436,25 @@ button {
     }
   }
 
-  /* Services pin: the pinned panel fills the screen (min 100dvh) and the
-     section is taller than it, so scrolling steps through the three
-     services (about 70% of a screen each). If the panel's content is taller
-     than the screen, it pins with its bottom edge at the bottom of the
-     screen instead, so every part stays reachable. */
-  .services.is-enhanced {
+  /* Services pin: the heading scrolls away normally, then the stage (names,
+     text, photo) pins as a full screen (min 100dvh) with its content
+     centred. The track is taller than the stage, so scrolling steps through
+     the three services (about 70% of a screen each). Only if the stage's
+     content is taller than the screen does it pin bottom-aligned, so every
+     part stays reachable. */
+  .services.is-enhanced .services__track {
     height: calc(var(--services-pin-height) + 140vh);
   }
 
-  /* --services-pin-height: the panel's measured height (main.js sets it):
-     the screen height, or the tallest service if that is taller */
-  .services.is-enhanced .services__pin {
+  /* --services-pin-height: the stage's measured height (main.js sets it) */
+  .services.is-enhanced .services__stage {
     position: sticky;
     top: min(0px, calc(var(--viewport-h) - var(--services-pin-height)));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--viewport-h);
+    padding-block: calc(40 * var(--px));
   }
 
   /* Exception to the type table: Figma's 1280/1440/2560/3840 frames scale
@@ -1668,8 +1677,12 @@ button {
 
   /* Services: no pinning; names above, then the chosen service with its
      photo underneath */
-  .services__pin {
-    padding-block: var(--section-space);
+  .services__head {
+    padding-top: var(--section-space);
+  }
+
+  .services__stage {
+    padding-bottom: var(--section-space);
   }
 
   .services .section-head {
