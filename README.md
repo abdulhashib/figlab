@@ -5,7 +5,8 @@ A static website built from the Figma file **Figlab – Adaptive**
 Plain HTML, CSS and vanilla JavaScript: no frameworks, no Node.js, no build step.
 
 Built so far: **navigation**, **hero** (including the animated architecture
-diagram) and the **client-logo strip**.
+diagram), the **client-logo strip** and the **process section** ("From idea
+to software that runs").
 
 ## What to upload
 
@@ -73,6 +74,10 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Process section:** five steps, one open at a time. On desktop the steps
+  sit side by side and the open one slides wide; on tablets and phones they
+  stack and the open one expands underneath. The line below fills to show
+  which step is open. Without JavaScript all five steps are shown open.
 - **Client logos:** the row scrolls slowly in a seamless loop and pauses while
   the pointer is over it. Change the speed with `--clients-speed` in
   `main.css` (time for one full loop; default 45s). To add or remove a logo,
@@ -109,8 +114,8 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Those sections are not built yet, so the links do not go anywhere until they
-  are added (or until you replace the links with real page URLs).
+  Only `#process` exists so far; the others do not go anywhere until those
+  sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they
   are plain links for now.

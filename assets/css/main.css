@@ -96,8 +96,8 @@
   --type-body-lg: clamp(1.0625rem, 0.983rem + 0.33vw, 1.375rem);   /* [22] */
   --type-body: clamp(1rem, 0.968rem + 0.13vw, 1.125rem);           /* [18] */
   --type-button: clamp(0.9375rem, 0.922rem + 0.07vw, 1rem);        /* [16] nav + buttons */
-  --type-body-sm: calc(16 * var(--px));                            /* [16] */
-  --type-caption: calc(14 * var(--px));                            /* [14] */
+  --type-body-sm: max(14px, calc(16 * var(--px)));                 /* [16] */
+  --type-caption: max(12px, calc(14 * var(--px)));                 /* [14] */
 
   /* Spacing (Figma --space-N tokens; values are design pixels) */
   --space-1: calc(4 * var(--px));
@@ -132,7 +132,10 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 200ms;
+  --duration-accordion: 280ms;  /* handoff: accordion height transition */
+  --duration-shelf: 550ms;      /* process shelf open/close ("Smart animate") */
   --duration-toggle: 350ms;
 }
 
@@ -295,7 +298,9 @@ button {
 }
 
 /* Section heading row: big title left, short paragraph right, bottom-aligned
-   (Figma "Frame 257": title 776 wide, text 422 wide, 80 below) */
+   (Figma "Frame 257": title 776 wide, text 422 wide, 80 below).
+   Widths are in em so the boxes grow with their type and keep the
+   design's line breaks (776 / 72 = 10.8em, 422 / 22 = 19.2em). */
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -305,12 +310,12 @@ button {
 }
 
 .section-head__title {
-  max-width: calc(776 * var(--px));
+  max-width: 10.8em;
 }
 
 .section-head__text {
   flex: none;
-  width: calc(422 * var(--px));
+  width: 19.2em;
 }
 
 
@@ -859,6 +864,217 @@ button {
 .client-logo--devnet     { height: calc(42 * var(--px)); }
 .client-logo--softzino   { height: calc(26.25 * var(--px)); }
 
+/* --- Process shelf (Figma component "Process shelf", Step=1…5) ---
+   Desktop: five steps in a row, 520 tall, 12 apart. Folded steps are 180
+   wide; the open one takes the rest (992 at 1920). Opening animates
+   flex-grow, and the open panel keeps its full width so its text never
+   reflows mid-animation. Each color modifier sets three variables:
+   --step-bg, --step-fg (titles) and --step-muted (numbers, captions,
+   description). */
+.process-step--surface {
+  --step-bg: var(--color-surface);
+  --step-fg: var(--color-primary);
+  --step-muted: var(--color-text-secondary);
+}
+
+.process-step--lime-soft {
+  --step-bg: var(--color-lime-soft);
+  --step-fg: var(--color-primary);
+  --step-muted: var(--color-text-secondary);
+}
+
+.process-step--lime {
+  --step-bg: var(--color-lime);
+  --step-fg: var(--color-primary);
+  --step-muted: var(--color-primary);
+}
+
+.process-step--inverse {
+  --step-bg: var(--color-bg-inverse);
+  --step-fg: var(--color-text-on-inverse);
+  --step-muted: var(--color-text-on-inverse-muted);
+}
+
+.process-step--inverse-deep {
+  --step-bg: var(--color-bg-inverse-deep);
+  --step-fg: var(--color-text-on-inverse);
+  --step-muted: var(--color-text-on-inverse-muted);
+}
+
+.process-shelf__row {
+  display: flex;
+  gap: var(--space-3);
+  height: calc(520 * var(--px));
+}
+
+.process-step {
+  position: relative;
+  flex: 0 0 calc(180 * var(--px));
+  min-width: 0;
+  overflow: hidden;
+  background: var(--step-bg);
+  color: var(--step-fg);
+  transition: flex-grow var(--duration-shelf) var(--ease-in-out);
+}
+
+.process-step.is-open {
+  flex-grow: 1;
+}
+
+.process-step__heading {
+  font: inherit;
+}
+
+/* Folded face: number top-left, name bottom-left reading upwards.
+   Covers the whole step so the full bar is clickable. */
+.process-step__toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-8);
+  border: 0;
+  background: transparent;
+  color: var(--step-fg);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) ease, visibility 0s linear 0s, background-color var(--duration-fast) ease;
+}
+
+.process-step__toggle:hover {
+  background: rgb(0 0 0 / 0.04);
+}
+
+.process-step__toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.process-step__num {
+  color: var(--step-muted);
+}
+
+.process-step__name {
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.process-step.is-open .process-step__toggle {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-fast) ease, visibility 0s linear var(--duration-fast);
+}
+
+/* Open face: keeps the full open width (992 at 1920) while the step grows */
+.process-step__body {
+  height: 100%;
+}
+
+.process-step__body:focus-visible {
+  outline-offset: -4px;
+}
+
+.process-step__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(992 * var(--px));
+  height: 100%;
+  padding: var(--space-12);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.process-step.is-open .process-step__panel {
+  opacity: 1;
+  transition: opacity 350ms ease calc(var(--duration-shelf) * 0.45);
+}
+
+.process-step__count,
+.process-step__desc,
+.process-step__duration {
+  color: var(--step-muted);
+}
+
+.process-step__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.process-step__title {
+  white-space: nowrap;
+}
+
+/* 560 at 22px = 25.5em */
+.process-step__desc {
+  max-width: 25.5em;
+}
+
+.process-step__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Tags sit on one line at 1920; on narrower desktops they wrap if needed */
+.process-step__footer .tag-list {
+  min-width: 0;
+}
+
+.process-step__duration {
+  flex: none;
+}
+
+/* Progress line: 2 tall, 16 below the row, fills to the open step */
+.process-shelf__progress {
+  height: calc(2 * var(--px));
+  min-height: 2px;
+  margin-top: var(--space-4);
+  background: var(--color-border-subtle);
+}
+
+.process-shelf__bar {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: var(--color-primary);
+  transition: width var(--duration-shelf) var(--ease-in-out);
+}
+
+.process-shelf[data-open="2"] .process-shelf__bar { width: 40%; }
+.process-shelf[data-open="3"] .process-shelf__bar { width: 60%; }
+.process-shelf[data-open="4"] .process-shelf__bar { width: 80%; }
+.process-shelf[data-open="5"] .process-shelf__bar { width: 100%; }
+
+/* Without JavaScript: every step shown open, one under another */
+.process-shelf:not(.is-enhanced) .process-shelf__row {
+  flex-direction: column;
+  height: auto;
+}
+
+.process-shelf:not(.is-enhanced) .process-step {
+  flex: none;
+}
+
+.process-shelf:not(.is-enhanced) .process-step__toggle {
+  display: none;
+}
+
+.process-shelf:not(.is-enhanced) .process-step__panel {
+  width: auto;
+  opacity: 1;
+  gap: var(--space-8);
+}
+
+.process-shelf:not(.is-enhanced) .process-shelf__progress {
+  display: none;
+}
+
 
 /* 8. Utilities ------------------------------------------------------------ */
 .visually-hidden {
@@ -1079,6 +1295,122 @@ button {
   .section-head__text {
     width: auto;
     max-width: none;
+  }
+
+  /* Process shelf stacks: each step is a full-width bar (number + name);
+     the open one expands underneath (handoff: 280ms height transition) */
+  .process-shelf__row {
+    flex-direction: column;
+    gap: var(--space-2);
+    height: auto;
+  }
+
+  .process-step {
+    flex: none;
+    transition: none;
+  }
+
+  .process-step__toggle {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: 64px;
+    padding: 16px 24px;
+  }
+
+  .process-step__name {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  /* "+" on folded steps */
+  .process-step__toggle::after {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    background:
+      linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+  }
+
+  .process-step.is-open .process-step__toggle {
+    opacity: 1;
+    visibility: visible;
+    cursor: default;
+  }
+
+  .process-step.is-open .process-step__toggle:hover {
+    background: transparent;
+  }
+
+  .process-step.is-open .process-step__toggle::after {
+    display: none;
+  }
+
+  .process-step__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    height: auto;
+    transition: grid-template-rows var(--duration-accordion) var(--ease-out);
+  }
+
+  .process-step.is-open .process-step__body {
+    grid-template-rows: 1fr;
+  }
+
+  .process-step__panel {
+    width: auto;
+    min-height: 0;
+    overflow: hidden;
+    gap: var(--space-8);
+    padding: 0 24px;
+  }
+
+  .process-step.is-open .process-step__panel {
+    padding-bottom: 24px;
+  }
+
+  /* The bar above already shows the step name and number */
+  .process-step__count,
+  .process-step__title {
+    display: none;
+  }
+
+  .process-step__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .process-step__footer .tag-list {
+    flex-wrap: wrap;
+  }
+
+  .process-step__desc {
+    max-width: none;
+  }
+
+  /* Without JavaScript: every step open, each with its name bar */
+  .process-shelf:not(.is-enhanced) .process-step__toggle {
+    display: flex;
+    cursor: default;
+  }
+
+  .process-shelf:not(.is-enhanced) .process-step__toggle::after {
+    display: none;
+  }
+
+  .process-shelf:not(.is-enhanced) .process-step__body {
+    grid-template-rows: 1fr;
+  }
+
+  .process-shelf:not(.is-enhanced) .process-step__panel {
+    padding-bottom: 24px;
   }
 }
 

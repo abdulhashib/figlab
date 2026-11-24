@@ -72,6 +72,58 @@
     });
   }
 
+  /* Process shelf ---------------------------------------------------------
+     Five steps, one open at a time (Figma "Process shelf"). Each step has a
+     toggle button (aria-expanded) and a panel (role="region"). Closed panels
+     are made inert so their text is skipped by screen readers and Tab.
+     .is-enhanced switches the CSS from the no-JS list to the shelf, and
+     data-open on the shelf drives the progress line. */
+  function initProcessShelves() {
+    document.querySelectorAll("[data-process-shelf]").forEach(function (shelf) {
+      var steps = Array.prototype.slice.call(shelf.querySelectorAll(".process-step"));
+      if (!steps.length) return;
+
+      function open(index) {
+        steps.forEach(function (step, i) {
+          var isOpen = i === index;
+          var toggle = step.querySelector(".process-step__toggle");
+          var body = step.querySelector(".process-step__body");
+          step.classList.toggle("is-open", isOpen);
+          if (toggle) toggle.setAttribute("aria-expanded", String(isOpen));
+          if (body) {
+            body.inert = !isOpen;
+            if (isOpen) body.removeAttribute("aria-hidden");
+            else body.setAttribute("aria-hidden", "true");
+          }
+        });
+        shelf.setAttribute("data-open", String(index + 1));
+      }
+
+      steps.forEach(function (step, i) {
+        var toggle = step.querySelector(".process-step__toggle");
+        if (!toggle) return;
+        toggle.addEventListener("click", function () {
+          if (step.classList.contains("is-open")) return;
+          open(i);
+          // On desktop the clicked bar disappears into the open panel, so move
+          // keyboard focus there instead of losing it
+          if (DESKTOP_NAV.matches) {
+            var body = step.querySelector(".process-step__body");
+            if (body) {
+              body.setAttribute("tabindex", "-1");
+              body.focus({ preventScroll: true });
+            }
+          }
+        });
+      });
+
+      var initial = steps.findIndex(function (s) { return s.classList.contains("is-open"); });
+      open(initial === -1 ? 0 : initial);
+      shelf.classList.add("is-enhanced");
+    });
+  }
+
   initMobileMenu();
   initAiToggle();
+  initProcessShelves();
 })();
