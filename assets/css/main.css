@@ -305,6 +305,16 @@ button {
 }
 
 /* Body large — Instrument Sans Regular, 1.3 */
+/* Quote — Host Grotesk Regular at Display size, 1.08, sentence case
+   (unstyled in Figma: founder letter quote, 72 at 1920) */
+.text-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-display);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
 .text-body-lg {
   font-family: var(--font-body);
   font-weight: 400;
@@ -2827,6 +2837,274 @@ button {
 
 @media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
   .plugin-card { transition: none; }
+}
+
+/* --- Founder letter (Figma component "Founder letter" 1221:5924, 1920 × 1080,
+   Progress=0…3; motion from founder-letter-a2.html) ---
+   .founder__panel is the 1920 × 1080 composition: portrait on the right
+   (1190 wide, graded green, faded into the dark on its left, top and
+   bottom), text on the left. animations.js:
+   - .is-held (desktop, enough height): the section is 230% of the screen
+     tall and the panel sticks, so 130% of scrolling drives the story.
+   - sets --portrait-o, --photo-s, --photo-y on the portrait and an opacity
+     on each quote word; .is-armed hides the signature and closing lines
+     until .is-signed / .is-closed reveal them once.
+   Without JavaScript (or with reduced motion) everything shows finished. */
+.founder {
+  position: relative;
+  background: var(--color-bg-inverse-deep);
+  color: var(--color-text-on-inverse);
+}
+
+.founder__panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.founder__portrait {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: calc(1190 * var(--px));
+  overflow: hidden;
+  background: var(--color-bg-inverse);
+  opacity: var(--portrait-o, 1);
+}
+
+.founder__portrait picture {
+  display: contents;
+}
+
+/* Figma Progress=3 crop: the head sits at 43% across the portrait */
+.founder__photo {
+  position: absolute;
+  left: calc(-517 * var(--px));
+  top: calc(-29 * var(--px));
+  width: calc(1956 * var(--px));
+  max-width: none;
+  height: auto;
+  filter: grayscale(0.55) contrast(1.05) brightness(0.82);
+  transform: translateY(calc(var(--photo-y, 0) * 1%)) scale(var(--photo-s, 1));
+  transform-origin: 50% 35%;
+}
+
+/* "Grade" (colour blend) + the three fades */
+.founder__portrait::before,
+.founder__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.founder__portrait::before {
+  z-index: 1;
+  background: var(--color-bg-inverse);
+  mix-blend-mode: color;
+}
+
+.founder__portrait::after {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, var(--color-bg-inverse-deep) 0%, rgb(2 27 16 / 0.75) 22%, rgb(2 27 16 / 0) 55%),
+    linear-gradient(180deg, rgb(2 27 16 / 0) 70%, var(--color-bg-inverse-deep) 100%),
+    linear-gradient(180deg, var(--color-bg-inverse-deep) 0%, rgb(2 27 16 / 0) 18%);
+}
+
+.founder__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: calc(1080 * var(--px));
+  padding-top: calc(96 * var(--px));
+  padding-bottom: calc(72 * var(--px));
+}
+
+.founder__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.founder__name,
+.founder__role {
+  margin: 0;
+}
+
+.founder__role {
+  margin-top: var(--space-1);
+  color: var(--color-text-on-inverse-muted);
+}
+
+.founder__linkedin {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-on-inverse);
+  transition: color var(--duration-fast) ease;
+}
+
+a.founder__linkedin:hover { color: var(--color-lime); }
+
+.founder__linkedin svg {
+  width: 100%;
+  height: 100%;
+}
+
+.founder__letter {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: calc(37 * var(--px));
+  /* centred in the free space: at 1920 × 1080 this puts the quote at
+     Figma's y 220 and the divider at y 820 */
+  margin: calc(40 * var(--px)) 0;
+}
+
+.founder__quote {
+  max-width: calc(800 * var(--px));
+  margin: 0;
+}
+
+.founder__quote p {
+  margin: 0;
+}
+
+.founder__word {
+  transition: opacity 120ms linear;
+}
+
+.founder__sign {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-on-inverse-muted);
+}
+
+.founder__rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--color-lime);
+  transform-origin: left center;
+}
+
+.founder__close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-top: calc(43 * var(--px));
+  border-top: 1px solid var(--color-lime);
+}
+
+.founder__title {
+  margin: 0;
+}
+
+.founder__line {
+  display: block;
+  overflow: hidden;
+}
+
+.founder__line > span {
+  display: block;
+}
+
+/* Reveals (only once animations.js arms them) */
+.founder.is-armed .founder__sign {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.founder.is-armed .founder__rule {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.founder.is-armed .founder__line > span {
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.founder.is-armed .founder__line + .founder__line > span {
+  transition-delay: 80ms;
+}
+
+.founder.is-signed .founder__sign { opacity: 1; }
+.founder.is-signed .founder__rule { transform: none; }
+.founder.is-closed .founder__line > span { transform: none; }
+
+/* Desktop hold: the panel sticks while the section scrolls by */
+.founder.is-held {
+  height: calc(var(--viewport-h) * 2.3);
+}
+
+.founder.is-held .founder__panel {
+  position: sticky;
+  top: 0;
+  height: var(--viewport-h);
+}
+
+.founder.is-held .founder__inner {
+  min-height: var(--viewport-h);
+}
+
+@media (min-width: 1280px) {
+  /* The panel is the 1920 × 1080 Figma frame scaled as a whole, so it can
+     hold on one screen: quote and title scale with the layout (72 at 1920)
+     instead of following the fluid type table (exception, see CLAUDE.md) */
+  .founder__quote,
+  .founder__title {
+    font-size: calc(72 * var(--px));
+  }
+
+  .founder__title {
+    white-space: nowrap;
+  }
+}
+
+/* Tablet and phones: the portrait fills the section behind the text,
+   darkened so the quote stays readable (from the demo) */
+@media (max-width: 1279px) {
+  .founder__portrait {
+    width: 100%;
+    opacity: var(--portrait-o, 0.55);
+  }
+
+  .founder__photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 22%;
+  }
+
+  .founder__portrait::after {
+    background: linear-gradient(0deg, var(--color-bg-inverse-deep) 0%, rgb(2 27 16 / 0.6) 60%, var(--color-bg-inverse-deep) 100%);
+  }
+
+  .founder__inner {
+    min-height: 0;
+    padding-top: var(--section-space);
+    padding-bottom: var(--section-space);
+  }
+
+  .founder__letter {
+    margin-top: var(--space-12);
+    gap: var(--space-6);
+  }
+
+  .founder__close {
+    padding-top: var(--space-8);
+  }
+}
+
+@media (max-width: 767px) {
+  .founder__close .button {
+    width: 100%;
+  }
 }
 
 /* 8. Utilities ------------------------------------------------------------ */

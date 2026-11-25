@@ -5,6 +5,7 @@
  * 3. Engagement slides
  * 4. Technology logo field
  * 5. Laravel team story (auto-plays)
+ * 6. Founder letter
  */
 
 /* ==========================================================================
@@ -1310,4 +1311,132 @@
 
   render(0);
   start();
+})();
+
+/* ==========================================================================
+   6. Founder letter
+   Port of founder-letter-a2.html (GSAP ScrollTrigger replaced).
+   - Desktop (>= 1280, and the panel fits the screen): the section holds
+     (.is-held, sticky panel) for 130% of a screen of scrolling. Over that
+     scroll the portrait rises out of the dark (opacity 0.12 -> 1, zoom
+     1.15 -> 1, drift 4% -> 0) and the quote's words light up one after
+     another (0.14 -> 1). Progress is eased toward the scroll position
+     (like GSAP scrub 0.6).
+   - Tablet/phones: no hold; the words light up while the quote moves from
+     80% to 40% of the screen, and the portrait reaches 0.55.
+   - The signature rule draws in and the closing headline rises line by
+     line the first time each is seen.
+   - Reduced motion or no JavaScript: everything shows finished.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-founder]");
+  if (!root) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var quote = root.querySelector("[data-founder-quote] p");
+  var portrait = root.querySelector(".founder__portrait");
+  var panel = root.querySelector(".founder__panel");
+  var inner = root.querySelector(".founder__inner");
+  if (!quote || !portrait || !panel || !inner) return;
+
+  /* Split the quote into words; screen readers get the sentence once */
+  var text = quote.textContent.trim();
+  quote.textContent = "";
+  var spoken = document.createElement("span");
+  spoken.className = "visually-hidden";
+  spoken.textContent = text;
+  quote.appendChild(spoken);
+  var words = [];
+  text.split(/(\s+)/).forEach(function (part) {
+    if (/^\s+$/.test(part)) { quote.appendChild(document.createTextNode(part)); return; }
+    var w = document.createElement("span");
+    w.className = "founder__word";
+    w.setAttribute("aria-hidden", "true");
+    w.textContent = part;
+    quote.appendChild(w);
+    words.push(w);
+  });
+
+  var desktop = window.matchMedia("(min-width: 1280px)");
+  var DUR = 3.3;                       // GSAP timeline length: tweens 0–3, words 0.2 + 2.6 stagger + 0.5
+  var target = 0, shown = -1, held = false, raf = 0;
+  var c01 = function (v) { return Math.max(0, Math.min(1, v)); };
+
+  function setHeld() {
+    // Hold only when the whole composition fits on the screen
+    root.classList.remove("is-held");
+    var fits = inner.scrollHeight <= window.innerHeight + 1;
+    held = desktop.matches && window.innerHeight >= 520 && fits;
+    root.classList.toggle("is-held", held);
+  }
+
+  function measure() {
+    var vh = window.innerHeight;
+    if (held) {
+      var r = root.getBoundingClientRect();
+      target = c01(-r.top / (r.height - vh));
+    } else {
+      var q = quote.getBoundingClientRect();
+      // start: quote top at 80% of the screen; end: quote bottom at 40%
+      target = c01((vh * 0.8 - q.top) / (q.height + vh * 0.4));
+    }
+  }
+
+  function paint(p) {
+    var t = p * DUR;
+    var b = c01(t / 3);
+    var top = held || desktop.matches ? 1 : 0.55;
+    portrait.style.setProperty("--portrait-o", (0.12 + (top - 0.12) * b).toFixed(3));
+    portrait.style.setProperty("--photo-s", (1.15 - 0.15 * b).toFixed(4));
+    portrait.style.setProperty("--photo-y", (4 - 4 * b).toFixed(3));
+    var n = words.length;
+    words.forEach(function (w, i) {
+      var start = 0.2 + (n > 1 ? i * 2.6 / (n - 1) : 0);
+      w.style.opacity = (0.14 + 0.86 * c01((t - start) / 0.5)).toFixed(3);
+    });
+  }
+
+  function tick() {
+    raf = 0;
+    if (shown < 0) shown = target;
+    // ease toward the scroll position (~0.6 s catch-up)
+    var d = target - shown;
+    shown = Math.abs(d) < 0.0005 ? target : shown + d * 0.12;
+    paint(shown);
+    if (shown !== target) raf = requestAnimationFrame(tick);
+  }
+
+  function update() {
+    measure();
+    if (!raf) raf = requestAnimationFrame(tick);
+    // If frames are throttled, still land on the right state
+    clearTimeout(update.timer);
+    update.timer = setTimeout(function () { shown = target; paint(shown); }, 700);
+  }
+
+  /* One-time reveals */
+  root.classList.add("is-armed");
+  function reveal(el, cls, margin) {
+    if (!("IntersectionObserver" in window)) { root.classList.add(cls); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      root.classList.add(cls);
+    }, { rootMargin: "0px 0px " + margin + " 0px" });
+    io.observe(el);
+  }
+  reveal(root.querySelector(".founder__sign"), "is-signed", "-12%");
+  reveal(root.querySelector(".founder__close"), "is-closed", "-15%");
+
+  setHeld();
+  measure(); shown = target; paint(shown);
+  window.addEventListener("scroll", update, { passive: true });
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { setHeld(); update(); }, 150);
+  });
+  window.addEventListener("load", function () { setHeld(); update(); });
 })();

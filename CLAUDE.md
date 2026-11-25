@@ -31,6 +31,7 @@ All shared styles are in `assets/css/main.css`.
 | Text style "H2" | `.text-h2` |
 | Unstyled 26px names (index lists) | `.text-h4` |
 | Unstyled 32px names (team index rows) | `.text-list` |
+| Unstyled 72px sentence-case quote (founder letter) | `.text-quote` |
 | Text style "H3" | `.text-h3` |
 | Text style "Body large" | `.text-body-lg` |
 | Text style "Body" | `.text-body` |
@@ -65,7 +66,7 @@ All shared styles are in `assets/css/main.css`.
 ## Developer HTML handoffs
 
 Some sections come with a demo file in `Figlab UI_Animation/` (hero
-animation, engagements, team index, Laravel team story). Treat them as the behaviour spec, but:
+animation, engagements, team index, Laravel team story, founder letter). Treat them as the behaviour spec, but:
 port GSAP timelines to plain JavaScript in `animations.js`; replace
 embedded base64 photos with real AVIF/WebP files; use the shared type
 classes for text that Figma styles (Figma wins on type, spacing and

@@ -11,7 +11,9 @@ that moves businesses forward"), the **engagements section** (four
 full-screen slides starting with "Multi-year product partnerships"), the
 **technology section** ("Our Technology" logo grid), the **team section**
 ("The people behind the software") and the **Laravel team story**
-("Laravel team you can plug in", an auto-playing animation).
+("Laravel team you can plug in", an auto-playing animation) and the
+**founder letter** (quote from Mohammad Emran Hasan and the closing
+"Let’s turn your idea into powerful software" call to action).
 
 ## What to upload
 
@@ -24,7 +26,7 @@ website/                ← upload everything inside this folder
     ├── css/main.css    All styling
     ├── js/main.js      Navigation, mobile menu, AI switch
     ├── js/animations.js  Logo marquee, hero diagram, engagement slides,
-    │                     technology field, Laravel team story
+    │                     technology field, Laravel team story, founder letter
     ├── images/         Logo, icons and client logos exported from Figma
     └── fonts/          Self-hosted web fonts
 ```
@@ -80,6 +82,19 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Founder letter:** on desktop the section holds still for about one
+  and a third screens of scrolling. As you scroll, the portrait rises out
+  of the dark (fades in, zooms and drifts slightly) and the quote lights
+  up word by word; scrolling back reverses it. The signature line draws in
+  and the closing headline rises line by line the first time they are
+  seen. The hold only happens when the whole panel fits on the screen;
+  otherwise (and on tablets and phones) the words light up as the quote
+  scrolls past, with the portrait dimmed behind the text. Reduced motion
+  and no JavaScript show everything finished. **The quote is a sample**
+  (marked "Sample quote" in Figma): replace it with Emran's own words
+  before launch. **The LinkedIn link is not set yet** (see the comment in
+  `index.html`). The photo is the high-resolution one from the demo file,
+  cropped to match Figma.
 - **Laravel team story** ("Laravel team you can plug in"): a 13-second loop
   showing how a project lands. The project card drops in, a Technical Lead
   plugs in and scopes it, six specialists join, they build in parallel
@@ -170,7 +185,7 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process`, `#services`, `#technologies`, `#team` and `#how-we-work` exist so far; the others do not go anywhere until those
+  Only `#process`, `#services`, `#technologies`, `#team`, `#how-we-work` and `#founder` exist so far; the others do not go anywhere until those
   sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they

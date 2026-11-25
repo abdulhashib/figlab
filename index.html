@@ -925,6 +925,54 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ Founder letter (Figma "Founder letter" 1221:5924, Progress 0–3; motion from
+         founder-letter-a2.html) ============
+         Desktop: the section holds still while you scroll on; the portrait rises out of the dark and
+         the quote lights up word by word. Phones: no hold; the words light up as the quote scrolls by.
+         Without JavaScript or with reduced motion everything shows in its finished state. -->
+    <section class="founder" id="founder" aria-labelledby="founder-cta-title" data-founder>
+      <div class="founder__panel">
+        <div class="founder__portrait" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcset="assets/images/founder-emran-640.avif 640w, assets/images/founder-emran-1024.avif 1024w, assets/images/founder-emran-1536.avif 1536w, assets/images/founder-emran-1920.avif 1920w" sizes="(min-width: 1280px) 100vw, 100vw">
+            <source type="image/webp" srcset="assets/images/founder-emran-640.webp 640w, assets/images/founder-emran-1024.webp 1024w, assets/images/founder-emran-1536.webp 1536w, assets/images/founder-emran-1920.webp 1920w" sizes="(min-width: 1280px) 100vw, 100vw">
+            <img class="founder__photo" src="assets/images/founder-emran-1024.webp" alt="" width="1920" height="1315" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="founder__inner container">
+          <div class="founder__who">
+            <div>
+              <p class="founder__name text-body-lg">Mohammad Emran Hasan</p>
+              <p class="founder__role text-caption">Co-Founder &amp; CEO, Figlab</p>
+            </div>
+            <!-- LinkedIn: when the profile URL is known, turn this span into
+                 <a class="founder__linkedin" href="…" target="_blank" rel="noopener" aria-label="Mohammad Emran Hasan on LinkedIn"> -->
+            <span class="founder__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+          </div>
+
+          <figure class="founder__letter">
+            <!-- SAMPLE QUOTE (marked "Sample quote" in Figma): replace with Emran's own words before going live -->
+            <blockquote class="founder__quote text-quote" data-founder-quote>
+              <p>“We started this studio to build the software our clients deserved: fast, honest, and made to last. Every project still gets a founder’s attention.”</p>
+            </blockquote>
+            <figcaption class="founder__sign text-body"><span class="founder__rule" aria-hidden="true"></span>Mohammad Emran Hasan</figcaption>
+          </figure>
+
+          <div class="founder__close">
+            <h2 class="founder__title text-display" id="founder-cta-title">
+              <span class="founder__line"><span>Let’s turn your idea into</span></span>
+              <span class="founder__line"><span>powerful software.</span></span>
+            </h2>
+            <a class="button button--primary" href="#contact">
+              <span class="button__label">Let’s Talk</span>
+              <span class="button__icon" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
