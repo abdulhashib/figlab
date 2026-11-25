@@ -82,6 +82,13 @@
   --color-toggle-off: #c9d1c4;
   --color-chip-border: #dce3d6;
   --color-ai: #e5431d;
+  /* "Laravel team" tag fills (Figma 12 Laravel team) */
+  --color-tag-chartreuse: #cddc42;
+  --color-tag-olive: #9ba26c;
+  --color-tag-forest: #1f653b;
+  --color-tag-lime: #b2ff10;
+  --color-progress: #5dbb46;         /* project card progress bar + wire dots */
+  --color-wire: #6f8f77;             /* dashed wires from specialists to the card */
 
   /* Font families */
   --font-display: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -2351,6 +2358,476 @@ button {
 .tech-tile--twilio         { --brand: #F22F46; }
 .tech-tile--kotlin         { --brand: #7F52FF; }
 
+
+/* --- Laravel team you can plug in (Figma "12 Laravel team"; motion from
+   PlugInStory.dc.html, a 1440 × 800 artboard) ---
+   Desktop (>= 1280): the demo's composition. Everything inside the stage is
+   placed in the demo's 1440-wide coordinates times --u, so it scales with
+   the layout like the rest of the desktop page. The stage covers demo
+   y 170–690 (the SVG viewBox matches). animations.js sets --x/--y/--r/--s
+   on each tag and --card-y/--card-r/--card-o on the card every frame;
+   without JavaScript the tags sit at their places around the card (--fx/--fy).
+   Tablet and phones: the card with the specialists as wrapped chips under
+   it; chips that have not plugged in yet are dimmed. */
+.plugin {
+  --u: 1px;
+  overflow-x: clip;
+}
+
+.plugin__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.plugin__title {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.plugin__caption {
+  margin: 0;
+  min-height: 1.5em;
+}
+
+.plugin__stage {
+  position: relative;
+}
+
+.plugin__wires {
+  display: none;
+}
+
+/* Project card */
+.plugin-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  width: calc(330 * var(--u));
+  max-width: 100%;
+  padding: calc(22 * var(--u)) calc(24 * var(--u));
+  border: 1px solid var(--color-border-subtle);
+  border-radius: calc(18 * var(--u));
+  background: var(--color-white);
+  color: var(--color-bg-inverse-deep);
+  box-shadow: 0 18px 40px -18px rgb(16 40 28 / 0.35);
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.plugin-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: calc(28 * var(--u));
+}
+
+.plugin-card__kicker {
+  padding: calc(5 * var(--u)) calc(10 * var(--u));
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plugin-card__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: 50%;
+  background: var(--color-lime-soft);
+  color: var(--color-bg-inverse-deep);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 300ms ease, transform 300ms var(--ease-out);
+}
+
+.plugin-card__check svg {
+  width: 57%;
+  height: 57%;
+}
+
+.plugin-card__title {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.plugin-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.plugin-card__status {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  font-weight: 600;
+}
+
+.plugin-card__track {
+  display: block;
+  height: calc(6 * var(--u));
+  min-height: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-surface);
+}
+
+.plugin-card__bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-progress);
+  transform: scaleX(var(--progress, 1));
+  transform-origin: left center;
+}
+
+/* Shipped: the card turns dark green */
+.plugin-card.is-shipped {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-on-inverse);
+}
+
+.plugin-card.is-shipped .plugin-card__kicker {
+  background: var(--color-lime-soft);
+  color: var(--color-bg-inverse-deep);
+}
+
+.plugin-card.is-shipped .plugin-card__check {
+  opacity: 1;
+  transform: none;
+}
+
+.plugin-card.is-shipped .plugin-card__track {
+  background: var(--color-border-inverse);
+}
+
+.plugin-card.is-shipped .plugin-card__bar {
+  background: var(--color-lime-soft);
+}
+
+/* Specialist tags (Figma colours and shapes) */
+.plugin__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plugin-tag {
+  --tag-bg: var(--color-tag-chartreuse);
+  --tag-fg: var(--color-primary);
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  transition: opacity 400ms ease, box-shadow 400ms ease;
+}
+
+.plugin-tag.is-dim { opacity: 0.42; }
+.plugin-tag.is-joined { box-shadow: 0 8px 18px -10px rgb(16 40 28 / 0.5); }
+
+.plugin-tag--technical-lead       { --tag-bg: var(--color-tag-forest); --tag-fg: var(--color-white); --fx: 385; --fy: 420; }
+.plugin-tag--laravel-developer    { --tag-bg: var(--color-tag-lime); --fx: 455; --fy: 270; }
+.plugin-tag--backend-developer    { --tag-bg: var(--color-tag-olive); --fx: 720; --fy: 262; }
+.plugin-tag--ai-engineer          { --fx: 985; --fy: 270; }
+.plugin-tag--full-stack-developer { --tag-bg: var(--color-bg-inverse-deep); --tag-fg: var(--color-white); --fx: 1070; --fy: 420; }
+.plugin-tag--frontend-developer   { --fx: 985; --fy: 570; }
+.plugin-tag--php-developer        { --tag-bg: var(--color-lime-soft); --fx: 455; --fy: 570; }
+.plugin-tag--qa-engineer          { --fx: 720; --fy: 600; }
+
+.plugin-tag--full-stack-developer,
+.plugin-tag--frontend-developer,
+.plugin-tag--php-developer,
+.plugin-tag--qa-engineer {
+  border-radius: var(--radius-pill);
+}
+
+/* Stepper + play/pause (shown by animations.js) */
+.plugin__controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 48px;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.plugin__controls[hidden] {
+  display: none;
+}
+
+.plugin__steps {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plugin-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(10 * var(--u));
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plugin-step__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--duration-fast) ease;
+}
+
+.plugin-step[aria-current="step"] {
+  color: var(--color-bg-inverse-deep);
+  font-weight: 700;
+}
+
+.plugin-step:hover {
+  color: var(--color-primary);
+}
+
+.plugin-step__track {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-border-subtle);
+}
+
+.plugin-step__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+}
+
+.plugin-step:focus-visible,
+.plugin__toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.plugin__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.plugin__toggle:hover {
+  background: var(--color-primary);
+  color: var(--color-lime);
+}
+
+.plugin__toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.plugin__icon-play,
+.plugin.is-paused .plugin__icon-pause {
+  display: none;
+}
+
+.plugin.is-paused .plugin__icon-play {
+  display: block;
+}
+
+/* With reduced motion the story does not play; the steps show each state */
+.plugin.is-still .plugin__controls {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.plugin.is-still .plugin__toggle {
+  display: none;
+}
+
+/* Figma bottom row: sentence + button */
+.plugin__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.plugin__note {
+  max-width: calc(582 * var(--px));
+  margin: 0;
+  color: var(--color-primary);
+}
+
+/* ---- Tablet and phones: stacked ---- */
+@media (max-width: 1279px) {
+  .plugin__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .plugin__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .plugin-card {
+    --u: 1.1px;
+    width: min(100%, 380px);
+  }
+
+  .plugin-tag {
+    --u: 0.8px;
+  }
+
+  /* Number above the name so the names are not cut off */
+  .plugin-step__label {
+    white-space: normal;
+  }
+
+  .plugin-step__num {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .plugin__controls {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) 44px;
+    gap: var(--space-2);
+  }
+
+  .plugin__toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Phones: steps show their number; the caption above says the phase */
+  .plugin-step__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .plugin__foot .button {
+    width: 100%;
+  }
+}
+
+/* ---- Desktop: the demo's composition ---- */
+@media (min-width: 1280px) {
+  .plugin {
+    /* demo artboard 1440 wide = Figma content width 1760 */
+    --u: calc(var(--px) * 1760 / 1440);
+  }
+
+  .plugin__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plugin__head {
+    gap: calc(14 * var(--u));
+  }
+
+  .plugin__stage {
+    height: calc(520 * var(--u));
+  }
+
+  .plugin__wires {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .plugin__wires path {
+    fill: none;
+    stroke: var(--color-wire);
+    stroke-width: 1.5;
+    stroke-dasharray: 1 1;
+  }
+
+  .plugin__wires .plugin-dot { fill: var(--color-progress); }
+  .plugin__wires .plugin-pulse { fill: var(--color-lime); stroke: var(--color-primary); stroke-width: 1.5; }
+
+  .plugin-card,
+  .plugin-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .plugin-card {
+    transform:
+      translate(calc(720 * var(--u)), calc((var(--card-y, 420) - 170) * var(--u)))
+      translate(-50%, -50%)
+      rotate(calc(var(--card-r, 0) * 1deg));
+    opacity: var(--card-o, 1);
+  }
+
+  .plugin-tag {
+    /* Figma tag text is 20 at 1920 and scales with the composition
+       (layout-scaling exception, see CLAUDE.md) */
+    font-size: calc(20 * var(--px));
+    transform:
+      translate(calc(var(--x, var(--fx)) * var(--u)), calc((var(--y, var(--fy)) - 170) * var(--u)))
+      translate(-50%, -50%)
+      rotate(calc(var(--r, 0) * 1deg))
+      scale(var(--s, 1));
+  }
+
+  .plugin__controls {
+    margin-top: calc(10 * var(--u));
+  }
+
+  .plugin__foot {
+    margin-top: var(--space-16);
+  }
+}
+
+@media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
+  .plugin-card { transition: none; }
+}
 
 /* 8. Utilities ------------------------------------------------------------ */
 .visually-hidden {

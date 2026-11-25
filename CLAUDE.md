@@ -64,12 +64,17 @@ All shared styles are in `assets/css/main.css`.
 
 ## Developer HTML handoffs
 
-Some sections come with a demo file in `Figlab UI_Animation/Developer HTML/`
-(hero animation, engagements). Treat them as the behaviour spec, but:
+Some sections come with a demo file in `Figlab UI_Animation/` (hero
+animation, engagements, team index, Laravel team story). Treat them as the behaviour spec, but:
 port GSAP timelines to plain JavaScript in `animations.js`; replace
 embedded base64 photos with real AVIF/WebP files; use the shared type
 classes for text that Figma styles (Figma wins on type, spacing and
 positions; the demo wins on motion and states Figma doesn't show).
+
+Demos on a fixed artboard (e.g. the 1440 × 800 Laravel team story): keep
+the demo's coordinates and convert them with a section unit
+(`--u: calc(var(--px) * 1760 / 1440)` on desktop), and give tablets and
+phones a stacked layout instead of shrinking the artboard.
 
 Icons drawn with CSS `mask` must be data URIs (see the button arrow), because
 browsers block mask images loaded from files on `file://` pages.

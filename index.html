@@ -846,6 +846,85 @@
         </ol>
       </div>
     </section>
+
+    <!-- ============ Laravel team you can plug in (Figma "12 Laravel team" + "PlugInStory.dc.html") ============
+         An auto-playing story of how a project lands: the card drops in, a Technical Lead scopes it, the
+         specialists plug in, build in parallel, and QA ships it. Desktop: the full composition with
+         wires; tablet and phones: a stacked version. Pause button and step buttons control it.
+         Without JavaScript the card and specialists show as a still composition. -->
+    <section class="plugin section" id="how-we-work" aria-labelledby="plugin-title" data-plugin>
+      <div class="plugin__inner container">
+        <div class="plugin__head">
+          <h2 class="plugin__title text-display" id="plugin-title">Laravel team you can plug in.</h2>
+          <p class="plugin__caption text-body-lg text-secondary">A new project lands on our desk.</p>
+        </div>
+
+        <div class="plugin__stage">
+          <svg class="plugin__wires" viewBox="0 170 1440 520" aria-hidden="true" focusable="false"></svg>
+
+          <div class="plugin-card">
+            <div class="plugin-card__top">
+              <span class="plugin-card__kicker text-caption">New project</span>
+              <span class="plugin-card__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+            </div>
+            <p class="plugin-card__title text-h3">Booking &amp; payments platform</p>
+            <div class="plugin-card__progress">
+              <p class="plugin-card__status text-caption"><span class="plugin-card__state">Brief received</span><span class="plugin-card__pct">4%</span></p>
+              <span class="plugin-card__track" aria-hidden="true"><span class="plugin-card__bar"></span></span>
+            </div>
+          </div>
+
+          <ul class="plugin__tags" aria-label="Specialists who plug in">
+            <li class="plugin-tag text-body plugin-tag--technical-lead">Technical Lead</li>
+            <li class="plugin-tag text-body plugin-tag--laravel-developer">Laravel Developer</li>
+            <li class="plugin-tag text-body plugin-tag--backend-developer">Backend Developer</li>
+            <li class="plugin-tag text-body plugin-tag--ai-engineer">AI Engineer</li>
+            <li class="plugin-tag text-body plugin-tag--full-stack-developer">Full-Stack Developer</li>
+            <li class="plugin-tag text-body plugin-tag--frontend-developer">Frontend Developer</li>
+            <li class="plugin-tag text-body plugin-tag--php-developer">PHP Developer</li>
+            <li class="plugin-tag text-body plugin-tag--qa-engineer">QA Engineer</li>
+          </ul>
+        </div>
+
+        <div class="plugin__controls" hidden>
+          <ol class="plugin__steps" aria-label="How a project lands">
+          <li><button class="plugin-step" type="button" data-step="0" aria-current="step">
+            <span class="plugin-step__label text-body-sm"><span class="plugin-step__num">01</span> <span class="plugin-step__text">Project lands</span></span>
+            <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
+          </button></li>
+          <li><button class="plugin-step" type="button" data-step="1">
+            <span class="plugin-step__label text-body-sm"><span class="plugin-step__num">02</span> <span class="plugin-step__text">Tech Lead scopes it</span></span>
+            <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
+          </button></li>
+          <li><button class="plugin-step" type="button" data-step="2">
+            <span class="plugin-step__label text-body-sm"><span class="plugin-step__num">03</span> <span class="plugin-step__text">Squad plugs in</span></span>
+            <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
+          </button></li>
+          <li><button class="plugin-step" type="button" data-step="3">
+            <span class="plugin-step__label text-body-sm"><span class="plugin-step__num">04</span> <span class="plugin-step__text">Build in parallel</span></span>
+            <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
+          </button></li>
+          <li><button class="plugin-step" type="button" data-step="4">
+            <span class="plugin-step__label text-body-sm"><span class="plugin-step__num">05</span> <span class="plugin-step__text">QA &amp; ship</span></span>
+            <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
+          </button></li>
+          </ol>
+          <button class="plugin__toggle" type="button" aria-label="Pause animation">
+            <svg class="plugin__icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <svg class="plugin__icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+          </button>
+        </div>
+        <div class="plugin__foot">
+          <p class="plugin__note text-body-lg">Let’s bring the right people, technology, and expertise together to move your product forward.</p>
+          <a class="button button--primary" href="#contact">
+            <span class="button__label">Let’s work together</span>
+            <span class="button__icon" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

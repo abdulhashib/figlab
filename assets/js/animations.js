@@ -4,6 +4,7 @@
  * 2. Hero architecture diagram
  * 3. Engagement slides
  * 4. Technology logo field
+ * 5. Laravel team story (auto-plays)
  */
 
 /* ==========================================================================
@@ -1077,3 +1078,236 @@
   }, 1700);
 })();
 
+/* ==========================================================================
+   5. Laravel team story (auto-plays)
+   Port of PlugInStory.dc.html (no React, no libraries). A 10.6 s loop at
+   0.8 × speed: the project card drops in, the Technical Lead plugs in, then
+   six specialists, they build in parallel (pulses run along the wires), QA
+   joins, it ships, and everything drifts back home.
+   - Desktop (>= 1280): tags, card, wires and pulses move in the demo's
+     1440-wide coordinates (CSS turns them into the layout size).
+   - Tablet/phones: only states change (card text, dimmed chips, stepper).
+   - Pauses off-screen and in background tabs; play/pause button; the step
+     buttons jump to a phase.
+   - Reduced motion: no autoplay. The story shows the shipped state and the
+     step buttons switch between settled states.
+   Without JavaScript the controls stay hidden and the tags sit still
+   around the card.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-plugin]");
+  if (!root) return;
+
+  var PH = [0, 1400, 3000, 4800, 7800];   // phase starts (ms)
+  var TOTAL = 10600, SHIP_AT = 9000, RETURN_AT = 9900, SPEED = 0.8;
+  var CAPTIONS = [
+    "A new project lands on our desk.",
+    "A Technical Lead scopes it and plans the architecture.",
+    "The right specialists plug in. No hiring delay.",
+    "Everyone builds in parallel, sprint by sprint.",
+    "QA signs off, and it ships to production."
+  ];
+  var CARD = { x: 720, y: 420, w: 330, h: 164 };
+  // Same order as the <li>s: home = idle spot, form = spot around the card
+  var TAGS = [
+    { home: [300, 640],  form: [385, 420],  join: 1400, rot: 0 },
+    { home: [180, 300],  form: [455, 270],  join: 3000, rot: 0 },
+    { home: [1250, 520], form: [720, 262],  join: 3160, rot: 0 },
+    { home: [1150, 215], form: [985, 270],  join: 3320, rot: -2 },
+    { home: [1250, 330], form: [1070, 420], join: 3480, rot: 3 },
+    { home: [1060, 640], form: [985, 570],  join: 3640, rot: 3 },
+    { home: [290, 215],  form: [455, 570],  join: 3800, rot: -3 },
+    { home: [160, 470],  form: [720, 600],  join: 7800, rot: -2 }
+  ];
+  // Reduced motion: the state each step button shows
+  var SETTLED = [700, 2900, 4700, 6800, 9600];
+
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var c01 = function (v) { return clamp(v, 0, 1); };
+  var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  var r1 = function (n) { return Math.round(n * 10) / 10; };
+
+  var caption = root.querySelector(".plugin__caption");
+  var card = root.querySelector(".plugin-card");
+  var kicker = root.querySelector(".plugin-card__kicker");
+  var state = root.querySelector(".plugin-card__state");
+  var pct = root.querySelector(".plugin-card__pct");
+  var bar = root.querySelector(".plugin-card__bar");
+  var tagEls = Array.prototype.slice.call(root.querySelectorAll(".plugin-tag"));
+  var steps = Array.prototype.slice.call(root.querySelectorAll(".plugin-step"));
+  var toggle = root.querySelector(".plugin__toggle");
+  var controls = root.querySelector(".plugin__controls");
+  var svg = root.querySelector(".plugin__wires");
+  if (!card || tagEls.length !== TAGS.length || !controls) return;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var desktop = window.matchMedia("(min-width: 1280px)");
+
+  /* SVG wires, anchor dots and pulses, made once */
+  var NS = "http://www.w3.org/2000/svg";
+  function make(name, attrs) {
+    var el = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    svg.appendChild(el);
+    return el;
+  }
+  var wires = TAGS.map(function () { return make("path", { pathLength: "1" }); });
+  var dots = TAGS.map(function () { return make("circle", { "class": "plugin-dot", r: "0" }); });
+  var pulses = TAGS.map(function () {
+    return [make("circle", { "class": "plugin-pulse", r: "0" }), make("circle", { "class": "plugin-pulse", r: "0" })];
+  });
+
+  /* Only touch the DOM when a value changes */
+  var last = {};
+  function setText(key, el, text) { if (last[key] !== text) { last[key] = text; el.textContent = text; } }
+  function setProp(key, el, prop, val) { if (last[key] !== val) { last[key] = val; el.style.setProperty(prop, val); } }
+  function setAttr(key, el, name, val) { if (last[key] !== val) { last[key] = val; el.setAttribute(name, val); } }
+  function setClass(key, el, name, on) { if (last[key] !== on) { last[key] = on; el.classList.toggle(name, on); } }
+
+  var t = reduced ? SETTLED[4] : 0;
+  var paused = false, visible = true, lastTs = null, lastFrame = 0;
+
+  function render(clock) {
+    var phase = 0;
+    PH.forEach(function (s, i) { if (t >= s) phase = i; });
+    var ret = ease(c01((t - RETURN_AT) / 700));
+    var shipped = t >= SHIP_AT && t < RETURN_AT + 700;
+    var build = c01((t - PH[3]) / 3000);
+    var wide = desktop.matches;
+    if (reduced) clock = 0;
+
+    // Card
+    var drop = back(c01(t / 750));
+    var cardY = CARD.y - 320 * (1 - drop);
+    if (wide) {
+      setProp("cy", card, "--card-y", String(r1(cardY)));
+      setProp("cr", card, "--card-r", String(r1((1 - drop) * -6)));
+      setProp("co", card, "--card-o", String(r1(c01(t / 250) * (1 - ret) * 100) / 100));
+    }
+    setClass("ship", card, "is-shipped", shipped);
+    setText("kick", kicker, shipped ? "Live in production" : "New project");
+    var status = "Brief received", progress = 0.04;
+    if (phase === 1) { status = "Scoping & architecture"; progress = 0.04 + 0.08 * c01((t - PH[1]) / 1600); }
+    if (phase === 2) {
+      var people = 1 + TAGS.slice(1, 7).filter(function (g) { return t >= g.join; }).length;
+      status = "Squad assembled · " + people + " people"; progress = 0.12;
+    }
+    if (phase === 3) { status = "Sprint " + Math.min(3, Math.floor(build * 3) + 1) + " of 3"; progress = 0.12 + 0.78 * build; }
+    if (phase === 4) { status = shipped ? "Shipped. Monitoring on." : "QA testing"; progress = shipped ? 1 : 0.9 + 0.1 * c01((t - PH[4]) / 1200); }
+    setText("state", state, status);
+    setText("pct", pct, Math.round(progress * 100) + "%");
+    setProp("bar", bar, "--progress", String(r1(progress * 1000) / 1000));
+    setText("cap", caption, t >= RETURN_AT ? "Ready for the next one." : CAPTIONS[phase]);
+
+    // Tags, wires, pulses
+    TAGS.forEach(function (g, i) {
+      var el = tagEls[i];
+      var joined = t >= g.join && t < RETURN_AT;
+      setClass("j" + i, el, "is-joined", joined);
+      setClass("d" + i, el, "is-dim", t >= PH[1] && !joined && t < RETURN_AT);
+      if (!wide) return;
+
+      var k = ease(c01((t - g.join) / 650)) * (1 - ret);
+      var fx = Math.sin(clock * 0.0011 + i * 1.7) * 3, fy = Math.cos(clock * 0.0013 + i * 2.3) * 3;
+      var x = g.home[0] + (g.form[0] - g.home[0]) * k + fx;
+      var y = g.home[1] + (g.form[1] - g.home[1]) * k + fy;
+      var lift = joined && t - g.join < 650 ? Math.sin(c01((t - g.join) / 650) * Math.PI) * 6 : 0;
+      setProp("x" + i, el, "--x", String(r1(x)));
+      setProp("y" + i, el, "--y", String(r1(y)));
+      setProp("r" + i, el, "--r", String(r1(g.rot * (1 - k) + lift)));
+      setProp("s" + i, el, "--s", String(r1((1 + lift / 60) * 1000) / 1000));
+
+      var ax = clamp(x, CARD.x - CARD.w / 2 + 16, CARD.x + CARD.w / 2 - 16);
+      var ay = clamp(y, cardY - CARD.h / 2 + 10, cardY + CARD.h / 2 - 10);
+      var cx = (ax + x) / 2, cy = (ay + y) / 2 + 14;
+      var draw = c01((t - g.join - 300) / 500) * (1 - ret);
+      setAttr("w" + i, wires[i], "d", "M" + r1(x) + " " + r1(y) + " Q" + r1(cx) + " " + r1(cy) + " " + r1(ax) + " " + r1(ay));
+      setAttr("wo" + i, wires[i], "stroke-dashoffset", String(r1((1 - draw) * 100) / 100));
+      setAttr("wv" + i, wires[i], "visibility", draw > 0 ? "visible" : "hidden");
+      setAttr("dx" + i, dots[i], "cx", String(r1(ax)));
+      setAttr("dy" + i, dots[i], "cy", String(r1(ay)));
+      setAttr("dr" + i, dots[i], "r", draw > 0.95 ? "4.5" : "0");
+
+      var active = !reduced && ((phase === 3 && i < 7) || (phase === 4 && i === 7 && !shipped && t > g.join + 800));
+      pulses[i].forEach(function (p, n) {
+        if (!active) { setAttr("pr" + i + n, p, "r", "0"); return; }
+        var u = (clock * 0.0009 + i * 0.37 + n * 0.5) % 1;
+        p.setAttribute("cx", r1((1 - u) * (1 - u) * x + 2 * (1 - u) * u * cx + u * u * ax));
+        p.setAttribute("cy", r1((1 - u) * (1 - u) * y + 2 * (1 - u) * u * cy + u * u * ay));
+        setAttr("pr" + i + n, p, "r", "5");
+      });
+    });
+
+    // Stepper
+    steps.forEach(function (b, i) {
+      var end = i < 4 ? PH[i + 1] : TOTAL;
+      var fill = t >= end ? 1 : t < PH[i] ? 0 : (t - PH[i]) / (end - PH[i]);
+      if (reduced) fill = i <= phase ? 1 : 0;
+      setProp("f" + i, b, "--fill", String(r1(fill * 1000) / 1000));
+      if (last["c" + i] !== (i === phase)) {
+        last["c" + i] = i === phase;
+        if (i === phase) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function frame(ts) {
+    var dt = lastTs == null ? 0 : Math.min(64, ts - lastTs);
+    lastTs = ts;
+    lastFrame = Date.now();
+    if (!paused) t = (t + dt * SPEED) % TOTAL;
+    render(ts);
+  }
+
+  var raf = 0, watchdog = 0;
+  function loop(ts) { frame(ts); raf = requestAnimationFrame(loop); }
+  function running() { return visible && !document.hidden; }
+  function start() {
+    if (reduced || raf || !running()) return;
+    lastTs = null;
+    raf = requestAnimationFrame(loop);
+    // If frames are throttled (some embedded or background views), keep time moving
+    watchdog = setInterval(function () {
+      if (Date.now() - lastFrame > 120) frame(performance.now());
+    }, 120);
+  }
+  function stop() {
+    cancelAnimationFrame(raf); raf = 0;
+    clearInterval(watchdog); watchdog = 0;
+  }
+
+  controls.hidden = false;
+  if (reduced) root.classList.add("is-still");
+
+  steps.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      t = reduced ? SETTLED[i] : PH[i];
+      render(performance.now());
+    });
+  });
+
+  toggle.addEventListener("click", function () {
+    paused = !paused;
+    root.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+  });
+
+  desktop.addEventListener("change", function () { last = {}; render(performance.now()); });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else stop();
+    }).observe(root);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  render(0);
+  start();
+})();

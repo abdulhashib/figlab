@@ -9,8 +9,9 @@ diagram), the **client-logo strip**, the **process section** ("From idea
 to software that runs"), the **services section** ("We build software
 that moves businesses forward"), the **engagements section** (four
 full-screen slides starting with "Multi-year product partnerships"), the
-**technology section** ("Our Technology" logo grid) and the **team section**
-("The people behind the software").
+**technology section** ("Our Technology" logo grid), the **team section**
+("The people behind the software") and the **Laravel team story**
+("Laravel team you can plug in", an auto-playing animation).
 
 ## What to upload
 
@@ -22,7 +23,8 @@ website/                ← upload everything inside this folder
 └── assets/
     ├── css/main.css    All styling
     ├── js/main.js      Navigation, mobile menu, AI switch
-    ├── js/animations.js  Logo marquee + hero diagram animation
+    ├── js/animations.js  Logo marquee, hero diagram, engagement slides,
+    │                     technology field, Laravel team story
     ├── images/         Logo, icons and client logos exported from Figma
     └── fonts/          Self-hosted web fonts
 ```
@@ -78,6 +80,20 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Laravel team story** ("Laravel team you can plug in"): a 13-second loop
+  showing how a project lands. The project card drops in, a Technical Lead
+  plugs in and scopes it, six specialists join, they build in parallel
+  (pulses run along the wires), QA joins and it ships (the card turns dark
+  green), then everyone drifts back. On desktop the tags move around the
+  card with wires; on tablets and phones the specialists are chips under
+  the card that light up as they join. The five step buttons jump to a
+  phase and the round button pauses or plays. It pauses when off-screen or
+  in a background tab. With reduced motion it does not play: it shows the
+  shipped state, and the step buttons switch between still states. Without
+  JavaScript the card and tags show still and the controls are hidden. The
+  bottom row ("Let’s work together") comes from Figma; the demo file has
+  no such row. Built from `PlugInStory.dc.html` without React or other
+  libraries.
 - **Team section:** 16 people. On tablets and desktops the title and
   portrait stay fixed on the left while the names scroll on the right; the
   name that passes just below the middle of the screen (55%) becomes active:
@@ -154,7 +170,7 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process`, `#services`, `#technologies` and `#team` exist so far; the others do not go anywhere until those
+  Only `#process`, `#services`, `#technologies`, `#team` and `#how-we-work` exist so far; the others do not go anywhere until those
   sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they
