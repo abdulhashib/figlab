@@ -4,7 +4,6 @@
  * 2. Hero architecture diagram
  * 3. Engagement slides
  * 4. Technology logo field
- * 5. Team card reveal
  */
 
 /* ==========================================================================
@@ -1078,30 +1077,3 @@
   }, 1700);
 })();
 
-/* ==========================================================================
-   5. Team card reveal
-   Figma "Team card" Hidden -> Default: on tablets and phones (card grid)
-   each card's mask lifts from below and the photo settles from 1.15× as it
-   scrolls into view. Skipped with reduced motion; CSS only hides cards
-   once .is-revealing is set here, so they show without JavaScript.
-   ========================================================================== */
-(function () {
-  "use strict";
-
-  var section = document.querySelector("[data-team]");
-  if (!section || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var cards = Array.prototype.slice.call(section.querySelectorAll(".team-card"));
-  section.classList.add("is-revealing");
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-revealed");
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px -12% 0px" });
-
-  cards.forEach(function (card) { observer.observe(card); });
-})();

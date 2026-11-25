@@ -284,65 +284,124 @@
   }
 
   /* Team index -------------------------------------------------------------
-     Figma "Team index": on desktop (>= 1280) the section becomes a sticky
-     portrait beside a list of names (.is-index). Click a name or use
-     ↑/↓/Home/End to show that person. On smaller screens (and without
-     JavaScript) the same cards are shown as a grid instead, so the tab
-     roles are only applied in index mode. */
+     Figma "Team index" with the motion from team-sticky-index.html.
+     Tablet and desktop (>= 768, .is-index): the title and portrait stay put
+     (CSS sticky) while the names scroll; the name crossing 55% of the screen
+     becomes active. Clicking a name (or ↑/↓ on a focused name) shows that
+     person. Each change adds a photo layer that wipes in from below when
+     moving down the list, from above when moving up, and the name, role and
+     counter roll in with it (keyframes in main.css). Only the last 3 layers
+     are kept. With reduced motion the change is instant.
+     Phones and no JavaScript: plain rows, each with its own photo. */
   function initTeam() {
     var section = document.querySelector("[data-team]");
     if (!section) return;
-    var list = section.querySelector(".team__index");
-    var tabs = Array.prototype.slice.call(section.querySelectorAll(".team-row"));
-    var cards = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
-    if (!list || !tabs.length || cards.indexOf(null) !== -1) return;
+    var rows = Array.prototype.slice.call(section.querySelectorAll(".team-row"));
+    var frame = section.querySelector(".team__frame");
+    var meta = section.querySelector(".team__meta");
+    if (!rows.length || !frame || !meta) return;
+    var nameEl = meta.querySelector(".team__name");
+    var roleEl = meta.querySelector(".team__role");
+    var numEl = meta.querySelector(".team__num");
+    var indexQuery = window.matchMedia("(min-width: 768px)");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var current = -1;
+    var indexMode = false;
 
-    var active = 0;
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-    function select(index, moveFocus) {
-      active = index;
-      tabs.forEach(function (tab, i) {
-        var on = i === index;
-        tab.classList.toggle("is-active", on);
-        tab.setAttribute("aria-selected", String(on));
-        tab.tabIndex = on ? 0 : -1;
-        cards[i].classList.toggle("is-active", on);
-        cards[i].inert = !on;
-      });
-      if (moveFocus) tabs[index].focus();
+    function restart(el, className) {
+      el.classList.remove("is-up", "is-down", "is-from-below", "is-from-above");
+      void el.offsetWidth;   // restart the CSS animation
+      el.classList.add(className);
     }
 
-    function applyMode() {
-      var index = DESKTOP_NAV.matches;
-      section.classList.toggle("is-index", index);
-      if (index) {
-        list.setAttribute("role", "tablist");
-        cards.forEach(function (c) { c.setAttribute("role", "tabpanel"); });
-        select(active, false);
-      } else {
-        // Card grid: every card visible and reachable, no tab semantics
-        list.removeAttribute("role");
-        cards.forEach(function (c) { c.removeAttribute("role"); c.inert = false; c.classList.remove("is-active"); });
+    // Big portrait layer: a copy of the row's photo, asking for a larger file
+    function makeLayer(row) {
+      var layer = document.createElement("div");
+      layer.className = "team-layer";
+      var photo = row.querySelector(".team-photo").cloneNode(true);
+      photo.querySelectorAll("source, img").forEach(function (el) {
+        el.setAttribute("sizes", "(min-width: 1280px) 28vw, 45vw");
+        if (el.tagName === "IMG") { el.loading = "eager"; el.alt = ""; }
+      });
+      layer.appendChild(photo);
+      return layer;
+    }
+
+    function show(index, animate) {
+      if (index === current) return;
+      var down = index > current;
+      current = index;
+
+      rows.forEach(function (row, i) {
+        var on = i === index;
+        row.classList.toggle("is-active", on);
+        var button = row.querySelector(".team-row__button");
+        if (on) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+      if (!indexMode) return;
+
+      var row = rows[index];
+      var layer = makeLayer(row);
+      frame.appendChild(layer);
+      while (frame.children.length > 3) frame.removeChild(frame.firstChild);
+
+      nameEl.textContent = row.querySelector(".team-row__name").textContent;
+      roleEl.textContent = row.querySelector(".team-row__role").textContent;
+      numEl.textContent = pad(index + 1);
+
+      if (animate && !reduceMotion.matches) {
+        restart(layer, down ? "is-from-below" : "is-from-above");
+        restart(meta, down ? "is-down" : "is-up");
       }
     }
 
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { select(i, false); });
+    // The row under the line at 55% of the screen is the active one
+    function syncToScroll() {
+      if (!indexMode) return;
+      var line = window.innerHeight * 0.55;
+      var first = rows[0].getBoundingClientRect();
+      var last = rows[rows.length - 1].getBoundingClientRect();
+      if (last.bottom < 0 || first.top > window.innerHeight) return;   // section not on screen
+      var pick = line < first.top ? 0 : rows.length - 1;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i].getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) { pick = i; break; }
+      }
+      show(pick, true);
+    }
+
+    function applyMode() {
+      indexMode = indexQuery.matches;
+      section.classList.toggle("is-index", indexMode);
+      if (indexMode) {
+        var keep = current < 0 ? 0 : current;
+        current = -1;
+        frame.textContent = "";
+        show(keep, false);
+        syncToScroll();
+      }
+    }
+
+    rows.forEach(function (row, i) {
+      var button = row.querySelector(".team-row__button");
+      button.addEventListener("click", function () { show(i, true); });
+      button.addEventListener("keydown", function (event) {
+        var next = event.key === "ArrowDown" ? i + 1 : event.key === "ArrowUp" ? i - 1 : -1;
+        if (next < 0 || next >= rows.length) return;
+        event.preventDefault();
+        rows[next].querySelector(".team-row__button").focus();
+        show(next, true);
+      });
     });
 
-    list.addEventListener("keydown", function (event) {
-      var next = null;
-      if (event.key === "ArrowDown") next = Math.min(tabs.length - 1, active + 1);
-      if (event.key === "ArrowUp") next = Math.max(0, active - 1);
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = tabs.length - 1;
-      if (next === null) return;
-      event.preventDefault();
-      select(next, true);
-    });
-
-    DESKTOP_NAV.addEventListener("change", applyMode);
+    window.addEventListener("scroll", syncToScroll, { passive: true });
+    window.addEventListener("resize", syncToScroll);
+    indexQuery.addEventListener("change", applyMode);
     applyMode();
+    if (current < 0) show(0, false);
   }
 
   initMobileMenu();
