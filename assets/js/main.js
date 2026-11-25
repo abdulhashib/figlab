@@ -283,9 +283,72 @@
     chipsWrap.hidden = false;
   }
 
+  /* Team index -------------------------------------------------------------
+     Figma "Team index": on desktop (>= 1280) the section becomes a sticky
+     portrait beside a list of names (.is-index). Click a name or use
+     ↑/↓/Home/End to show that person. On smaller screens (and without
+     JavaScript) the same cards are shown as a grid instead, so the tab
+     roles are only applied in index mode. */
+  function initTeam() {
+    var section = document.querySelector("[data-team]");
+    if (!section) return;
+    var list = section.querySelector(".team__index");
+    var tabs = Array.prototype.slice.call(section.querySelectorAll(".team-row"));
+    var cards = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    if (!list || !tabs.length || cards.indexOf(null) !== -1) return;
+
+    var active = 0;
+
+    function select(index, moveFocus) {
+      active = index;
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        cards[i].classList.toggle("is-active", on);
+        cards[i].inert = !on;
+      });
+      if (moveFocus) tabs[index].focus();
+    }
+
+    function applyMode() {
+      var index = DESKTOP_NAV.matches;
+      section.classList.toggle("is-index", index);
+      if (index) {
+        list.setAttribute("role", "tablist");
+        cards.forEach(function (c) { c.setAttribute("role", "tabpanel"); });
+        select(active, false);
+      } else {
+        // Card grid: every card visible and reachable, no tab semantics
+        list.removeAttribute("role");
+        cards.forEach(function (c) { c.removeAttribute("role"); c.inert = false; c.classList.remove("is-active"); });
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i, false); });
+    });
+
+    list.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowDown") next = Math.min(tabs.length - 1, active + 1);
+      if (event.key === "ArrowUp") next = Math.max(0, active - 1);
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      select(next, true);
+    });
+
+    DESKTOP_NAV.addEventListener("change", applyMode);
+    applyMode();
+  }
+
   initMobileMenu();
   initAiToggle();
   initProcessShelves();
   initServices();
   initTechFilter();
+  initTeam();
 })();

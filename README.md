@@ -8,8 +8,9 @@ Built so far: **navigation**, **hero** (including the animated architecture
 diagram), the **client-logo strip**, the **process section** ("From idea
 to software that runs"), the **services section** ("We build software
 that moves businesses forward"), the **engagements section** (four
-full-screen slides starting with "Multi-year product partnerships") and the
-**technology section** ("Our Technology" logo grid).
+full-screen slides starting with "Multi-year product partnerships"), the
+**technology section** ("Our Technology" logo grid) and the **team section**
+("The people behind the software").
 
 ## What to upload
 
@@ -77,6 +78,14 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Team section:** 16 people. On desktop (1280px and wider) a portrait sits
+  beside an index of names; click a name or use ↑/↓ to show that person
+  (the portrait stays in view while the list scrolls on shorter screens). On
+  tablets and phones, and without JavaScript, everyone is shown as a portrait
+  card (2 per row on tablets, 1 on phones) that slides into view as you
+  scroll. Three people without a photo (Md. Rakibul Islam, Md. Sayful Islam,
+  Ashraf Ali) show their initials, as in Figma. **LinkedIn profile links are
+  not set yet**: the LinkedIn badges are icons only until the URLs are added.
 - **Technology section:** 33 technology logos in a 7 × 5 grid (5 columns on
   phones). Choosing a category (Front-End, Back-End, Infrastructure, AI,
   Database) lights those logos up in their brand colours and dims the rest;
@@ -141,7 +150,7 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process`, `#services` and `#technologies` exist so far; the others do not go anywhere until those
+  Only `#process`, `#services`, `#technologies` and `#team` exist so far; the others do not go anywhere until those
   sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they

@@ -93,6 +93,8 @@
   --type-display-xl: clamp(2.625rem, 1.51rem + 4.58vw, 7rem);      /* [112] */
   --type-display: clamp(2.25rem, 1.676rem + 2.35vw, 4.5rem);       /* [72] */
   --type-statement: clamp(2rem, 1.49rem + 2.09vw, 4rem);           /* [64] unstyled in Figma; Display scaled by 64/72 */
+  --type-display-sm: clamp(1.75rem, 1.117rem + 1.567vw, 3rem);     /* [48] unstyled in Figma; Display scaled by 48/72 */
+  --type-list: clamp(1.4rem, 1.247rem + 0.624vw, 2rem);            /* [32] unstyled in Figma; H2 scaled by 32/40 */
   --type-h2: clamp(1.75rem, 1.559rem + 0.78vw, 2.5rem);            /* [40] */
   --type-h4: clamp(1.1375rem, 1.013rem + 0.507vw, 1.625rem);       /* [26] unstyled in Figma; H2 scaled by 26/40 */
   --type-h3: clamp(1.3125rem, 1.201rem + 0.46vw, 1.75rem);         /* [28] */
@@ -247,6 +249,25 @@ button {
   font-size: var(--type-statement);
   line-height: 1.02;
   letter-spacing: -0.035em;
+}
+
+/* Display small — Host Grotesk Regular, 1.0, uppercase (48 at 1920) */
+.text-display-sm {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-display-sm);
+  line-height: 1;
+  letter-spacing: -0.0417em;
+  text-transform: uppercase;
+}
+
+/* List — Host Grotesk Regular, 1.05 (32 at 1920: names in an index) */
+.text-list {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-list);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 /* H2 — Host Grotesk Regular, 1.1 */
@@ -1949,6 +1970,336 @@ button {
   }
 }
 
+/* --- Team (Figma "Team index" 1920 × 1080, 16 variants, and "Team card") ---
+   Base = card grid (tablet, phones, no JavaScript): Figma "Team card",
+   428 × 535 portrait with the name in lime over a dark shade.
+   .is-index (main.js, >= 1280): sticky portrait (520 × 650) on the left,
+   index of 16 names on the right; the chosen person's card cross-fades in. */
+.team {
+  padding-block: var(--section-space);
+}
+
+.team__title {
+  margin-bottom: var(--space-8);
+}
+
+.team__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.team__index {
+  display: none;
+}
+
+.team-card {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 428 / 535;
+  overflow: hidden;
+  background: var(--color-bg-inverse-deep);
+}
+
+.team-card__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.team-card__photo,
+.team-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.team-card__photo img {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* No photo: initials on dark green (Figma: 120 in a 520 panel, lime 35%) */
+.team-card__photo--initials {
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-inverse);
+  color: rgb(173 255 0 / 0.35);
+  font-family: var(--font-display);
+  font-size: 23cqi;
+  line-height: 1;
+}
+
+/* Figma "Shade": bottom 41% fades to dark green so the name reads */
+.team-card__shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 41%;
+  background: linear-gradient(to bottom, rgb(0 72 34 / 0), rgb(0 39 18 / 0.7) 75.5%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.team-card__meta {
+  position: absolute;
+  left: var(--space-6);
+  right: var(--space-6);
+  bottom: var(--space-6);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  color: var(--color-lime);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.team-card__who {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Long names wrap rather than being cut off on narrow cards */
+.team-card__role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-card__count {
+  display: none;
+}
+
+.team-card__linkedin {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: color 0.3s ease;
+}
+
+.team-linkedin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card hover (Figma "Hover"): photo 1.06×, name lifts 6, LinkedIn white */
+@media (hover: hover) {
+  .team:not(.is-index) .team-card:hover .team-card__photo img {
+    transform: scale(1.06);
+  }
+
+  .team:not(.is-index) .team-card:hover .team-card__meta {
+    transform: translateY(-6px);
+  }
+
+  .team:not(.is-index) .team-card:hover .team-card__linkedin {
+    color: var(--color-white);
+  }
+}
+
+/* Card reveal (Figma "Hidden" -> "Default"): mask lifts from below while the
+   photo settles from 1.15×. animations.js adds .is-revealing / .is-revealed. */
+.team.is-revealing:not(.is-index) .team-card__frame {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.team.is-revealing:not(.is-index) .team-card__photo img {
+  transform: scale(1.15);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.team.is-revealing:not(.is-index) .team-card__meta {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s var(--ease-out) 0.4s;
+}
+
+.team.is-revealing:not(.is-index) .team-card.is-revealed .team-card__frame {
+  clip-path: inset(0 0 0 0);
+}
+
+.team.is-revealing:not(.is-index) .team-card.is-revealed .team-card__photo img {
+  transform: none;
+}
+
+.team.is-revealing:not(.is-index) .team-card.is-revealed .team-card__meta {
+  opacity: 1;
+  transform: none;
+}
+
+/* Index mode (>= 1280 with JavaScript): Figma "Team index".
+   Padding 96 / 80, sticky column 600 (content 520), 120 gap, index 1040. */
+.team.is-index {
+  padding-top: calc(96 * var(--px));
+  padding-bottom: calc(80 * var(--px));
+}
+
+.team.is-index .team__inner {
+  display: grid;
+  grid-template-columns: calc(600 * var(--px)) minmax(0, 1fr);
+  column-gap: calc(120 * var(--px));
+  align-items: start;
+}
+
+.team.is-index .team__sticky {
+  position: sticky;
+  top: var(--space-6);
+}
+
+.team.is-index .team__title {
+  max-width: calc(520 * var(--px));
+  margin-bottom: calc(28 * var(--px));
+}
+
+.team.is-index .team__cards {
+  grid-template-columns: calc(520 * var(--px));
+  gap: 0;
+}
+
+.team.is-index .team-card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--px));
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.team.is-index .team-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s var(--ease-out), visibility 0s;
+}
+
+.team.is-index .team-card__frame {
+  position: relative;
+  inset: auto;
+  height: calc(650 * var(--px));
+  background: var(--color-bg-inverse);
+}
+
+/* Smart-animate feel: the new portrait settles from slightly zoomed in */
+.team.is-index .team-card__photo img {
+  transform: scale(1.04);
+}
+
+.team.is-index .team-card.is-active .team-card__photo img {
+  transform: none;
+}
+
+.team.is-index .team-card__shade,
+.team.is-index .team-card__linkedin {
+  display: none;
+}
+
+.team.is-index .team-card__meta {
+  position: static;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--color-primary);
+}
+
+.team.is-index .team-card__role,
+.team.is-index .team-card__count {
+  color: var(--color-text-secondary);
+}
+
+.team.is-index .team-card__count {
+  display: block;
+  flex: none;
+}
+
+/* Index rows (Figma "Index row"): 56 tall, LinkedIn badge, name, role */
+.team.is-index .team__index {
+  display: block;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--px));
+  width: 100%;
+  min-height: max(44px, calc(56 * var(--px)));
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: none;
+  color: var(--color-primary);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.32;
+  transition: opacity 0.3s ease;
+}
+
+.team-row:hover {
+  opacity: 0.6;
+}
+
+.team-row.is-active {
+  opacity: 1;
+  cursor: default;
+}
+
+.team-row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Badge: 22 wide on other rows, a 28 lime square on the active one */
+.team-row__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(22 * var(--px));
+  height: calc(28 * var(--px));
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.team-row__badge .team-linkedin {
+  width: calc(22 * var(--px));
+  height: calc(22 * var(--px));
+  min-width: 18px;
+  min-height: 18px;
+}
+
+.team-row.is-active .team-row__badge {
+  width: calc(28 * var(--px));
+  background: var(--color-lime);
+}
+
+/* Active row: name steps in by 12 (Figma "Indent") */
+/* Figma has an "Indent" spacer (plus another 20 gap) before the name */
+.team-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: calc(20 * var(--px));
+  transition: transform 0.4s var(--ease-out);
+}
+
+.team-row.is-active .team-row__name {
+  transform: translateX(calc(12 * var(--px)));
+}
+
+.team-row__role {
+  flex: none;
+  color: var(--color-text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
 /* Brand colours (Figma "Logo/…" descriptions) */
 .tech-tile--react          { --brand: #61DAFB; }
 .tech-tile--laravel        { --brand: #FF2D20; }
@@ -2125,6 +2476,8 @@ button {
     --type-display-xl: clamp(7rem, 0.5rem + 5.42vw, 13.5rem);
     --type-display: clamp(4.5rem, 0.25rem + 3.54vw, 8.75rem);
     --type-statement: clamp(4rem, 0.22rem + 3.15vw, 7.78rem);
+    --type-display-sm: clamp(3rem, 0.167rem + 2.36vw, 5.83rem);
+    --type-list: clamp(2rem, 0.2rem + 1.5vw, 3.8rem);
     --type-h2: clamp(2.5rem, 0.25rem + 1.88vw, 4.75rem);
     --type-h4: clamp(1.625rem, 0.16rem + 1.22vw, 3.09rem);
     --type-h3: clamp(1.75rem, 0.25rem + 1.25vw, 3.25rem);
@@ -2330,6 +2683,11 @@ button {
     max-width: none;
   }
 
+  /* Team: two cards per row on tablets */
+  .team__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   /* Technology: copy above the logo field, which keeps 7 columns */
   .tech {
     padding-block: var(--section-space);
@@ -2443,6 +2801,11 @@ button {
 
   .hero__body {
     gap: var(--space-6);
+  }
+
+  /* Team: one card per row on phones (stacked, as on the handoff page) */
+  .team__cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Technology: 5 columns on phones. The blank tiles only exist to fill the

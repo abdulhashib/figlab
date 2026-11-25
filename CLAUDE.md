@@ -27,8 +27,10 @@ All shared styles are in `assets/css/main.css`.
 | Text style "Display XL" | `.text-display-xl` |
 | Text style "Display" | `.text-display` |
 | Unstyled 64px sentence headline | `.text-statement` |
+| Unstyled 48px section title | `.text-display-sm` |
 | Text style "H2" | `.text-h2` |
 | Unstyled 26px names (index lists) | `.text-h4` |
+| Unstyled 32px names (team index rows) | `.text-list` |
 | Text style "H3" | `.text-h3` |
 | Text style "Body large" | `.text-body-lg` |
 | Text style "Body" | `.text-body` |
