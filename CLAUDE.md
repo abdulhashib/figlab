@@ -32,6 +32,7 @@ All shared styles are in `assets/css/main.css`.
 | Unstyled 26px names (index lists) | `.text-h4` |
 | Unstyled 32px names (team index rows) | `.text-list` |
 | Unstyled 72px sentence-case quote (founder letter) | `.text-quote` |
+| Text style "Nav" (16, uppercase; footer labels) | `.text-nav` |
 | Text style "H3" | `.text-h3` |
 | Text style "Body large" | `.text-body-lg` |
 | Text style "Body" | `.text-body` |
@@ -76,6 +77,10 @@ Demos on a fixed artboard (e.g. the 1440 × 800 Laravel team story): keep
 the demo's coordinates and convert them with a section unit
 (`--u: calc(var(--px) * 1760 / 1440)` on desktop), and give tablets and
 phones a stacked layout instead of shrinking the artboard.
+
+Photos with a Figma blend mode (e.g. the footer's overlay at 70%): bake
+the blend into the image files with Python/PIL instead of CSS
+`mix-blend-mode`, so every browser shows the same colours.
 
 Icons drawn with CSS `mask` must be data URIs (see the button arrow), because
 browsers block mask images loaded from files on `file://` pages.

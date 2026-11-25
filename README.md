@@ -13,7 +13,7 @@ full-screen slides starting with "Multi-year product partnerships"), the
 ("The people behind the software") and the **Laravel team story**
 ("Laravel team you can plug in", an auto-playing animation) and the
 **founder letter** (quote from Mohammad Emran Hasan and the closing
-"Let’s turn your idea into powerful software" call to action).
+"Let’s turn your idea into powerful software" call to action)), and the **footer**.
 
 ## What to upload
 
@@ -82,6 +82,18 @@ All are free to use under the SIL Open Font License.
   or a legend chip (or tab to a chip) to see what that service does. The core
   layers spread apart as you scroll the hero away. It pauses when off-screen
   or in a background tab.
+- **Footer:** team photo tinted brand green (the tint is part of the image
+  files, so it looks the same in every browser), "Ask AI about Figlab"
+  buttons that open Claude, Google AI Mode (Gemini), ChatGPT, Grok and
+  Perplexity in a new tab with a question about Figlab already typed in,
+  the "Your Laravel Partner" badge, and the Services, Company, Socials and
+  Business Enquiry columns. The email and phone number are real links
+  (`mailto:` and `tel:`). The footer has the id `contact`, so every
+  "Let's Talk" button now scrolls to it. **Social profile URLs are not set
+  yet**: Facebook, Instagram, LinkedIn and X show as plain text until you
+  send the links (see the comment in `index.html`). Figma also has a large
+  FIGLAB wordmark layer that does not appear in the design's render, so it
+  is left out.
 - **Founder letter:** on desktop the section holds still for about one
   and a third screens of scrolling. As you scroll, the portrait rises out
   of the dark (fades in, zooms and drifts slightly) and the quote lights
@@ -185,7 +197,7 @@ these, so font sizes and breakpoints are never redefined per section.
 
 - **Link targets:** the navigation and buttons point to `#services`,
   `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process`, `#services`, `#technologies`, `#team`, `#how-we-work` and `#founder` exist so far; the others do not go anywhere until those
+  Only `#process`, `#services`, `#technologies`, `#team`, `#how-we-work`, `#founder` and `#contact` (the footer) exist so far; the others do not go anywhere until those
   sections are added (or until you replace the links with real page URLs).
 - **Services / Technologies / Portfolio** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they

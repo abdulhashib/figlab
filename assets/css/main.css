@@ -74,6 +74,7 @@
   --color-bg-inverse-deep: #021b10;  /* color-bg-inverse-deep */
   --color-text-on-inverse: #ffffff;
   --color-text-on-inverse-muted: #b3c8bd;
+  --color-text-on-inverse-faint: rgb(255 255 255 / 0.4);  /* Base/White - 40 (footer labels) */
   --color-text-on-dark: #e6f2ea;     /* light text on photos (engagements) */
   --color-border: rgb(0 72 34 / 0.1);
   --color-border-subtle: #e0e6dd;
@@ -313,6 +314,16 @@ button {
   font-size: var(--type-display);
   line-height: 1.08;
   letter-spacing: -0.035em;
+}
+
+/* Nav — Host Grotesk Regular 16, 1.1, uppercase (Figma "Nav": footer
+   labels; the header menu has its own rules) */
+.text-nav {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-button);
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .text-body-lg {
@@ -3104,6 +3115,250 @@ a.founder__linkedin:hover { color: var(--color-lime); }
 @media (max-width: 767px) {
   .founder__close .button {
     width: 100%;
+  }
+}
+
+/* --- Footer (Figma "14 Footer" 1182:1456, 1920 × 1177) ---
+   Team photo in the brand green. Figma blends the photo (overlay, 70%)
+   over --color-primary; that blend is baked into the image files
+   (footer-team-*.avif/webp) so every browser shows the same colours. A
+   green fade covers its top 538. Left: "Ask AI about
+   Figlab" links and the Laravel partner badge; right: four link columns.
+   Figma also has a large FIGLAB wordmark (mask group) that does not show in
+   the design's render, so it is left out. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-text-on-inverse);
+}
+
+.site-footer__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.site-footer__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.site-footer__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(538 * var(--px));
+  background: linear-gradient(180deg, var(--color-primary) 19.8%, rgb(0 72 34 / 0) 83%);
+}
+
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: calc(1177 * var(--px));
+  padding-top: calc(239 * var(--px));
+  padding-bottom: var(--space-20);
+}
+
+.site-footer__label {
+  margin: 0;
+  color: var(--color-text-on-inverse-faint);
+}
+
+/* Left column: Ask AI + partner badge */
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: calc(80 * var(--px));
+  width: calc(294 * var(--px));
+  min-width: 240px;
+  height: calc(294 * var(--px));
+}
+
+.site-footer__ask {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.site-footer__ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-ai {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.footer-ai:hover,
+.footer-ai:focus-visible {
+  background: var(--color-lime);
+  transform: translateY(-2px);
+}
+
+.footer-ai:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Icon sizes from Figma (26 in a 40 tile; Grok fills the tile) */
+.footer-ai svg { width: 26px; height: 26px; }
+.footer-ai--grok svg { width: 40px; height: 40px; }
+.footer-ai--perplexity svg { width: 20px; height: 26px; }
+
+.site-footer__partner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 4px;
+  border-radius: 2px;
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.site-footer__partner svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+}
+
+/* Right: link columns (Figma widths 188 / 128 / 128 / 228, 88 apart) */
+.site-footer__cols {
+  display: grid;
+  grid-template-columns:
+    calc(188 * var(--px)) calc(128 * var(--px)) calc(128 * var(--px)) calc(228 * var(--px));
+  column-gap: calc(88 * var(--px));
+  align-items: start;
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+.site-footer__list p {
+  margin: 0;
+}
+
+.site-footer__link {
+  color: var(--color-text-on-inverse);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+a.site-footer__link:hover,
+a.site-footer__link:focus-visible {
+  color: var(--color-lime);
+  text-decoration: underline;
+}
+
+.site-footer__contact {
+  color: var(--color-text-on-inverse);
+}
+
+.site-footer__contact p {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;   /* the address wraps under itself, not under "A." */
+}
+
+.site-footer__key {
+  color: var(--color-text-on-inverse-faint);
+}
+
+@media (min-width: 1280px) {
+  /* Figma photo box: 1981 × 1321, centred; the faces sit ~125 lower in
+     Figma's crop (the space above is under the green fade) */
+  .site-footer__photo img {
+    top: calc(125 * var(--px));
+    left: 50%;
+    width: calc(1981 * var(--px));
+    max-width: none;
+    height: calc(1321 * var(--px));
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1279px) {
+  .site-footer__inner {
+    flex-direction: column;
+    gap: var(--space-16);
+    min-height: 0;
+    padding-top: var(--section-space);
+    padding-bottom: 320px;
+  }
+
+  .site-footer__brand {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    width: 100%;
+    height: auto;
+  }
+
+  .site-footer__partner {
+    width: 294px;
+    max-width: 100%;
+  }
+
+  .site-footer__cols {
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: space-between;
+    gap: var(--space-12) var(--space-8);
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer__inner {
+    padding-bottom: 240px;
+  }
+
+  .site-footer__brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+  }
+
+  .site-footer__col,
+  .site-footer__list {
+    gap: var(--space-4);
   }
 }
 
