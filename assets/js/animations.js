@@ -3,6 +3,7 @@
  * 1. Client logo marquee
  * 2. Hero architecture diagram
  * 3. Engagement slides
+ * 4. Technology logo field
  */
 
 /* ==========================================================================
@@ -995,4 +996,83 @@
   window.addEventListener("resize", function () { if (pinned) { readScroll(); P = target; render(P); } });
   if (pinnedQuery.addEventListener) pinnedQuery.addEventListener("change", applyMode);
   applyMode();
+})();
+
+/* ==========================================================================
+   4. Technology logo field
+   From Developer HTML/our-technology.html:
+   - Entrance: the first time the field is seen, tiles rise in a ripple
+     from the top-left corner.
+   - Glow: a soft lime light follows the pointer over the field.
+   - Spotlight: while idle (no group chosen, not hovering, on screen), one
+     tile at a time lights up in its brand colour every 1.7 s.
+   All skipped with prefers-reduced-motion. The category filter itself is
+   in main.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var field = document.querySelector("[data-tech-field]");
+  if (!field) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var tiles = Array.prototype.slice.call(field.querySelectorAll(".tech-tile"));
+  var logoTiles = tiles.filter(function (t) { return t.hasAttribute("data-group"); });
+  var columns = function () { return getComputedStyle(field).gridTemplateColumns.split(" ").length || 7; };
+
+  /* Entrance ripple: delay grows with distance from the top-left tile */
+  function setDelays() {
+    var cols = columns();
+    tiles.forEach(function (t, i) {
+      var r = Math.floor(i / cols), c = i % cols;
+      t.style.setProperty("--tile-delay", Math.round(Math.hypot(r, c) * 45) + "ms");
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var rect = field.getBoundingClientRect();
+    if (rect.top > window.innerHeight) {          // only when it starts off-screen
+      setDelays();
+      field.classList.add("is-waiting");
+      var entrance = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        entrance.disconnect();
+        field.classList.remove("is-waiting");
+        field.classList.add("is-entering");
+        setTimeout(function () { field.classList.remove("is-entering"); }, 1500);
+      }, { rootMargin: "0px 0px -15% 0px" });
+      entrance.observe(field);
+    }
+  }
+
+  /* Pointer glow */
+  var hovering = false;
+  field.addEventListener("pointermove", function (e) {
+    var r = field.getBoundingClientRect();
+    field.style.setProperty("--glow-x", (e.clientX - r.left) + "px");
+    field.style.setProperty("--glow-y", (e.clientY - r.top) + "px");
+  });
+  field.addEventListener("pointerenter", function () { hovering = true; clearSpot(); });
+  field.addEventListener("pointerleave", function () { hovering = false; });
+
+  /* Idle spotlight */
+  var spot = null, last = -1, visible = false;
+  function clearSpot() {
+    if (spot) { spot.classList.remove("is-lit", "is-spot"); spot = null; }
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(field);
+  }
+  document.addEventListener("figlab:tech-filter", clearSpot);
+
+  setInterval(function () {
+    clearSpot();
+    var groupChosen = field.getAttribute("data-active-group") && field.getAttribute("data-active-group") !== "-1";
+    if (hovering || groupChosen || !visible || document.hidden || field.classList.contains("is-entering")) return;
+    var i;
+    do { i = Math.floor(Math.random() * logoTiles.length); } while (i === last && logoTiles.length > 1);
+    last = i;
+    spot = logoTiles[i];
+    spot.classList.add("is-lit", "is-spot");
+  }, 1700);
 })();

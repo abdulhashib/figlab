@@ -226,8 +226,66 @@
     syncToScroll();
   }
 
+  /* Technology filter ------------------------------------------------------
+     Category chips (Figma "Filter chip"): the chosen group's tiles light up
+     in their brand colours, the rest dim, and the status line lists them.
+     The chips are hidden in the HTML and shown here, since they need JS.
+     The field's data-active-group tells animations.js to pause its idle
+     spotlight while a group is chosen. */
+  function initTechFilter() {
+    var section = document.querySelector("[data-tech]");
+    if (!section) return;
+    var chipsWrap = section.querySelector(".tech__filters");
+    var field = section.querySelector("[data-tech-field]");
+    var status = section.querySelector(".tech__status");
+    if (!chipsWrap || !field) return;
+    var chips = Array.prototype.slice.call(chipsWrap.querySelectorAll(".filter-chip"));
+    var tiles = Array.prototype.slice.call(field.querySelectorAll(".tech-tile[data-group]"));
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function namesIn(group) {
+      return tiles.filter(function (t) { return t.getAttribute("data-group") === String(group); })
+        .map(function (t) { var n = t.querySelector(".tech-tile__name"); return n ? n.textContent : ""; });
+    }
+
+    function choose(chip) {
+      var group = +chip.getAttribute("data-group");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      field.setAttribute("data-active-group", String(group));
+      document.dispatchEvent(new CustomEvent("figlab:tech-filter", { detail: { group: group } }));
+
+      var k = 0;
+      tiles.forEach(function (t) {
+        var on = group >= 0 && +t.getAttribute("data-group") === group;
+        t.classList.remove("is-pop", "is-spot");
+        t.classList.toggle("is-dim", group >= 0 && !on);
+        t.classList.toggle("is-lit", on);
+        if (on && !reduceMotion.matches) {
+          // a little pop, one tile after another
+          t.style.setProperty("--pop-delay", (k++ * 55) + "ms");
+          void t.offsetWidth;
+          t.classList.add("is-pop");
+        }
+      });
+
+      if (status) {
+        var label = chip.querySelector(".filter-chip__label");
+        status.textContent = group < 0
+          ? tiles.length + " tools across " + (chips.length - 1) + " groups"
+          : (label ? label.textContent : "") + " · " + namesIn(group).join(", ");
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () { choose(chip); });
+    });
+    field.setAttribute("data-active-group", "-1");
+    chipsWrap.hidden = false;
+  }
+
   initMobileMenu();
   initAiToggle();
   initProcessShelves();
   initServices();
+  initTechFilter();
 })();

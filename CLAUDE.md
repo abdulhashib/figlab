@@ -42,6 +42,7 @@ All shared styles are in `assets/css/main.css`.
 | Section top/bottom spacing | `.section` |
 | Big title + side paragraph | `.section-head` (`.section-head--wide` for a 1000-wide title) |
 | List with tick icons | `.tick-list` |
+| Pill toggles with a count (Figma "Filter chip") | `.filter-chips` > `.filter-chip` with `aria-pressed` |
 | Photos | `<picture>` with AVIF + WebP at 640/1024/1536/2048w (`cwebp`, `avifenc`), `object-fit: cover` with the Figma crop as `object-position` |
 | Buttons | `.button.button--primary` / `--secondary` with `.button__label` (+ `.button__icon`) |
 | Bordered labels ("Chip" in Figma) | `.tag` (`.tag--inverse` on dark green), inside `.tag-list` |

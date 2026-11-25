@@ -524,6 +524,54 @@ button {
   color: var(--color-text-on-inverse);
 }
 
+/* Filter chip (Figma "Filter chip"): pill toggle with a label and a count.
+   Use aria-pressed="true" for the selected one. */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.filter-chip__count {
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--type-caption);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.filter-chip:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--color-bg-inverse);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-inverse);
+}
+
+.filter-chip[aria-pressed="true"] .filter-chip__count {
+  color: var(--color-text-on-inverse-muted);
+}
+
 /* Tick list (Figma "List" with "Tick" icons): 16 tick, 12 gap, 12 between rows */
 .tick-list {
   display: flex;
@@ -1704,6 +1752,238 @@ button {
   transform: none;
 }
 
+/* --- Technology (Figma component "Section / Our Technology"; behaviour from
+   Developer HTML/our-technology.html) ---
+   1920 frame: copy 584 wide at x80, logo field 1080 × 768 at x760, both
+   centred vertically in 1169 (200 above and below). Field: 7 × 5 tiles of
+   144 with 12 gaps. Tile states (Figma "Tile/…"): default (light tile, dark
+   green logo), lit (white, brand colour, name, shadow), dim (18%). */
+.tech {
+  padding-block: calc(200 * var(--px));
+  overflow-x: clip;   /* the cursor glow must not widen the page */
+}
+
+.tech__inner {
+  display: grid;
+  grid-template-columns: calc(584 * var(--px)) calc(1080 * var(--px));
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tech__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* 584 at 72 = 8.1em: "OUR / TECHNOLOGY" on two lines */
+.tech__title {
+  max-width: 8.1em;
+}
+
+.tech__status {
+  min-height: 1.1em;
+}
+
+.tech-field {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: calc(12 * var(--px));
+}
+
+/* Soft lime glow that follows the pointer (animations.js sets --glow-x/y) */
+.tech-field::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--glow-x) var(--glow-y), rgb(173 255 0 / 0.28), transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.tech-field:hover::before {
+  opacity: 1;
+}
+
+.tech-tile {
+  --brand: var(--color-primary);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: calc(16 * var(--px));
+  background: var(--color-surface);
+  color: var(--color-primary);
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.35s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Figma "Tile/Blank": keeps the wall a 7 × 5 grid */
+.tech-tile--blank {
+  border: 1px dashed var(--color-border-strong);
+  background: transparent;
+}
+
+/* Logo 56 in a 144 tile */
+.tech-tile__logo {
+  width: 38.9%;
+  height: 38.9%;
+  fill: currentColor;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.tech-tile__logo--line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Name under the logo when lit: caption, 8 below the logo */
+.tech-tile__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22.6%;
+  padding: 0 4px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--type-caption);
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+/* Lit: selected group, hover, or the idle spotlight */
+.tech-tile.is-lit,
+.tech-tile[data-group]:hover {
+  background: var(--color-white);
+  color: var(--brand);
+  box-shadow: 0 14px 13px rgb(0 71 33 / 0.22);   /* Figma drop shadow */
+  transform: translateY(-4px);
+}
+
+.tech-tile.is-lit .tech-tile__logo,
+.tech-tile[data-group]:hover .tech-tile__logo {
+  transform: translateY(-20.5%);
+}
+
+.tech-tile.is-lit .tech-tile__name,
+.tech-tile[data-group]:hover .tech-tile__name {
+  opacity: 1;
+  transform: none;
+}
+
+/* The idle spotlight shows the brand colour only, without the name */
+.tech-tile.is-spot .tech-tile__logo {
+  transform: none;
+}
+
+.tech-tile.is-spot .tech-tile__name {
+  opacity: 0;
+}
+
+/* Dim: another group is selected */
+.tech-tile.is-dim {
+  opacity: 0.18;
+  transform: scale(0.94);
+}
+
+/* Entrance (animations.js): tiles rise in a ripple the first time the
+   field is seen. .is-waiting is only added by JavaScript, so without it
+   the grid is simply visible. */
+.tech-field.is-waiting .tech-tile {
+  opacity: 0.35;
+  transform: translateY(10px) scale(0.86);
+}
+
+.tech-field.is-entering .tech-tile {
+  animation: tech-rise 0.7s var(--ease-out) both;
+  animation-delay: var(--tile-delay, 0ms);
+}
+
+.tech-tile.is-pop {
+  animation: tech-pop 0.55s var(--ease-out) both;
+  animation-delay: var(--pop-delay, 0ms);
+}
+
+@keyframes tech-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tech-pop {
+  0% { transform: translateY(0) scale(0.94); }
+  55% { transform: translateY(-7px) scale(1.06); }
+  100% { transform: translateY(-4px) scale(1); }
+}
+
+@media (hover: none) {
+  .tech-field::before {
+    display: none;
+  }
+}
+
+/* Brand colours (Figma "Logo/…" descriptions) */
+.tech-tile--react          { --brand: #61DAFB; }
+.tech-tile--laravel        { --brand: #FF2D20; }
+.tech-tile--aws            { --brand: #232F3E; }
+.tech-tile--rag            { --brand: #006837; }
+.tech-tile--mysql          { --brand: #4479A1; }
+.tech-tile--typescript     { --brand: #3178C6; }
+.tech-tile--php            { --brand: #777BB4; }
+.tech-tile--lambda         { --brand: #FF9900; }
+.tech-tile--mcp            { --brand: #000000; }
+.tech-tile--postgresql     { --brand: #4169E1; }
+.tech-tile--inertia-js     { --brand: #9553E9; }
+.tech-tile--symfony        { --brand: #000000; }
+.tech-tile--kafka          { --brand: #231F20; }
+.tech-tile--ai-agents      { --brand: #006837; }
+.tech-tile--mongodb        { --brand: #47A248; }
+.tech-tile--vue-js         { --brand: #4FC08D; }
+.tech-tile--go             { --brand: #00ADD8; }
+.tech-tile--docker         { --brand: #2496ED; }
+.tech-tile--ai-automation  { --brand: #006837; }
+.tech-tile--redis          { --brand: #FF4438; }
+.tech-tile--tailwind-css   { --brand: #06B6D4; }
+.tech-tile--node-js        { --brand: #5FA04E; }
+.tech-tile--hetzner        { --brand: #D50C2D; }
+.tech-tile--dynamodb       { --brand: #4053D6; }
+.tech-tile--vite           { --brand: #646CFF; }
+.tech-tile--bagisto        { --brand: #0041FF; }
+.tech-tile--caddy          { --brand: #1F88C0; }
+.tech-tile--wordpress      { --brand: #21759B; }
+.tech-tile--stripe         { --brand: #635BFF; }
+.tech-tile--serverless     { --brand: #FD5750; }
+.tech-tile--flutter        { --brand: #02569B; }
+.tech-tile--twilio         { --brand: #F22F46; }
+.tech-tile--kotlin         { --brand: #7F52FF; }
+
 
 /* 8. Utilities ------------------------------------------------------------ */
 .visually-hidden {
@@ -2050,6 +2330,29 @@ button {
     max-width: none;
   }
 
+  /* Technology: copy above the logo field, which keeps 7 columns */
+  .tech {
+    padding-block: var(--section-space);
+  }
+
+  .tech__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-12);
+  }
+
+  .tech__copy {
+    max-width: 640px;
+    gap: var(--space-6);
+  }
+
+  .tech-field {
+    gap: 8px;
+  }
+
+  .tech-tile {
+    border-radius: 12px;
+  }
+
   /* Engagements (pinned on tablets): narrower gap before the body text */
   .cases.is-pinned .case__text {
     padding-left: var(--space-6);
@@ -2142,6 +2445,22 @@ button {
     gap: var(--space-6);
   }
 
+  /* Technology: 5 columns on phones. The blank tiles only exist to fill the
+     7 × 5 desktop grid, so they are hidden here. */
+  .tech-field {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tech-tile--blank {
+    display: none;
+  }
+
+  /* Exception to the type scale: tiles are ~60px wide here, so the name
+     label is smaller than Caption (as in the developer file) */
+  .tech-tile__name {
+    font-size: 10px;
+  }
+
   /* Client strip stacks: label above, logos below */
   .clients {
     --clients-height: 96px;
@@ -2187,5 +2506,13 @@ button {
 
   .button__label {
     padding-inline: 14px;
+  }
+
+  .tech-field {
+    gap: 6px;
+  }
+
+  .tech-tile {
+    border-radius: 10px;
   }
 }
