@@ -300,6 +300,7 @@
     var buttons = rows.map(function (row) { return row.querySelector(".team-row__button"); });
     var nameEl = meta.querySelector(".team__name");
     var roleEl = meta.querySelector(".team__role");
+    var proofEl = meta.querySelector(".team__proof");
     var numEl = meta.querySelector(".team__num");
     var linkEl = meta.querySelector(".team__linkedin");
     var desktop = window.matchMedia("(min-width: 1280px)");
@@ -333,6 +334,8 @@
       var link = row.querySelector(".team-row__linkedin");
       nameEl.textContent = row.querySelector(".team-row__name").textContent;
       roleEl.textContent = row.querySelector(".team-row__role").textContent;
+      var proof = row.querySelector(".team-row__proof");
+      proofEl.textContent = proof ? proof.textContent : "";
       numEl.textContent = (index < 9 ? "0" : "") + (index + 1);
       linkEl.hidden = !link;
       if (link) {

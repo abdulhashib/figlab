@@ -11,6 +11,50 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/animations.js" defer></script>
+  <!-- Who Figlab is, for search engines. Keep it the same as the visible page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://figlab.io/#organization",
+    "name": "FIGLAB",
+    "url": "https://figlab.io/",
+    "email": "hello@figlab.io",
+    "telephone": "+8801635050360",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Suite 3B, Haque Chamber, 89/2 West Panthapath",
+      "addressLocality": "Dhaka",
+      "addressCountry": "BD"
+    },
+    "founder": [
+      {
+        "@type": "Person",
+        "name": "Mohammad Emran Hasan",
+        "jobTitle": "Co-Founder & CEO",
+        "sameAs": ["https://emranhasan.com", "https://www.linkedin.com/in/phpfour/"]
+      },
+      {
+        "@type": "Person",
+        "name": "Anis Uddin Ahmad",
+        "jobTitle": "Co-Founder & CTO",
+        "sameAs": ["https://ajaxray.com", "https://www.linkedin.com/in/anisahmad/"]
+      },
+      {
+        "@type": "Person",
+        "name": "Md Abdul Hashib",
+        "jobTitle": "Co-Founder & COO",
+        "sameAs": ["https://www.linkedin.com/in/ahashib/"]
+      }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/figlab",
+      "https://github.com/figlabhq",
+      "https://facebook.com/figlabhq",
+      "https://x.com/figlabhq"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,12 +108,12 @@
             <p class="hero__kicker text-h3">
               <span>AI-enabled</span>
               <button class="ai-toggle" type="button" role="switch" aria-checked="true" aria-label="AI features" id="aiToggle"></button>
-              <span>One of the best</span>
+              <span>From co-founders of Klasio</span>
             </p>
             <h1 class="hero__title text-display-xl" id="hero-title">Laravel-Powered Software Studio</h1>
           </div>
           <div class="hero__body">
-            <p class="hero__lede text-body-lg">We build and operate products ourselves. We help other companies lead, build and launch technology products the same way.</p>
+            <p class="hero__lede text-body-lg">Two of our co-founders also run Klasio, a platform for selling online courses. We help other companies lead, build and launch technology products the same way.</p>
             <div class="button-row">
               <a class="button button--primary" href="#contact">
                 <span class="button__label">Start a project</span>
@@ -634,6 +678,7 @@
             <button class="team-row__button" type="button" aria-current="true">
               <span class="team-row__name text-list">Mohammad Emran Hasan</span>
               <span class="team-row__role text-caption">Co-Founder &amp; CEO</span>
+              <span class="team-row__proof text-body-sm">25+ years shipping software. Spoke at AI Summit Rajshahi 2026.</span>
             </button>
           </li>
           <li class="team-row" data-person="02">
@@ -647,6 +692,7 @@
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Anis Uddin Ahmad</span>
               <span class="team-row__role text-caption">Co-Founder &amp; CTO</span>
+              <span class="team-row__proof text-body-sm">Zend Certified Engineer. Speaking at IT events since 2009.</span>
             </button>
           </li>
           <li class="team-row" data-person="03">
@@ -828,6 +874,7 @@
           <p class="team__who">
             <span class="team__roll"><span class="team__name text-list"></span></span>
             <span class="team__roll"><span class="team__role text-caption"></span></span>
+            <span class="team__proof text-body-sm"></span>
           </p>
           <p class="team__count text-caption" aria-hidden="true"><span class="team__num">01</span> / <span class="team__total">16</span></p>
           <button class="play-toggle team__toggle" type="button" aria-label="Pause team slideshow" hidden>
@@ -1029,13 +1076,11 @@
           </nav>
           <div class="site-footer__col">
             <h2 class="site-footer__label text-nav" id="footer-socials">Socials</h2>
-            <!-- Social profile URLs are not set yet: turn each span into
-                 <a class="site-footer__link" href="…" target="_blank" rel="noopener"> -->
             <ul class="site-footer__list text-body" aria-labelledby="footer-socials">
-              <li><span class="site-footer__link">Facebook</span></li>
-              <li><span class="site-footer__link">Instagram</span></li>
-              <li><span class="site-footer__link">LinkedIn</span></li>
-              <li><span class="site-footer__link">X (Twitter)</span></li>
+              <li><a class="site-footer__link" href="https://facebook.com/figlabhq" target="_blank" rel="noopener">Facebook</a></li>
+              <li><a class="site-footer__link" href="https://www.linkedin.com/company/figlab" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a class="site-footer__link" href="https://x.com/figlabhq" target="_blank" rel="noopener">X (Twitter)</a></li>
+              <li><a class="site-footer__link" href="https://github.com/figlabhq" target="_blank" rel="noopener">GitHub</a></li>
             </ul>
           </div>
           <div class="site-footer__col">
@@ -1043,7 +1088,7 @@
             <address class="site-footer__list site-footer__contact text-body">
               <p><span class="site-footer__key" aria-hidden="true">E.</span> <a class="site-footer__link" href="mailto:hello@figlab.io">hello@figlab.io</a></p>
               <p><span class="site-footer__key" aria-hidden="true">P.</span> <a class="site-footer__link" href="tel:+8801635050360">+880 163 5050 360</a></p>
-              <p><span class="site-footer__key" aria-hidden="true">A.</span> <span>89/2 West Panthapath, Dhaka, Bangladesh.</span></p>
+              <p><span class="site-footer__key" aria-hidden="true">A.</span> <span>Suite 3B, Haque Chamber, 89/2 West Panthapath, Dhaka, Bangladesh.</span></p>
             </address>
           </div>
       </div>

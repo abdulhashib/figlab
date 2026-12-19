@@ -69,6 +69,10 @@ All shared styles are in `assets/css/main.css`.
 
 - Team section: the portrait strip replaces Figma's "Team index"
   (`1223:3138`). Do not change it back to match Figma.
+- Hero: "From co-founders of Klasio" and the Klasio sentence replace "One of
+  the best" and Figma's intro. Footer: GitHub replaces Instagram.
+- Claims about people or clients need a public source or the owner's word;
+  never invent quotes, results or credentials.
 - Go and Rust appear in the copy and technology grid; Figma still has the
   older text.
 
@@ -108,7 +112,8 @@ Use only these media queries: `(max-width: 1279px)`, `(max-width: 767px)`,
 
 - CSS only in `assets/css/main.css` (no inline styles, no `<style>`).
 - General behavior in `assets/js/main.js`; animation logic in
-  `assets/js/animations.js`. No inline scripts or `onclick`.
+  `assets/js/animations.js`. No inline scripts or `onclick`
+  (the JSON-LD data block in the head is the one exception).
 - Scripts load with `defer`. Respect `prefers-reduced-motion`. Content must
   stay visible and usable if JavaScript fails.
 - Images from Figma go in `assets/images/` (download them; never link to

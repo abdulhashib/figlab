@@ -90,9 +90,8 @@ All are free to use under the SIL Open Font License.
   the "Your Laravel Partner" badge, and the Services, Company, Socials and
   Business Enquiry columns. The email and phone number are real links
   (`mailto:` and `tel:`). The footer has the id `contact`, so every
-  "Let's Talk" button now scrolls to it. **Social profile URLs are not set
-  yet**: Facebook, Instagram, LinkedIn and X show as plain text until you
-  send the links (see the comment in `index.html`). Figma also has a large
+  "Let's Talk" button now scrolls to it. The Socials column links to Facebook,
+  LinkedIn, X and GitHub. Figma also has a large
   FIGLAB wordmark layer that does not appear in the design's render, so it
   is left out.
 - **Founder letter:** on desktop the section holds still for about one
@@ -124,7 +123,9 @@ All are free to use under the SIL Open Font License.
   libraries.
 - **Team section:** a row of 16 slim portraits (design alternative A, chosen
   instead of the Figma "Team index"). One portrait is open; the others make
-  room. Its name, role, LinkedIn link and number show below. The next person
+  room. Its name, role, LinkedIn link and number show below,
+  plus one line of proof (`.team-row__proof` in the row) for the people who
+  have one: so far Emran and Anis. The next person
   opens every 3 seconds while the row is on screen; it waits while you hover
   or use the keyboard, and the round button pauses it. On desktop, hover,
   click or use the arrow keys. On tablets and phones the row swipes sideways
@@ -134,6 +135,9 @@ All are free to use under the SIL Open Font License.
   still missing** for Mazharul Amin Mridha, Md. Rakibul Islam, Abdullah Al
   Mamun, Md Zahidul Islam and Md. Golam Rabbi: see the comment in their rows
   in `index.html`. Everything below the row fills in from those rows.
+- **Search engines:** a block of structured data (JSON-LD) in the head of
+  `index.html` says who Figlab is: address, founders and profiles. Change it
+  whenever the footer's contact details or the founders' roles change.
 - **Technology section:** 34 technology logos in a 7 × 5 grid (5 columns on
   phones). Choosing a category (Front-End, Back-End, Infrastructure, AI,
   Database) lights those logos up in their brand colours and dims the rest;

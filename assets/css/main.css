@@ -2088,7 +2088,9 @@ button {
 }
 
 .team-row__role,
+.team-row__proof,
 .team__role,
+.team__proof,
 .team__count {
   color: var(--color-text-secondary);
 }
@@ -2152,7 +2154,8 @@ button {
 }
 
 .team.is-strip .team-row__name,
-.team.is-strip .team-row__role {
+.team.is-strip .team-row__role,
+.team.is-strip .team-row__proof {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2225,6 +2228,13 @@ button {
   align-self: center;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Why to listen to this person. The line keeps its space when empty, so the
+   page below stays still. */
+.team__proof {
+  display: block;
+  min-height: 1lh;
 }
 
 /* Name and role roll in on each change */
@@ -3762,6 +3772,10 @@ a.site-footer__link:focus-visible {
     flex-basis: 100%;
   }
 
+  .team__proof {
+    min-height: 2lh;
+  }
+
   .team__count {
     margin-right: auto;
   }
@@ -3839,9 +3853,9 @@ a.site-footer__link:focus-visible {
     --gutter: 16px;
   }
 
-  /* Room for a two-line name, so the page below stays still */
+  /* Room for a two-line name or a three-line proof, so the page below stays still */
   .team__who {
-    min-height: 76px;
+    min-height: 140px;
   }
 
   .site-header .logo {
