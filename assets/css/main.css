@@ -3046,6 +3046,59 @@ a.founder__linkedin:hover { color: var(--color-lime); }
   }
 }
 
+/* --- Legal pages (privacy.html; not in Figma) ---
+   Title on the left, readable text column on the right. */
+.legal__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc(960 * var(--px)));
+  gap: var(--space-12, 48px);
+  align-items: start;
+}
+
+.legal__head {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.legal__body {
+  display: grid;
+  gap: max(32px, calc(48 * var(--px)));
+}
+
+.legal__body p,
+.legal__body ul {
+  max-width: 38em;
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.legal__body ul {
+  display: grid;
+  gap: var(--space-2, 8px);
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.legal__body a {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.legal__body strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Only while the policy is a draft */
+.legal__todo,
+.legal__draft {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-lime);
+  color: var(--color-primary);
+}
+
 /* --- Footer (Figma "14 Footer" 1182:1456, 1920 × 1177) ---
    Team photo in the brand green. Figma blends the photo (overlay, 70%)
    over --color-primary; that blend is baked into the image files
@@ -3446,6 +3499,10 @@ a.site-footer__link:focus-visible {
   :root {
     --gutter: 32px;
     --section-space: 96px;
+  }
+
+  .legal__inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Team strip: a row to swipe, edge to edge */

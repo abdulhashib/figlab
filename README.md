@@ -200,6 +200,13 @@ these, so font sizes and breakpoints are never redefined per section.
 
 ## Still to do
 
+- **Privacy policy (`privacy.html`) is a draft.** It isn't linked yet and
+  asks search engines not to list it. To finish: confirm the highlighted
+  details (`legal__todo`), remove the highlights, the draft notice and the
+  `noindex` line, then uncomment the Privacy Policy link in the footer of
+  both pages. Update it before adding analytics, a form or embedded videos.
+- **Header and footer are copied** into `index.html` and `privacy.html`:
+  change both files together.
 - **Hidden links:** Portfolio, About and Blog are commented out in the menu
   and footer of `index.html` (search for "Page not built yet") because those
   pages don't exist. Once a page is ready, uncomment its links and set the
