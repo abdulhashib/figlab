@@ -183,6 +183,13 @@ All are free to use under the SIL Open Font License.
 - If JavaScript fails, all text, links and buttons still show and work; the
   diagram is missing and the logos show as a still, scrollable row.
 
+## After changing CSS or JavaScript
+
+The style and script links in `index.html` and `privacy.html` end in a
+version, for example `main.css?v=2026-12-19-1`. Change it on every link in
+both pages whenever you change those files, so returning visitors load the
+new ones instead of the copies saved in their browser.
+
 ## Layout sizes
 
 Breakpoints and type sizes follow the Figma page "03 — Interactions &

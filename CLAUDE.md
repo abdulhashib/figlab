@@ -124,6 +124,14 @@ Use only these media queries: `(max-width: 1279px)`, `(max-width: 767px)`,
 - Interactive pieces use real buttons/links with ARIA state
   (`aria-expanded`, `aria-checked`…), visible focus, touch targets ≥44px.
 
+## Version number on CSS and JS links
+
+`index.html` and `privacy.html` link `main.css`, `main.js` and
+`animations.js` with `?v=YYYY-MM-DD-N`. Browsers keep these files, so before
+every commit that changes any of them, set a new value (the same one on
+every link, in both pages). Otherwise returning visitors get the new page
+with the old styles and scripts.
+
 ## Checking work
 
 Preview with `python3 -m http.server 8000` in this folder. Compare against

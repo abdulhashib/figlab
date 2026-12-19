@@ -3883,8 +3883,13 @@ a.site-footer__link:focus-visible {
   }
 
   .process-tab__name,
-  .process-block {
+  .process-block,
+  .process-picture__live {
     font-size: var(--type-caption);
+  }
+
+  .process-picture__live {
+    line-height: 1.1;   /* keeps "Live" clear of the block below it */
   }
 
   .process-tab__duration {
