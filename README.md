@@ -133,7 +133,7 @@ All are free to use under the SIL Open Font License.
   people without a photo show their initials. **LinkedIn profile links are
   not set yet**: each badge is a separate element, ready to become a link
   (see the comment in each row of `index.html`).
-- **Technology section:** 33 technology logos in a 7 × 5 grid (5 columns on
+- **Technology section:** 34 technology logos in a 7 × 5 grid (5 columns on
   phones). Choosing a category (Front-End, Back-End, Infrastructure, AI,
   Database) lights those logos up in their brand colours and dims the rest;
   hovering a logo shows its name. While idle, one logo at a time glows in its

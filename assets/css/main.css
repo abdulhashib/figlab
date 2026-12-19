@@ -2362,6 +2362,7 @@ button {
 .tech-tile--mongodb        { --brand: #47A248; }
 .tech-tile--vue-js         { --brand: #4FC08D; }
 .tech-tile--go             { --brand: #00ADD8; }
+.tech-tile--rust           { --brand: #000000; }
 .tech-tile--docker         { --brand: #2496ED; }
 .tech-tile--ai-automation  { --brand: #006837; }
 .tech-tile--redis          { --brand: #FF4438; }
