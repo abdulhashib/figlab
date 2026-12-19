@@ -283,125 +283,95 @@
     chipsWrap.hidden = false;
   }
 
-  /* Team index -------------------------------------------------------------
-     Figma "Team index" with the motion from team-sticky-index.html.
-     Tablet and desktop (>= 768, .is-index): the title and portrait stay put
-     (CSS sticky) while the names scroll; the name crossing 55% of the screen
-     becomes active. Clicking a name (or ↑/↓ on a focused name) shows that
-     person. Each change adds a photo layer that wipes in from below when
-     moving down the list, from above when moving up, and the name, role and
-     counter roll in with it (keyframes in main.css). Only the last 3 layers
-     are kept. With reduced motion the change is instant.
-     Phones and no JavaScript: plain rows, each with its own photo. */
+  /* Team portrait strip ----------------------------------------------------
+     Turns the list of people into a row of slim portraits (.is-strip). The
+     active portrait opens; its name, role, LinkedIn link and number show
+     below. Desktop: hover, click or arrow keys. Tablet and phones: the row
+     scrolls sideways, so only a tap opens a portrait, which then moves to
+     the middle. animations.js asks for the next person by firing
+     "figlab:team-next" on the section, and hears "figlab:team-change". */
   function initTeam() {
     var section = document.querySelector("[data-team]");
     if (!section) return;
-    var rows = Array.prototype.slice.call(section.querySelectorAll(".team-row"));
-    var frame = section.querySelector(".team__frame");
+    var strip = section.querySelector(".team__strip");
     var meta = section.querySelector(".team__meta");
-    if (!rows.length || !frame || !meta) return;
+    var rows = Array.prototype.slice.call(section.querySelectorAll(".team-row"));
+    if (!strip || !meta || !rows.length) return;
+    var buttons = rows.map(function (row) { return row.querySelector(".team-row__button"); });
     var nameEl = meta.querySelector(".team__name");
     var roleEl = meta.querySelector(".team__role");
     var numEl = meta.querySelector(".team__num");
-    var indexQuery = window.matchMedia("(min-width: 768px)");
+    var linkEl = meta.querySelector(".team__linkedin");
+    var desktop = window.matchMedia("(min-width: 1280px)");
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var current = -1;
-    var indexMode = false;
 
-    function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-    function restart(el, className) {
-      el.classList.remove("is-up", "is-down", "is-from-below", "is-from-above");
-      void el.offsetWidth;   // restart the CSS animation
-      el.classList.add(className);
-    }
-
-    // Big portrait layer: a copy of the row's photo, asking for a larger file
-    function makeLayer(row) {
-      var layer = document.createElement("div");
-      layer.className = "team-layer";
-      var photo = row.querySelector(".team-photo").cloneNode(true);
-      photo.querySelectorAll("source, img").forEach(function (el) {
-        el.setAttribute("sizes", "(min-width: 1280px) 28vw, 45vw");
-        if (el.tagName === "IMG") { el.loading = "eager"; el.alt = ""; }
+    // Scrolling row: bring the open portrait to the middle. Worked out from
+    // the closed sizes because the widths are still animating.
+    function centre(index, smooth) {
+      if (desktop.matches) return;
+      var css = getComputedStyle(strip);
+      var closed = parseFloat(getComputedStyle(rows[index]).getPropertyValue("--strip-closed")) || 52;
+      var open = strip.clientHeight * 0.8;
+      var left = parseFloat(css.paddingLeft) + index * (closed + parseFloat(css.columnGap));
+      strip.scrollTo({
+        left: left - (strip.clientWidth - open) / 2,
+        behavior: smooth && !reduceMotion.matches ? "smooth" : "auto"
       });
-      layer.appendChild(photo);
-      return layer;
     }
 
     function show(index, animate) {
       if (index === current) return;
-      var down = index > current;
       current = index;
-
       rows.forEach(function (row, i) {
-        var on = i === index;
-        row.classList.toggle("is-active", on);
-        var button = row.querySelector(".team-row__button");
-        if (on) button.setAttribute("aria-current", "true");
-        else button.removeAttribute("aria-current");
+        row.classList.toggle("is-active", i === index);
+        if (i === index) buttons[i].setAttribute("aria-current", "true");
+        else buttons[i].removeAttribute("aria-current");
       });
-      if (!indexMode) return;
 
       var row = rows[index];
-      var layer = makeLayer(row);
-      frame.appendChild(layer);
-      while (frame.children.length > 3) frame.removeChild(frame.firstChild);
-
+      var link = row.querySelector(".team-row__linkedin");
       nameEl.textContent = row.querySelector(".team-row__name").textContent;
       roleEl.textContent = row.querySelector(".team-row__role").textContent;
-      numEl.textContent = pad(index + 1);
-
-      if (animate && !reduceMotion.matches) {
-        restart(layer, down ? "is-from-below" : "is-from-above");
-        restart(meta, down ? "is-down" : "is-up");
+      numEl.textContent = (index < 9 ? "0" : "") + (index + 1);
+      linkEl.hidden = !link;
+      if (link) {
+        linkEl.href = link.href;
+        linkEl.setAttribute("aria-label", link.getAttribute("aria-label"));
       }
+
+      meta.classList.remove("is-rolling");
+      if (animate) {
+        void meta.offsetWidth;   // restart the CSS animation
+        meta.classList.add("is-rolling");
+      }
+      centre(index, animate);
+      section.dispatchEvent(new CustomEvent("figlab:team-change"));
     }
 
-    // The row under the line at 55% of the screen is the active one
-    function syncToScroll() {
-      if (!indexMode) return;
-      var line = window.innerHeight * 0.55;
-      var first = rows[0].getBoundingClientRect();
-      var last = rows[rows.length - 1].getBoundingClientRect();
-      if (last.bottom < 0 || first.top > window.innerHeight) return;   // section not on screen
-      var pick = line < first.top ? 0 : rows.length - 1;
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i].getBoundingClientRect();
-        if (r.top <= line && r.bottom > line) { pick = i; break; }
-      }
-      show(pick, true);
-    }
-
-    function applyMode() {
-      indexMode = indexQuery.matches;
-      section.classList.toggle("is-index", indexMode);
-      if (indexMode) {
-        var keep = current < 0 ? 0 : current;
-        current = -1;
-        frame.textContent = "";
-        show(keep, false);
-        syncToScroll();
-      }
-    }
-
-    rows.forEach(function (row, i) {
-      var button = row.querySelector(".team-row__button");
+    buttons.forEach(function (button, i) {
       button.addEventListener("click", function () { show(i, true); });
+      button.addEventListener("pointerenter", function (event) {
+        if (desktop.matches && event.pointerType === "mouse") show(i, true);
+      });
       button.addEventListener("keydown", function (event) {
-        var next = event.key === "ArrowDown" ? i + 1 : event.key === "ArrowUp" ? i - 1 : -1;
-        if (next < 0 || next >= rows.length) return;
+        var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (!step) return;
         event.preventDefault();
-        rows[next].querySelector(".team-row__button").focus();
+        var next = (i + step + rows.length) % rows.length;
+        buttons[next].focus({ preventScroll: true });
         show(next, true);
       });
     });
 
-    window.addEventListener("scroll", syncToScroll, { passive: true });
-    window.addEventListener("resize", syncToScroll);
-    indexQuery.addEventListener("change", applyMode);
-    applyMode();
-    if (current < 0) show(0, false);
+    section.addEventListener("figlab:team-next", function () {
+      show((current + 1) % rows.length, true);
+    });
+    desktop.addEventListener("change", function () { centre(current, false); });
+
+    section.classList.add("is-strip");
+    meta.hidden = false;
+    show(0, false);
   }
 
   initMobileMenu();

@@ -619,28 +619,18 @@
          in. Click a name to show that person. Phones and no JavaScript: each row shows its own photo. -->
     <section class="team" id="team" aria-labelledby="team-title" data-team>
       <div class="team__inner container">
-        <div class="team__sticky">
-          <h2 class="team__title text-display-sm" id="team-title">The people behind<br> the software.</h2>
-          <!-- Photo layers are added here by animations.js -->
-          <div class="team__frame" aria-hidden="true"></div>
-          <div class="team__meta">
-            <p class="team__who">
-              <span class="team__name text-body-lg"></span>
-              <span class="team__role text-caption"></span>
-            </p>
-            <p class="team__count text-caption" aria-hidden="true"><span class="team__num">01</span> <span>/ 16</span></p>
-          </div>
-        </div>
-        <ol class="team__index" aria-label="Team members">
+        <h2 class="team__title text-display" id="team-title">The people behind<br> the software.</h2>
+        <!-- Without JavaScript this list shows as plain rows; main.js turns it
+             into the portrait strip and fills in the details below it. -->
+        <ol class="team__strip" aria-label="Team members">
           <li class="team-row is-active" data-person="01">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-mohammad-emran-hasan-160.avif 160w, assets/images/team-mohammad-emran-hasan-480.avif 480w, assets/images/team-mohammad-emran-hasan-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-mohammad-emran-hasan-160.webp" srcset="assets/images/team-mohammad-emran-hasan-160.webp 160w, assets/images/team-mohammad-emran-hasan-480.webp 480w, assets/images/team-mohammad-emran-hasan-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Mohammad Emran Hasan" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-mohammad-emran-hasan-160.avif 160w, assets/images/team-mohammad-emran-hasan-480.avif 480w, assets/images/team-mohammad-emran-hasan-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-mohammad-emran-hasan-160.webp" srcset="assets/images/team-mohammad-emran-hasan-160.webp 160w, assets/images/team-mohammad-emran-hasan-480.webp 480w, assets/images/team-mohammad-emran-hasan-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Mohammad Emran Hasan" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Mohammad Emran Hasan on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/phpfour/" target="_blank" rel="noopener" aria-label="Mohammad Emran Hasan on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button" aria-current="true">
               <span class="team-row__name text-list">Mohammad Emran Hasan</span>
               <span class="team-row__role text-caption">Co-Founder &amp; CEO</span>
@@ -649,12 +639,11 @@
           <li class="team-row" data-person="02">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-anis-uddin-ahmad-160.avif 160w, assets/images/team-anis-uddin-ahmad-480.avif 480w, assets/images/team-anis-uddin-ahmad-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-anis-uddin-ahmad-160.webp" srcset="assets/images/team-anis-uddin-ahmad-160.webp 160w, assets/images/team-anis-uddin-ahmad-480.webp 480w, assets/images/team-anis-uddin-ahmad-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Anis Uddin Ahmad" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-anis-uddin-ahmad-160.avif 160w, assets/images/team-anis-uddin-ahmad-480.avif 480w, assets/images/team-anis-uddin-ahmad-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-anis-uddin-ahmad-160.webp" srcset="assets/images/team-anis-uddin-ahmad-160.webp 160w, assets/images/team-anis-uddin-ahmad-480.webp 480w, assets/images/team-anis-uddin-ahmad-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Anis Uddin Ahmad" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Anis Uddin Ahmad on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/anisahmad/" target="_blank" rel="noopener" aria-label="Anis Uddin Ahmad on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Anis Uddin Ahmad</span>
               <span class="team-row__role text-caption">Co-Founder &amp; CTO</span>
@@ -663,12 +652,11 @@
           <li class="team-row" data-person="03">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-md-abdul-hashib-160.avif 160w, assets/images/team-md-abdul-hashib-480.avif 480w, assets/images/team-md-abdul-hashib-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-md-abdul-hashib-160.webp" srcset="assets/images/team-md-abdul-hashib-160.webp 160w, assets/images/team-md-abdul-hashib-480.webp 480w, assets/images/team-md-abdul-hashib-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Md Abdul Hashib" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-md-abdul-hashib-160.avif 160w, assets/images/team-md-abdul-hashib-480.avif 480w, assets/images/team-md-abdul-hashib-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-md-abdul-hashib-160.webp" srcset="assets/images/team-md-abdul-hashib-160.webp 160w, assets/images/team-md-abdul-hashib-480.webp 480w, assets/images/team-md-abdul-hashib-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Md Abdul Hashib" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md Abdul Hashib on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/ahashib/" target="_blank" rel="noopener" aria-label="Md Abdul Hashib on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md Abdul Hashib</span>
               <span class="team-row__role text-caption">Co-Founder &amp; COO</span>
@@ -677,12 +665,11 @@
           <li class="team-row" data-person="04">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-abu-sayed-jobayr-160.avif 160w, assets/images/team-abu-sayed-jobayr-480.avif 480w, assets/images/team-abu-sayed-jobayr-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-abu-sayed-jobayr-160.webp" srcset="assets/images/team-abu-sayed-jobayr-160.webp 160w, assets/images/team-abu-sayed-jobayr-480.webp 480w, assets/images/team-abu-sayed-jobayr-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Abu Sayed Jobayr" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-abu-sayed-jobayr-160.avif 160w, assets/images/team-abu-sayed-jobayr-480.avif 480w, assets/images/team-abu-sayed-jobayr-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-abu-sayed-jobayr-160.webp" srcset="assets/images/team-abu-sayed-jobayr-160.webp 160w, assets/images/team-abu-sayed-jobayr-480.webp 480w, assets/images/team-abu-sayed-jobayr-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Abu Sayed Jobayr" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Abu Sayed Jobayr on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/abu-sayed-jobayer-444673128/" target="_blank" rel="noopener" aria-label="Abu Sayed Jobayr on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Abu Sayed Jobayr</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -691,12 +678,11 @@
           <li class="team-row" data-person="05">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-md-abul-hassan-160.avif 160w, assets/images/team-md-abul-hassan-480.avif 480w, assets/images/team-md-abul-hassan-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-md-abul-hassan-160.webp" srcset="assets/images/team-md-abul-hassan-160.webp 160w, assets/images/team-md-abul-hassan-480.webp 480w, assets/images/team-md-abul-hassan-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Md. Abul Hassan" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-md-abul-hassan-160.avif 160w, assets/images/team-md-abul-hassan-480.avif 480w, assets/images/team-md-abul-hassan-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-md-abul-hassan-160.webp" srcset="assets/images/team-md-abul-hassan-160.webp 160w, assets/images/team-md-abul-hassan-480.webp 480w, assets/images/team-md-abul-hassan-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Md. Abul Hassan" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md. Abul Hassan on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/theihasan/" target="_blank" rel="noopener" aria-label="Md. Abul Hassan on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md. Abul Hassan</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -705,12 +691,11 @@
           <li class="team-row" data-person="06">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-mazharul-amin-mridha-160.avif 160w, assets/images/team-mazharul-amin-mridha-480.avif 480w, assets/images/team-mazharul-amin-mridha-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-mazharul-amin-mridha-160.webp" srcset="assets/images/team-mazharul-amin-mridha-160.webp 160w, assets/images/team-mazharul-amin-mridha-480.webp 480w, assets/images/team-mazharul-amin-mridha-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Mazharul Amin Mridha" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-mazharul-amin-mridha-160.avif 160w, assets/images/team-mazharul-amin-mridha-480.avif 480w, assets/images/team-mazharul-amin-mridha-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-mazharul-amin-mridha-160.webp" srcset="assets/images/team-mazharul-amin-mridha-160.webp 160w, assets/images/team-mazharul-amin-mridha-480.webp 480w, assets/images/team-mazharul-amin-mridha-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Mazharul Amin Mridha" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Mazharul Amin Mridha on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <!-- LinkedIn: profile not found yet. Copy the <a class="team-row__linkedin"> from another row and set href and aria-label (Mazharul Amin Mridha) -->
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Mazharul Amin Mridha</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -719,12 +704,11 @@
           <li class="team-row" data-person="07">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-sujan-miya-160.avif 160w, assets/images/team-sujan-miya-480.avif 480w, assets/images/team-sujan-miya-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-sujan-miya-160.webp" srcset="assets/images/team-sujan-miya-160.webp 160w, assets/images/team-sujan-miya-480.webp 480w, assets/images/team-sujan-miya-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Sujan Miya" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-sujan-miya-160.avif 160w, assets/images/team-sujan-miya-480.avif 480w, assets/images/team-sujan-miya-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-sujan-miya-160.webp" srcset="assets/images/team-sujan-miya-160.webp 160w, assets/images/team-sujan-miya-480.webp 480w, assets/images/team-sujan-miya-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Sujan Miya" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Sujan Miya on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/sujan-miya/" target="_blank" rel="noopener" aria-label="Sujan Miya on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Sujan Miya</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -734,8 +718,7 @@
             <span class="team-row__photo">
                 <span class="team-photo team-photo--initials" aria-hidden="true"><span>RI</span></span>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md. Rakibul Islam on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <!-- LinkedIn: profile not found yet. Copy the <a class="team-row__linkedin"> from another row and set href and aria-label (Md. Rakibul Islam) -->
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md. Rakibul Islam</span>
               <span class="team-row__role text-caption">Software Engineer</span>
@@ -745,8 +728,7 @@
             <span class="team-row__photo">
                 <span class="team-photo team-photo--initials" aria-hidden="true"><span>SI</span></span>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md. Sayful Islam on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/sayfulislam1411/" target="_blank" rel="noopener" aria-label="Md. Sayful Islam on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md. Sayful Islam</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -755,12 +737,11 @@
           <li class="team-row" data-person="10">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-chowdhury-zaber-bin-zahid-160.avif 160w, assets/images/team-chowdhury-zaber-bin-zahid-480.avif 480w, assets/images/team-chowdhury-zaber-bin-zahid-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-chowdhury-zaber-bin-zahid-160.webp" srcset="assets/images/team-chowdhury-zaber-bin-zahid-160.webp 160w, assets/images/team-chowdhury-zaber-bin-zahid-480.webp 480w, assets/images/team-chowdhury-zaber-bin-zahid-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Chowdhury Zaber Bin Zahid" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-chowdhury-zaber-bin-zahid-160.avif 160w, assets/images/team-chowdhury-zaber-bin-zahid-480.avif 480w, assets/images/team-chowdhury-zaber-bin-zahid-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-chowdhury-zaber-bin-zahid-160.webp" srcset="assets/images/team-chowdhury-zaber-bin-zahid-160.webp 160w, assets/images/team-chowdhury-zaber-bin-zahid-480.webp 480w, assets/images/team-chowdhury-zaber-bin-zahid-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Chowdhury Zaber Bin Zahid" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Chowdhury Zaber Bin Zahid on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/chowdhury-zaber-bin-zahid/" target="_blank" rel="noopener" aria-label="Chowdhury Zaber Bin Zahid on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Chowdhury Zaber Bin Zahid</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -769,12 +750,11 @@
           <li class="team-row" data-person="11">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-abdullah-al-mamun-160.avif 160w, assets/images/team-abdullah-al-mamun-480.avif 480w, assets/images/team-abdullah-al-mamun-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-abdullah-al-mamun-160.webp" srcset="assets/images/team-abdullah-al-mamun-160.webp 160w, assets/images/team-abdullah-al-mamun-480.webp 480w, assets/images/team-abdullah-al-mamun-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Abdullah Al Mamun" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-abdullah-al-mamun-160.avif 160w, assets/images/team-abdullah-al-mamun-480.avif 480w, assets/images/team-abdullah-al-mamun-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-abdullah-al-mamun-160.webp" srcset="assets/images/team-abdullah-al-mamun-160.webp 160w, assets/images/team-abdullah-al-mamun-480.webp 480w, assets/images/team-abdullah-al-mamun-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Abdullah Al Mamun" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Abdullah Al Mamun on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <!-- LinkedIn: profile not found yet. Copy the <a class="team-row__linkedin"> from another row and set href and aria-label (Abdullah Al Mamun) -->
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Abdullah Al Mamun</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -783,12 +763,11 @@
           <li class="team-row" data-person="12">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-sabitur-rahman-160.avif 160w, assets/images/team-sabitur-rahman-480.avif 480w, assets/images/team-sabitur-rahman-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-sabitur-rahman-160.webp" srcset="assets/images/team-sabitur-rahman-160.webp 160w, assets/images/team-sabitur-rahman-480.webp 480w, assets/images/team-sabitur-rahman-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Sabitur Rahman" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-sabitur-rahman-160.avif 160w, assets/images/team-sabitur-rahman-480.avif 480w, assets/images/team-sabitur-rahman-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-sabitur-rahman-160.webp" srcset="assets/images/team-sabitur-rahman-160.webp 160w, assets/images/team-sabitur-rahman-480.webp 480w, assets/images/team-sabitur-rahman-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Sabitur Rahman" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Sabitur Rahman on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/roothex200/" target="_blank" rel="noopener" aria-label="Sabitur Rahman on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Sabitur Rahman</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -797,12 +776,11 @@
           <li class="team-row" data-person="13">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-nafis-abdullah-ahmed-160.avif 160w, assets/images/team-nafis-abdullah-ahmed-480.avif 480w, assets/images/team-nafis-abdullah-ahmed-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-nafis-abdullah-ahmed-160.webp" srcset="assets/images/team-nafis-abdullah-ahmed-160.webp 160w, assets/images/team-nafis-abdullah-ahmed-480.webp 480w, assets/images/team-nafis-abdullah-ahmed-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Nafis Abdullah Ahmed" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-nafis-abdullah-ahmed-160.avif 160w, assets/images/team-nafis-abdullah-ahmed-480.avif 480w, assets/images/team-nafis-abdullah-ahmed-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-nafis-abdullah-ahmed-160.webp" srcset="assets/images/team-nafis-abdullah-ahmed-160.webp 160w, assets/images/team-nafis-abdullah-ahmed-480.webp 480w, assets/images/team-nafis-abdullah-ahmed-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Nafis Abdullah Ahmed" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Nafis Abdullah Ahmed on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/nafis-abdullah/" target="_blank" rel="noopener" aria-label="Nafis Abdullah Ahmed on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Nafis Abdullah Ahmed</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -812,8 +790,7 @@
             <span class="team-row__photo">
                 <span class="team-photo team-photo--initials" aria-hidden="true"><span>AA</span></span>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Ashraf Ali on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="team-row__linkedin" href="https://www.linkedin.com/in/ashraf-ali-16a88219b/" target="_blank" rel="noopener" aria-label="Ashraf Ali on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Ashraf Ali</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -822,12 +799,11 @@
           <li class="team-row" data-person="15">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-md-zahidul-islam-160.avif 160w, assets/images/team-md-zahidul-islam-480.avif 480w, assets/images/team-md-zahidul-islam-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-md-zahidul-islam-160.webp" srcset="assets/images/team-md-zahidul-islam-160.webp 160w, assets/images/team-md-zahidul-islam-480.webp 480w, assets/images/team-md-zahidul-islam-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Md Zahidul Islam" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-md-zahidul-islam-160.avif 160w, assets/images/team-md-zahidul-islam-480.avif 480w, assets/images/team-md-zahidul-islam-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-md-zahidul-islam-160.webp" srcset="assets/images/team-md-zahidul-islam-160.webp 160w, assets/images/team-md-zahidul-islam-480.webp 480w, assets/images/team-md-zahidul-islam-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Md Zahidul Islam" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md Zahidul Islam on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <!-- LinkedIn: profile not found yet. Copy the <a class="team-row__linkedin"> from another row and set href and aria-label (Md Zahidul Islam) -->
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md Zahidul Islam</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
@@ -836,18 +812,29 @@
           <li class="team-row" data-person="16">
             <span class="team-row__photo">
                 <picture class="team-photo">
-                  <source type="image/avif" srcset="assets/images/team-md-golam-rabbi-160.avif 160w, assets/images/team-md-golam-rabbi-480.avif 480w, assets/images/team-md-golam-rabbi-800.avif 800w" sizes="64px">
-                  <img src="assets/images/team-md-golam-rabbi-160.webp" srcset="assets/images/team-md-golam-rabbi-160.webp 160w, assets/images/team-md-golam-rabbi-480.webp 480w, assets/images/team-md-golam-rabbi-800.webp 800w" sizes="64px" width="800" height="1000" alt="Portrait of Md. Golam Rabbi" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/team-md-golam-rabbi-160.avif 160w, assets/images/team-md-golam-rabbi-480.avif 480w, assets/images/team-md-golam-rabbi-800.avif 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px">
+                  <img src="assets/images/team-md-golam-rabbi-160.webp" srcset="assets/images/team-md-golam-rabbi-160.webp 160w, assets/images/team-md-golam-rabbi-480.webp 480w, assets/images/team-md-golam-rabbi-800.webp 800w" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 352px, 304px" width="800" height="1000" alt="Portrait of Md. Golam Rabbi" loading="lazy" decoding="async">
                 </picture>
             </span>
-            <!-- LinkedIn: becomes <a href="…" aria-label="Md. Golam Rabbi on LinkedIn"> once the profile URL is known -->
-            <span class="team-row__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <!-- LinkedIn: profile not found yet. Copy the <a class="team-row__linkedin"> from another row and set href and aria-label (Md. Golam Rabbi) -->
             <button class="team-row__button" type="button">
               <span class="team-row__name text-list">Md. Golam Rabbi</span>
               <span class="team-row__role text-caption">Senior Software Engineer</span>
             </button>
           </li>
         </ol>
+        <div class="team__meta" hidden>
+          <a class="team__linkedin" href="#team" target="_blank" rel="noopener"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
+          <p class="team__who">
+            <span class="team__roll"><span class="team__name text-list"></span></span>
+            <span class="team__roll"><span class="team__role text-caption"></span></span>
+          </p>
+          <p class="team__count text-caption" aria-hidden="true"><span class="team__num">01</span> / <span class="team__total">16</span></p>
+          <button class="play-toggle team__toggle" type="button" aria-label="Pause team slideshow" hidden>
+            <svg class="play-toggle__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <svg class="play-toggle__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -915,9 +902,9 @@
             <span class="plugin-step__track" aria-hidden="true"><span class="plugin-step__fill"></span></span>
           </button></li>
           </ol>
-          <button class="plugin__toggle" type="button" aria-label="Pause animation">
-            <svg class="plugin__icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            <svg class="plugin__icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+          <button class="play-toggle plugin__toggle" type="button" aria-label="Pause animation">
+            <svg class="play-toggle__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <svg class="play-toggle__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
           </button>
         </div>
         <div class="plugin__foot">
@@ -951,9 +938,7 @@
               <p class="founder__name text-body-lg">Mohammad Emran Hasan</p>
               <p class="founder__role text-caption">Co-Founder &amp; CEO, Figlab</p>
             </div>
-            <!-- LinkedIn: when the profile URL is known, turn this span into
-                 <a class="founder__linkedin" href="…" target="_blank" rel="noopener" aria-label="Mohammad Emran Hasan on LinkedIn"> -->
-            <span class="founder__linkedin" aria-hidden="true"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></span>
+            <a class="founder__linkedin" href="https://www.linkedin.com/in/phpfour/" target="_blank" rel="noopener" aria-label="Mohammad Emran Hasan on LinkedIn"><svg class="team-linkedin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M16.8082 16.8108H14.3648V12.982C14.3648 12.069 14.3463 10.8941 13.0916 10.8941C11.8177 10.8941 11.6231 11.8876 11.6231 12.9146V16.8108H9.17968V8.9375H11.5268V10.0106H11.5584C11.8864 9.39189 12.6839 8.73881 13.8753 8.73881C16.351 8.73881 16.8089 10.3682 16.8089 12.4891L16.8082 16.8108ZM6.42009 7.86019C5.63359 7.86019 5.00177 7.22356 5.00177 6.4405C5.00177 5.65813 5.63427 5.02219 6.42009 5.02219C7.20384 5.02219 7.83909 5.65813 7.83909 6.4405C7.83909 7.22356 7.20315 7.86019 6.42009 7.86019ZM7.64521 16.8108H5.19496V8.9375H7.64521V16.8108ZM18.0306 2.75H3.96846C3.2954 2.75 2.7509 3.28213 2.7509 3.93869V18.0614C2.7509 18.7185 3.2954 19.25 3.96846 19.25H18.0285C18.7009 19.25 19.2509 18.7185 19.2509 18.0614V3.93869C19.2509 3.28213 18.7009 2.75 18.0285 2.75H18.0306Z" fill="currentColor"/></svg></a>
           </div>
 
           <figure class="founder__letter">

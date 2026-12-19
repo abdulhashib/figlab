@@ -26,7 +26,8 @@ website/                ← upload everything inside this folder
     ├── css/main.css    All styling
     ├── js/main.js      Navigation, mobile menu, AI switch
     ├── js/animations.js  Logo marquee, hero diagram, engagement slides,
-    │                     technology field, Laravel team story, founder letter
+    │                     technology field, Laravel team story, founder letter,
+    │                     team strip
     ├── images/         Logo, icons and client logos exported from Figma
     └── fonts/          Self-hosted web fonts
 ```
@@ -104,8 +105,8 @@ All are free to use under the SIL Open Font License.
   scrolls past, with the portrait dimmed behind the text. Reduced motion
   and no JavaScript show everything finished. **The quote is a sample**
   (marked "Sample quote" in Figma): replace it with Emran's own words
-  before launch. **The LinkedIn link is not set yet** (see the comment in
-  `index.html`). The photo is the high-resolution one from the demo file,
+  before launch. The LinkedIn icon
+  opens Emran's profile. The photo is the high-resolution one from the demo file,
   cropped to match Figma.
 - **Laravel team story** ("Laravel team you can plug in"): a 13-second loop
   showing how a project lands. The project card drops in, a Technical Lead
@@ -121,18 +122,18 @@ All are free to use under the SIL Open Font License.
   bottom row ("Let’s work together") comes from Figma; the demo file has
   no such row. Built from `PlugInStory.dc.html` without React or other
   libraries.
-- **Team section:** 16 people. On tablets and desktops the title and
-  portrait stay fixed on the left while the names scroll on the right; the
-  name that passes just below the middle of the screen (55%) becomes active:
-  it goes full strength, slides slightly right and its LinkedIn badge turns
-  lime. The new photo wipes in from below (from above when scrolling back
-  up) with a slight zoom settle, and the name, role and "06 / 16" counter
-  roll in with it. Clicking a name shows that person. On phones (and
-  without JavaScript) each row shows its own small photo, name, role and
-  LinkedIn icon. With reduced motion the photo changes instantly. Three
-  people without a photo show their initials. **LinkedIn profile links are
-  not set yet**: each badge is a separate element, ready to become a link
-  (see the comment in each row of `index.html`).
+- **Team section:** a row of 16 slim portraits (design alternative A, chosen
+  instead of the Figma "Team index"). One portrait is open; the others make
+  room. Its name, role, LinkedIn link and number show below. The next person
+  opens every 3 seconds while the row is on screen; it waits while you hover
+  or use the keyboard, and the round button pauses it. On desktop, hover,
+  click or use the arrow keys. On tablets and phones the row swipes sideways
+  and a tap opens a portrait. With reduced motion nothing plays by itself.
+  Without JavaScript the team shows as a plain list with photos and links.
+  Three people without a photo show their initials. **LinkedIn links are
+  still missing** for Mazharul Amin Mridha, Md. Rakibul Islam, Abdullah Al
+  Mamun, Md Zahidul Islam and Md. Golam Rabbi: see the comment in their rows
+  in `index.html`. Everything below the row fills in from those rows.
 - **Technology section:** 34 technology logos in a 7 × 5 grid (5 columns on
   phones). Choosing a category (Front-End, Back-End, Infrastructure, AI,
   Database) lights those logos up in their brand colours and dims the rest;

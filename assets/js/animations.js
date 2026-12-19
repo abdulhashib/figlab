@@ -6,6 +6,7 @@
  * 4. Technology logo field
  * 5. Laravel team story (auto-plays)
  * 6. Founder letter
+ * 7. Team portrait strip (auto-plays)
  */
 
 /* ==========================================================================
@@ -1439,4 +1440,76 @@
     resizeTimer = setTimeout(function () { setHeld(); update(); }, 150);
   });
   window.addEventListener("load", function () { setHeld(); update(); });
+})();
+
+/* ==========================================================================
+   7. Team portrait strip (auto-plays)
+   - Entrance: the slices rise one after another the first time they show.
+   - While the strip is on screen the next portrait opens every 3 s. It
+     waits while the pointer or keyboard focus is on the strip or the
+     details, for 6 s after a touch, and while paused with the button.
+   Skipped with prefers-reduced-motion (the button stays hidden). Choosing a
+   person is in main.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var section = document.querySelector("[data-team].is-strip");
+  if (!section || !("IntersectionObserver" in window)) return;
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches) return;
+
+  var strip = section.querySelector(".team__strip");
+  var meta = section.querySelector(".team__meta");
+  var toggle = section.querySelector(".team__toggle");
+  var EVERY = 3000, AFTER_TOUCH = 6000;
+  var visible = false, hovering = false, paused = false, nextAt = 0;
+
+  /* Entrance: only when the strip starts below the screen */
+  if (strip.getBoundingClientRect().top > window.innerHeight) {
+    strip.querySelectorAll(".team-row").forEach(function (row, i) {
+      row.style.setProperty("--row-delay", i * 40 + "ms");
+    });
+    section.classList.add("is-waiting");
+    var entrance = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      entrance.disconnect();
+      section.classList.remove("is-waiting");
+      section.classList.add("is-entering");
+      setTimeout(function () { section.classList.remove("is-entering"); }, 1700);
+    }, { rootMargin: "0px 0px -15% 0px" });
+    entrance.observe(strip);
+  }
+
+  function wait(ms) { nextAt = performance.now() + ms; }
+
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    wait(EVERY);
+  }, { threshold: 0.4 }).observe(strip);
+
+  [strip, meta].forEach(function (area) {
+    area.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovering = true; });
+    area.addEventListener("pointerleave", function () { hovering = false; wait(EVERY); });
+    area.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") wait(AFTER_TOUCH); });
+  });
+  section.addEventListener("figlab:team-change", function () {
+    nextAt = Math.max(nextAt, performance.now() + EVERY);
+  });
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", function () {
+    paused = !paused;
+    section.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Play team slideshow" : "Pause team slideshow");
+    wait(EVERY);
+  });
+
+  setInterval(function () {
+    var focused = document.activeElement;
+    var reading = focused && focused !== toggle && section.contains(focused) && focused.matches(":focus-visible");
+    if (paused || hovering || reading || !visible || document.hidden || motion.matches) return;
+    if (performance.now() < nextAt) return;
+    section.dispatchEvent(new CustomEvent("figlab:team-next"));
+  }, 250);
 })();
