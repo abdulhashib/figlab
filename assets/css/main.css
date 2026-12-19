@@ -2172,6 +2172,10 @@ button {
   object-fit: cover;
 }
 
+/* Where the laptop sits in the image, when it is not in the middle */
+.work-focus-low { object-position: 50% 73%; }
+.work-focus-left { object-position: 35% 50%; }
+
 /* Light veil over the projects that are not showing */
 .work-thumb::after {
   content: "";
@@ -2230,7 +2234,6 @@ button {
 @media (min-width: 1280px) {
   .work.is-enhanced .work__slides {
     grid-template-rows: minmax(0, 1fr);
-    max-height: calc(1038 * var(--px));
   }
 
   /* The photo's size comes from the row, not from the image */

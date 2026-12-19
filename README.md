@@ -168,9 +168,11 @@ All are free to use under the SIL Open Font License.
   (click, arrow keys, or a sideways swipe on touch screens) or the round
   button pauses it. **To add a project:** copy one `<li class="work-slide">`
   in `index.html` and change the images, name and line of text; the small
-  picture and the dot appear by themselves. Export each image at 1320:800
-  shape, 320, 640, 1024 and up to 2048 wide, as AVIF and WebP, named
-  `work-<project>-<width>`. The button says "Start a project" until a
+  picture and the dot appear by themselves. Export each image square or 4:3
+  with the laptop in the middle (the picture fills the screen height, so tall
+  windows show more of it), 320, 640, 1024 and up to 2048 wide, as AVIF and
+  WebP, named `work-<project>-<width>`. Off-centre laptops get
+  `work-focus-low` or `work-focus-left` on the `<img>`. The button says "Start a project" until a
   Portfolio page exists (Figma: "View all works"). With reduced motion it
   does not play; without JavaScript all projects are listed.
 - **Process section:** one picture tells the story in five steps: loose notes
