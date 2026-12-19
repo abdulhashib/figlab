@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#F8F9F3">
   <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19-3">
-  <script src="assets/js/main.js?v=2026-12-19-3" defer></script>
-  <script src="assets/js/animations.js?v=2026-12-19-3" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19-4">
+  <script src="assets/js/main.js?v=2026-12-19-4" defer></script>
+  <script src="assets/js/animations.js?v=2026-12-19-4" defer></script>
   <!-- Who Figlab is, for search engines. Keep it the same as the visible page. -->
   <script type="application/ld+json">
   {
@@ -460,6 +460,86 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ Selected work (Figma "09 Selected work" 1182:1140) ============
+         To add a project: copy one <li class="work-slide">, change its images, name and line of text.
+         main.js makes the small pictures and the dots from these items. Without JavaScript all
+         projects are listed. -->
+    <section class="section--screen work" id="work" aria-labelledby="work-title" data-work>
+      <div class="work__inner container">
+        <div class="work__copy">
+          <div class="work__intro">
+            <h2 class="work__title text-display" id="work-title">Selected Work</h2>
+            <p class="text-body-lg">We build powerful web applications and AI-driven solutions that help ambitious businesses move faster.</p>
+          </div>
+          <div class="work__thumbs" role="group" aria-label="Choose a project" hidden></div>
+          <div class="work__actions">
+            <!-- Change to "View all works" (Figma) once the Portfolio page exists -->
+            <a class="button button--primary" href="#contact">
+              <span class="button__label">Start a project</span>
+              <span class="button__icon" aria-hidden="true"></span>
+            </a>
+            <button class="play-toggle work__toggle" type="button" aria-label="Pause project slideshow" hidden>
+              <svg class="play-toggle__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              <svg class="play-toggle__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+            </button>
+          </div>
+        </div>
+        <ol class="work__slides" aria-label="Projects">
+          <li class="work-slide">
+            <picture class="work-slide__photo">
+              <source type="image/avif" srcset="assets/images/work-ifa-consultancy-320.avif 320w, assets/images/work-ifa-consultancy-640.avif 640w, assets/images/work-ifa-consultancy-1024.avif 1024w, assets/images/work-ifa-consultancy-1320.avif 1320w" sizes="(min-width: 1280px) 69vw, 100vw">
+              <img src="assets/images/work-ifa-consultancy-1024.webp" srcset="assets/images/work-ifa-consultancy-320.webp 320w, assets/images/work-ifa-consultancy-640.webp 640w, assets/images/work-ifa-consultancy-1024.webp 1024w, assets/images/work-ifa-consultancy-1320.webp 1320w" sizes="(min-width: 1280px) 69vw, 100vw" width="1320" height="800" alt="IFA Consultancy website on a laptop: “Your Trusted Partner In Islamic Finance Training”" loading="lazy" decoding="async">
+            </picture>
+            <div class="work-slide__caption">
+              <h3 class="work-slide__name text-label">IFA Consultancy</h3>
+              <p class="work-slide__about text-label">Website for Islamic finance training and Shariah consultancy.</p>
+            </div>
+          </li>
+          <li class="work-slide">
+            <picture class="work-slide__photo">
+              <source type="image/avif" srcset="assets/images/work-aslaf-academy-320.avif 320w, assets/images/work-aslaf-academy-640.avif 640w, assets/images/work-aslaf-academy-1024.avif 1024w, assets/images/work-aslaf-academy-1254.avif 1254w" sizes="(min-width: 1280px) 69vw, 100vw">
+              <img src="assets/images/work-aslaf-academy-1024.webp" srcset="assets/images/work-aslaf-academy-320.webp 320w, assets/images/work-aslaf-academy-640.webp 640w, assets/images/work-aslaf-academy-1024.webp 1024w, assets/images/work-aslaf-academy-1254.webp 1254w" sizes="(min-width: 1280px) 69vw, 100vw" width="1254" height="760" alt="Aslaf Academy course website in Bangla on a laptop" loading="lazy" decoding="async">
+            </picture>
+            <div class="work-slide__caption">
+              <h3 class="work-slide__name text-label">Aslaf Academy</h3>
+              <p class="work-slide__about text-label">A full learning management system, including the marketing site.</p>
+            </div>
+          </li>
+          <li class="work-slide">
+            <picture class="work-slide__photo">
+              <source type="image/avif" srcset="assets/images/work-audacity-ventures-320.avif 320w, assets/images/work-audacity-ventures-640.avif 640w, assets/images/work-audacity-ventures-1024.avif 1024w, assets/images/work-audacity-ventures-2048.avif 2048w" sizes="(min-width: 1280px) 69vw, 100vw">
+              <img src="assets/images/work-audacity-ventures-1024.webp" srcset="assets/images/work-audacity-ventures-320.webp 320w, assets/images/work-audacity-ventures-640.webp 640w, assets/images/work-audacity-ventures-1024.webp 1024w, assets/images/work-audacity-ventures-2048.webp 2048w" sizes="(min-width: 1280px) 69vw, 100vw" width="2048" height="1241" alt="Audacity Ventures website on a laptop: “Access to Top 10% Engineers”" loading="lazy" decoding="async">
+            </picture>
+            <div class="work-slide__caption">
+              <h3 class="work-slide__name text-label">Audacity Ventures</h3>
+              <p class="work-slide__about text-label">Website for a Vancouver software company.</p>
+            </div>
+          </li>
+          <li class="work-slide">
+            <picture class="work-slide__photo">
+              <source type="image/avif" srcset="assets/images/work-utsho-school-320.avif 320w, assets/images/work-utsho-school-640.avif 640w, assets/images/work-utsho-school-1024.avif 1024w, assets/images/work-utsho-school-2048.avif 2048w" sizes="(min-width: 1280px) 69vw, 100vw">
+              <img src="assets/images/work-utsho-school-1024.webp" srcset="assets/images/work-utsho-school-320.webp 320w, assets/images/work-utsho-school-640.webp 640w, assets/images/work-utsho-school-1024.webp 1024w, assets/images/work-utsho-school-2048.webp 2048w" sizes="(min-width: 1280px) 69vw, 100vw" width="2048" height="1241" alt="Utsho School course website in Bangla on a laptop" loading="lazy" decoding="async">
+            </picture>
+            <div class="work-slide__caption">
+              <h3 class="work-slide__name text-label">Utsho School</h3>
+              <p class="work-slide__about text-label">Online course platform in Bangla.</p>
+            </div>
+          </li>
+          <li class="work-slide">
+            <picture class="work-slide__photo">
+              <source type="image/avif" srcset="assets/images/work-legal-assist-320.avif 320w, assets/images/work-legal-assist-640.avif 640w, assets/images/work-legal-assist-1024.avif 1024w, assets/images/work-legal-assist-1536.avif 1536w" sizes="(min-width: 1280px) 69vw, 100vw">
+              <img src="assets/images/work-legal-assist-1024.webp" srcset="assets/images/work-legal-assist-320.webp 320w, assets/images/work-legal-assist-640.webp 640w, assets/images/work-legal-assist-1024.webp 1024w, assets/images/work-legal-assist-1536.webp 1536w" sizes="(min-width: 1280px) 69vw, 100vw" width="1536" height="931" alt="LegalAssist website on a laptop: “The Modern Solution for Legal Case Management”" loading="lazy" decoding="async">
+            </picture>
+            <div class="work-slide__caption">
+              <h3 class="work-slide__name text-label">LegalAssist</h3>
+              <p class="work-slide__about text-label">Case management software for legal practices.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="work__dots" aria-hidden="true"></div>
     </section>
 
     <!-- ============ Technology (Figma component "Section / Our Technology", 6 variants; behaviour from

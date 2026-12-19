@@ -8,6 +8,7 @@
  * 6. Founder letter
  * 7. Team portrait strip (auto-plays)
  * 8. Process steps (auto-play)
+ * 9. Selected work (auto-play)
  */
 
 /* ==========================================================================
@@ -1573,4 +1574,58 @@
   toggle.hidden = false;
   section.classList.add("is-playing");
   update();
+})();
+
+/* ==========================================================================
+   9. Selected work (auto-play)
+   Shows the next project every 5 seconds while the section is on screen. It
+   waits while the pointer is on the pictures or keyboard focus is on them.
+   Choosing a project, or the button, pauses it; the button starts it again.
+   Skipped with prefers-reduced-motion (the button stays hidden). Choosing a
+   project is in main.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var EVERY = 5000;
+  var section = document.querySelector("[data-work].is-enhanced");
+  if (!section || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var slides = section.querySelector(".work__slides");
+  var thumbs = section.querySelector(".work__thumbs");
+  var toggle = section.querySelector(".work__toggle");
+  var visible = false, hovering = false, focused = false, paused = false;
+  var timer = 0;
+
+  function update() {
+    clearTimeout(timer);
+    section.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Play project slideshow" : "Pause project slideshow");
+    if (paused || !visible || hovering || focused || document.hidden) return;
+    timer = setTimeout(function () {
+      section.dispatchEvent(new CustomEvent("figlab:work-next"));
+    }, EVERY);
+  }
+
+  new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }, { threshold: 0.4 }).observe(slides);
+
+  [slides, thumbs].forEach(function (area) {
+    area.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; update(); } });
+    area.addEventListener("pointerleave", function () { hovering = false; update(); });
+  });
+  thumbs.addEventListener("focusin", function (e) { focused = e.target.matches(":focus-visible"); update(); });
+  thumbs.addEventListener("focusout", function () { focused = false; update(); });
+  document.addEventListener("visibilitychange", update);
+
+  section.addEventListener("figlab:work-change", function (e) {
+    if (e.detail.byUser) paused = true;
+    update();
+  });
+
+  toggle.addEventListener("click", function () { paused = !paused; update(); });
+  toggle.hidden = false;
 })();

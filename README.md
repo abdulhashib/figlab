@@ -162,6 +162,17 @@ All are free to use under the SIL Open Font License.
   pressing ↑/↓ jumps to it. On tablets and phones the names sit above the
   chosen service. Without JavaScript all three are shown one after another.
   Photos are served as AVIF/WebP in four sizes, so phones download small files.
+- **Selected work section:** one project at a time, with small pictures to
+  choose from. The next project opens every 5 seconds while the section is on
+  screen; it waits while the pointer is on the pictures. Choosing a project
+  (click, arrow keys, or a sideways swipe on touch screens) or the round
+  button pauses it. **To add a project:** copy one `<li class="work-slide">`
+  in `index.html` and change the images, name and line of text; the small
+  picture and the dot appear by themselves. Export each image at 1320:800
+  shape, 320, 640, 1024 and up to 2048 wide, as AVIF and WebP, named
+  `work-<project>-<width>`. The button says "Start a project" until a
+  Portfolio page exists (Figma: "View all works"). With reduced motion it
+  does not play; without JavaScript all projects are listed.
 - **Process section:** one picture tells the story in five steps: loose notes
   (Discover) line up as a system plan (Architect), become an app window
   (Build), go live (Launch) and are looked after (Operate). It plays by
@@ -179,7 +190,7 @@ All are free to use under the SIL Open Font License.
   `main.css` (time for one full loop; default 45s). To add or remove a logo,
   edit the `<ul class="clients__list">` in `index.html` and give the image a
   height class like the others (`.client-logo--…` in `main.css`).
-- **Full-screen sections:** Process, Technology, Team and Laravel team fill the
+- **Full-screen sections:** Process, Selected work, Technology, Team and Laravel team fill the
   visible screen (class `section--screen`). On desktop the logos, portraits
   and team diagram also shrink or grow with the window height. Where the
   content needs more room (phones, very short windows) the section grows.

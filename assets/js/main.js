@@ -377,10 +377,107 @@
     show(0, false);
   }
 
+  /* Selected work: one project at a time. The small pictures and the dots are
+     made from the slides, so a new project only needs a new <li>. Click, arrow
+     keys, Home/End or a sideways swipe choose a project; animations.js plays
+     them one after another. */
+  function initWork() {
+    var section = document.querySelector("[data-work]");
+    if (!section) return;
+    var list = section.querySelector(".work__slides");
+    var thumbs = section.querySelector(".work__thumbs");
+    var dots = section.querySelector(".work__dots");
+    var slides = Array.prototype.slice.call(section.querySelectorAll(".work-slide"));
+    if (slides.length < 2) return;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var current = -1;
+
+    var buttons = slides.map(function (slide, i) {
+      var button = document.createElement("button");
+      var picture = slide.querySelector("picture").cloneNode(true);
+      picture.removeAttribute("class");
+      picture.querySelectorAll("[sizes]").forEach(function (el) { el.setAttribute("sizes", "152px"); });
+      picture.querySelector("img").alt = "";
+      button.type = "button";
+      button.className = "work-thumb";
+      button.setAttribute("aria-label", slide.querySelector(".work-slide__name").textContent);
+      button.appendChild(picture);
+      button.addEventListener("click", function () { show(i, true); });
+      thumbs.appendChild(button);
+
+      var dot = document.createElement("span");
+      dot.className = "work__dot";
+      dots.appendChild(dot);
+      return button;
+    });
+
+    function show(index, byUser) {
+      index = (index + slides.length) % slides.length;
+      if (index !== current) {
+        var last = current;
+        current = index;
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle("is-active", i === index);
+          slide.classList.toggle("is-leaving", i === last);
+          slide.inert = i !== index;
+          dots.children[i].classList.toggle("is-active", i === index);
+          if (i === index) buttons[i].setAttribute("aria-current", "true");
+          else buttons[i].removeAttribute("aria-current");
+        });
+        // From the last project on to the first still counts as forward
+        var wraps = !byUser && index === 0;
+        section.classList.toggle("is-back", index < last && !wraps);
+        section.classList.toggle("is-moving", last !== -1 && !reduceMotion.matches);
+
+        // Keep the chosen small picture in view (scrolls only the column/row)
+        var button = buttons[index];
+        thumbs.scrollTo({
+          top: button.offsetTop - (thumbs.clientHeight - button.offsetHeight) / 2,
+          left: button.offsetLeft - (thumbs.clientWidth - button.offsetWidth) / 2,
+          behavior: last === -1 || reduceMotion.matches ? "auto" : "smooth"
+        });
+      }
+      section.dispatchEvent(new CustomEvent("figlab:work-change", { detail: { byUser: byUser } }));
+    }
+
+    thumbs.addEventListener("keydown", function (event) {
+      var next = {
+        ArrowDown: current + 1, ArrowRight: current + 1,
+        ArrowUp: current - 1, ArrowLeft: current - 1,
+        Home: 0, End: slides.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      show(next, true);
+      buttons[current].focus({ preventScroll: true });
+    });
+
+    // Swipe the big picture sideways
+    var startX = null, startY = 0;
+    list.addEventListener("touchstart", function (event) {
+      startX = event.touches.length === 1 ? event.touches[0].clientX : null;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    list.addEventListener("touchend", function (event) {
+      if (startX === null) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+
+    section.addEventListener("figlab:work-next", function () { show(current + 1, false); });
+
+    thumbs.hidden = false;
+    section.classList.add("is-enhanced");
+    show(0, false);
+  }
+
   initMobileMenu();
   initAiToggle();
   initProcess();
   initServices();
+  initWork();
   initTechFilter();
   initTeam();
 })();

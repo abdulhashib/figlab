@@ -37,6 +37,7 @@ All shared styles are in `assets/css/main.css`.
 | Text style "Body large" | `.text-body-lg` |
 | Text style "Body" | `.text-body` |
 | Text style "Body small" | `.text-body-sm` |
+| Unstyled 18px medium (picture captions) | `.text-label` |
 | Text style "Caption" | `.text-caption` |
 | Secondary text color | `.text-secondary` |
 | Colors | `--color-*` tokens (named after Figma variables) |
@@ -44,7 +45,7 @@ All shared styles are in `assets/css/main.css`.
 | Side margins | `var(--gutter)` or `.container` |
 | Full-screen height | `var(--viewport-h)` (100dvh, 100vh fallback) as `min-height`, never a fixed `height`, so content can grow on short screens |
 | Section top/bottom spacing | `.section` |
-| Full-viewport section (process, technology, team, Laravel team) | `.section--screen`; size pictures inside with `--viewport-h-steady` |
+| Full-viewport section (process, selected work, technology, team, Laravel team) | `.section--screen`; size pictures inside with `--viewport-h-steady` |
 | Big title + side paragraph | `.section-head` (`.section-head--wide` for a 1000-wide title) |
 | List with tick icons | `.tick-list` |
 | Pill toggles with a count (Figma "Filter chip") | `.filter-chips` > `.filter-chip` with `aria-pressed` |
