@@ -179,6 +179,10 @@ All are free to use under the SIL Open Font License.
   `main.css` (time for one full loop; default 45s). To add or remove a logo,
   edit the `<ul class="clients__list">` in `index.html` and give the image a
   height class like the others (`.client-logo--…` in `main.css`).
+- **Full-screen sections:** Process, Technology, Team and Laravel team fill the
+  visible screen (class `section--screen`). On desktop the logos, portraits
+  and team diagram also shrink or grow with the window height. Where the
+  content needs more room (phones, very short windows) the section grows.
 - **Reduced motion:** visitors with "reduce motion" turned on see the finished
   diagram with no traffic, a still logo row they can scroll sideways, and no
   transitions.

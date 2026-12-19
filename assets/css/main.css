@@ -128,6 +128,10 @@
      show and hide; older browsers fall back to 100vh (see @supports below). */
   --viewport-h: 100vh;
 
+  /* Screen height with the mobile toolbars showing: it does not change while
+     scrolling, so use it to size pictures (they would jump otherwise). */
+  --viewport-h-steady: 100vh;
+
   /* Page margins: 80 desktop, 32 tablet, 20 mobile, 16 at 320 */
   --gutter: calc(80 * var(--px));
 
@@ -158,6 +162,7 @@
 @supports (height: 100dvh) {
   :root {
     --viewport-h: 100dvh;
+    --viewport-h-steady: 100svh;
   }
 }
 
@@ -374,6 +379,21 @@ button {
 /* Standard vertical spacing for a page section */
 .section {
   padding-block: var(--section-space);
+}
+
+/* Full-viewport section: at least as tall as the visible screen, content
+   centred. Content taller than the screen makes the section grow, so nothing
+   is cut off. */
+.section--screen {
+  display: flex;
+  min-height: var(--viewport-h);
+  padding-block: var(--space-16);
+}
+
+.section--screen > .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* Section heading row: big title left, short paragraph right, bottom-aligned
@@ -1042,19 +1062,10 @@ button {
    window (3 building, 4 live, 5 looked after). animations.js adds
    .is-playing (the active tab's line fills in --process-step-time, then the
    next step shows) and .is-running (not paused, on screen).
-   Full-viewport section: heading, stage and tabs together fill the visible
-   screen; the stage takes the height that is left. On screens too short for
-   the text the section grows, so nothing is cut off. */
+   Fills the screen (.section--screen): the stage takes the height that the
+   heading and tabs leave. */
 .process {
   --process-step-time: 6s;
-  display: flex;
-  min-height: var(--viewport-h);
-  padding-block: var(--space-16);
-}
-
-.process > .container {
-  display: flex;
-  flex-direction: column;
 }
 
 .process .section-head {
@@ -1985,15 +1996,19 @@ button {
    centred vertically in 1169 (200 above and below). Field: 7 × 5 tiles of
    144 with 12 gaps. Tile states (Figma "Tile/…"): default (light tile, dark
    green logo), lit (white, brand colour, name, shadow), dim (18%). */
+/* Fills the screen (.section--screen) instead of the frame's 200 above and
+   below. The field keeps its 1080 width unless the screen is too short for
+   its height (768 / 1080); it never gets narrower than 720. */
 .tech {
-  padding-block: calc(200 * var(--px));
+  --field-w: max(720 * var(--px), min(1080 * var(--px), (var(--viewport-h-steady) - 2 * var(--space-16)) * 1080 / 768));
   overflow-x: clip;   /* the cursor glow must not widen the page */
 }
 
-.tech__inner {
+.tech > .tech__inner {
   display: grid;
-  grid-template-columns: calc(584 * var(--px)) calc(1080 * var(--px));
+  grid-template-columns: calc(584 * var(--px)) var(--field-w);
   justify-content: space-between;
+  align-content: center;
   align-items: center;
 }
 
@@ -2183,12 +2198,14 @@ button {
    name, role, LinkedIn link and counter show below.
    Desktop: all 16 fit the width. Tablet and phones: the row scrolls
    sideways. Photos keep their size and sit centred, so opening a slice
-   uncovers the photo instead of stretching it. */
+   uncovers the photo instead of stretching it.
+   Fills the screen (.section--screen): the strip takes the height that the
+   two-line title and the details (--team-rest) leave, within limits. */
 .team {
-  --strip-h: calc(600 * var(--px));
+  --team-rest: calc(2 * var(--space-16) + 2.05 * var(--type-display) + 2 * max(32px, 48 * var(--px)) + max(72px, 96 * var(--px)));
+  --strip-h: clamp(400 * var(--px), var(--viewport-h-steady) - var(--team-rest), 880 * var(--px));
   --strip-open: calc(var(--strip-h) * 0.8);
   --strip-gap: calc(8 * var(--px));
-  padding-block: var(--section-space);
   overflow-x: clip;
 }
 
@@ -2491,6 +2508,8 @@ button {
    y 170–690 (the SVG viewBox matches). animations.js sets --x/--y/--r/--s
    on each tag and --card-y/--card-r/--card-o on the card every frame;
    without JavaScript the tags sit at their places around the card (--fx/--fy).
+   Fills the screen (.section--screen): --u also follows the height left by
+   the heading, steps and bottom row, down to a readable size.
    Tablet and phones: the card with the specialists as wrapped chips under
    it; chips that have not plugged in yet are dimmed. */
 .plugin {
@@ -2820,14 +2839,14 @@ button {
 /* ---- Tablet and phones: stacked ---- */
 @media (max-width: 1279px) {
   .plugin__inner {
-    display: flex;
-    flex-direction: column;
     gap: var(--space-10);
   }
 
   .plugin__stage {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: var(--space-8);
   }
@@ -2880,13 +2899,10 @@ button {
 /* ---- Desktop: the demo's composition ---- */
 @media (min-width: 1280px) {
   .plugin {
-    /* demo artboard 1440 wide = Figma content width 1760 */
-    --u: calc(var(--px) * 1760 / 1440);
-  }
-
-  .plugin__inner {
-    display: flex;
-    flex-direction: column;
+    /* Height of everything around the stage */
+    --plugin-rest: calc(2 * var(--space-16) + var(--type-display) + 5.8 * var(--type-body-lg) + 110 * var(--px) + 62px);
+    /* demo artboard 1440 wide = Figma content width 1760; 520 tall */
+    --u: max(0.68px, min(var(--px) * 1760 / 1440, (var(--viewport-h-steady) - var(--plugin-rest)) / 520));
   }
 
   .plugin__head {
@@ -2894,7 +2910,9 @@ button {
   }
 
   .plugin__stage {
+    width: calc(1440 * var(--u));
     height: calc(520 * var(--u));
+    margin: auto;
   }
 
   .plugin__wires {
@@ -2934,8 +2952,8 @@ button {
 
   .plugin-tag {
     /* Figma tag text is 20 at 1920 and scales with the composition
-       (layout-scaling exception, see CLAUDE.md) */
-    font-size: calc(20 * var(--px));
+       (layout-scaling exception, see CLAUDE.md): 20 × 1440 / 1760 */
+    font-size: calc(16.36 * var(--u));
     transform:
       translate(calc(var(--x, var(--fx)) * var(--u)), calc((var(--y, var(--fy)) - 170) * var(--u)))
       translate(-50%, -50%)
@@ -2948,7 +2966,7 @@ button {
   }
 
   .plugin__foot {
-    margin-top: var(--space-16);
+    margin-top: var(--space-10);
   }
 }
 
@@ -3685,7 +3703,8 @@ a.site-footer__link:focus-visible {
 
   /* Team strip: a row to swipe, edge to edge */
   .team {
-    --strip-h: 440px;
+    --team-rest: calc(2 * var(--space-10) + 2.05 * var(--type-display) + 160px);
+    --strip-h: clamp(340px, var(--viewport-h-steady) - var(--team-rest), 640px);
     --strip-closed: 64px;
     --strip-gap: 6px;
   }
@@ -3797,12 +3816,12 @@ a.site-footer__link:focus-visible {
     margin-top: 0;
   }
 
-  /* Process: the picture sits above the step's text and takes the spare
-     height */
-  .process {
+  .section--screen {
     padding-block: var(--space-10);
   }
 
+  /* Process: the picture sits above the step's text and takes the spare
+     height */
   .process .section-head {
     margin-bottom: var(--space-6);
   }
@@ -3820,13 +3839,10 @@ a.site-footer__link:focus-visible {
   }
 
   /* Technology: copy above the logo field, which keeps 7 columns */
-  .tech {
-    padding-block: var(--section-space);
-  }
-
-  .tech__inner {
+  .tech > .tech__inner {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-12);
+    justify-content: stretch;
+    row-gap: var(--space-10);
   }
 
   .tech__copy {
@@ -3940,9 +3956,10 @@ a.site-footer__link:focus-visible {
     margin-left: -1%;
   }
 
-  /* 100vw keeps the open portrait (80% of the height) inside the screen */
+  /* 108vw keeps the open portrait (80% of the height) inside the screen */
   .team {
-    --strip-h: min(380px, 100vw);
+    --team-rest: calc(2 * var(--space-10) + 2.05 * var(--type-display) + 210px);
+    --strip-h: clamp(300px, var(--viewport-h-steady) - var(--team-rest), 108vw);
     --strip-closed: 52px;
   }
 
