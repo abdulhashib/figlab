@@ -155,152 +155,121 @@
       </div>
     </section>
 
-    <!-- ============ Process (Figma "05 From idea to software — C2 shelf") ============ -->
-    <section class="section process" id="process" aria-labelledby="process-title">
+    <!-- ============ Process: the stage (replaces Figma "05 From idea to software — C2 shelf") ============ -->
+    <section class="section process" id="process" aria-labelledby="process-title" data-process data-step="1">
       <div class="container">
         <div class="section-head">
           <h2 class="section-head__title text-display" id="process-title">From Idea to software that runs.</h2>
           <p class="section-head__text text-body-lg">We build powerful web applications and AI-driven solutions that help ambitious businesses move faster.</p>
         </div>
 
-        <!-- One step open at a time. main.js adds .is-enhanced and handles opening;
-             without JavaScript every step is shown open in a list. -->
-        <div class="process-shelf" data-process-shelf data-open="1">
-          <div class="process-shelf__row">
-
-            <article class="process-step process-step--surface is-open">
-              <h3 class="process-step__heading">
-                <button class="process-step__toggle" type="button" id="step-1-toggle" aria-expanded="true" aria-controls="step-1-panel">
-                  <span class="process-step__num text-caption">1</span>
-                  <span class="process-step__name text-h2">Discover</span>
-                </button>
-              </h3>
-              <div class="process-step__body" id="step-1-panel" role="region" aria-labelledby="step-1-toggle">
-                <div class="process-step__panel">
-                  <p class="process-step__count text-caption">Step 1 of 5</p>
-                  <div class="process-step__copy">
-                    <p class="process-step__title text-display">Discover</p>
-                    <p class="process-step__desc text-body-lg">Understand the business, users and what success looks like.</p>
-                  </div>
-                  <div class="process-step__footer">
-                    <ul class="tag-list" aria-label="You receive">
-                      <li class="tag">Stakeholder interviews</li>
-                      <li class="tag">Success metrics agreed in writing</li>
-                      <li class="tag">Scope and estimate</li>
-                    </ul>
-                    <p class="process-step__duration text-caption">1–2 weeks</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="process-step process-step--lime-soft">
-              <h3 class="process-step__heading">
-                <button class="process-step__toggle" type="button" id="step-2-toggle" aria-expanded="false" aria-controls="step-2-panel">
-                  <span class="process-step__num text-caption">2</span>
-                  <span class="process-step__name text-h2">Architect</span>
-                </button>
-              </h3>
-              <div class="process-step__body" id="step-2-panel" role="region" aria-labelledby="step-2-toggle">
-                <div class="process-step__panel">
-                  <p class="process-step__count text-caption">Step 2 of 5</p>
-                  <div class="process-step__copy">
-                    <p class="process-step__title text-display">Architect</p>
-                    <p class="process-step__desc text-body-lg">Design the system, data and AI layer so it scales from day one.</p>
-                  </div>
-                  <div class="process-step__footer">
-                    <ul class="tag-list" aria-label="You receive">
-                      <li class="tag">System and data diagram</li>
-                      <li class="tag">AI and model approach</li>
-                      <li class="tag">Laravel, Go or Rust: the right fit</li>
-                      <li class="tag">Clickable prototype</li>
-                    </ul>
-                    <p class="process-step__duration text-caption">1–2 weeks</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="process-step process-step--lime">
-              <h3 class="process-step__heading">
-                <button class="process-step__toggle" type="button" id="step-3-toggle" aria-expanded="false" aria-controls="step-3-panel">
-                  <span class="process-step__num text-caption">3</span>
-                  <span class="process-step__name text-h2">Build</span>
-                </button>
-              </h3>
-              <div class="process-step__body" id="step-3-panel" role="region" aria-labelledby="step-3-toggle">
-                <div class="process-step__panel">
-                  <p class="process-step__count text-caption">Step 3 of 5</p>
-                  <div class="process-step__copy">
-                    <p class="process-step__title text-display">Build</p>
-                    <p class="process-step__desc text-body-lg">Ship working software every sprint, reviewed with you weekly.</p>
-                  </div>
-                  <div class="process-step__footer">
-                    <ul class="tag-list" aria-label="You receive">
-                      <li class="tag">Staging link from sprint one</li>
-                      <li class="tag">Weekly demo call</li>
-                      <li class="tag">Shared backlog you can see</li>
-                    </ul>
-                    <p class="process-step__duration text-caption">Sprints</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="process-step process-step--inverse">
-              <h3 class="process-step__heading">
-                <button class="process-step__toggle" type="button" id="step-4-toggle" aria-expanded="false" aria-controls="step-4-panel">
-                  <span class="process-step__num text-caption">4</span>
-                  <span class="process-step__name text-h2">Launch</span>
-                </button>
-              </h3>
-              <div class="process-step__body" id="step-4-panel" role="region" aria-labelledby="step-4-toggle">
-                <div class="process-step__panel">
-                  <p class="process-step__count text-caption">Step 4 of 5</p>
-                  <div class="process-step__copy">
-                    <p class="process-step__title text-display">Launch</p>
-                    <p class="process-step__desc text-body-lg">Go live safely, with migration, monitoring and a rollback plan.</p>
-                  </div>
-                  <div class="process-step__footer">
-                    <ul class="tag-list" aria-label="You receive">
-                      <li class="tag tag--inverse">Data migration</li>
-                      <li class="tag tag--inverse">Monitoring and alerts</li>
-                      <li class="tag tag--inverse">Tested rollback plan</li>
-                    </ul>
-                    <p class="process-step__duration text-caption">1–2 weeks</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="process-step process-step--inverse-deep">
-              <h3 class="process-step__heading">
-                <button class="process-step__toggle" type="button" id="step-5-toggle" aria-expanded="false" aria-controls="step-5-panel">
-                  <span class="process-step__num text-caption">5</span>
-                  <span class="process-step__name text-h2">Operate</span>
-                </button>
-              </h3>
-              <div class="process-step__body" id="step-5-panel" role="region" aria-labelledby="step-5-toggle">
-                <div class="process-step__panel">
-                  <p class="process-step__count text-caption">Step 5 of 5</p>
-                  <div class="process-step__copy">
-                    <p class="process-step__title text-display">Operate</p>
-                    <p class="process-step__desc text-body-lg">Keep it fast, secure and evolving as your business grows.</p>
-                  </div>
-                  <div class="process-step__footer">
-                    <ul class="tag-list" aria-label="You receive">
-                      <li class="tag tag--inverse">Uptime and security patching</li>
-                      <li class="tag tag--inverse">Monthly performance review</li>
-                      <li class="tag tag--inverse">Roadmap for what’s next</li>
-                    </ul>
-                    <p class="process-step__duration text-caption">Ongoing</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
+        <!-- "The stage": one picture changes with each step (loose notes, a system plan, an app
+             being built, the live app, the app being looked after). The five tabs below choose the
+             step (main.js); animations.js plays them one after another. data-step="1…5" drives the
+             picture in main.css. Without JavaScript all five steps are listed. -->
+        <div class="process__stage">
+          <div class="process__panels">
+            <div class="process-panel is-active" id="step-1-panel" role="tabpanel" aria-labelledby="step-1-tab">
+              <h3 class="process-panel__name text-statement">Discover</h3>
+              <p class="text-body-lg">Understand the business, users and what success looks like.</p>
+              <p class="process-panel__duration text-caption">1–2 weeks</p>
+              <ul class="process-panel__list tick-list text-body" aria-label="You receive">
+                <li>Stakeholder interviews</li>
+                <li>Success metrics agreed in writing</li>
+                <li>Scope and estimate</li>
+              </ul>
+            </div>
+            <div class="process-panel" id="step-2-panel" role="tabpanel" aria-labelledby="step-2-tab">
+              <h3 class="process-panel__name text-statement">Architect</h3>
+              <p class="text-body-lg">Design the system, data and AI layer so it scales from day one.</p>
+              <p class="process-panel__duration text-caption">1–2 weeks</p>
+              <ul class="process-panel__list tick-list text-body" aria-label="You receive">
+                <li>System and data diagram</li>
+                <li>AI and model approach</li>
+                <li>Laravel, Go or Rust: the right fit</li>
+                <li>Clickable prototype</li>
+              </ul>
+            </div>
+            <div class="process-panel" id="step-3-panel" role="tabpanel" aria-labelledby="step-3-tab">
+              <h3 class="process-panel__name text-statement">Build</h3>
+              <p class="text-body-lg">Ship working software every sprint, reviewed with you weekly.</p>
+              <p class="process-panel__duration text-caption">Sprints</p>
+              <ul class="process-panel__list tick-list text-body" aria-label="You receive">
+                <li>Staging link from sprint one</li>
+                <li>Weekly demo call</li>
+                <li>Shared backlog you can see</li>
+              </ul>
+            </div>
+            <div class="process-panel" id="step-4-panel" role="tabpanel" aria-labelledby="step-4-tab">
+              <h3 class="process-panel__name text-statement">Launch</h3>
+              <p class="text-body-lg">Go live safely, with migration, monitoring and a rollback plan.</p>
+              <p class="process-panel__duration text-caption">1–2 weeks</p>
+              <ul class="process-panel__list tick-list text-body" aria-label="You receive">
+                <li>Data migration</li>
+                <li>Monitoring and alerts</li>
+                <li>Tested rollback plan</li>
+              </ul>
+            </div>
+            <div class="process-panel" id="step-5-panel" role="tabpanel" aria-labelledby="step-5-tab">
+              <h3 class="process-panel__name text-statement">Operate</h3>
+              <p class="text-body-lg">Keep it fast, secure and evolving as your business grows.</p>
+              <p class="process-panel__duration text-caption">Ongoing</p>
+              <ul class="process-panel__list tick-list text-body" aria-label="You receive">
+                <li>Uptime and security patching</li>
+                <li>Monthly performance review</li>
+                <li>Roadmap for what’s next</li>
+              </ul>
+            </div>
           </div>
-          <div class="process-shelf__progress" aria-hidden="true"><span class="process-shelf__bar"></span></div>
+
+          <div class="process-picture" aria-hidden="true">
+            <span class="process-picture__window"></span>
+            <svg class="process-picture__wires" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><path vector-effect="non-scaling-stroke" d="M50 24V42M22 42V33H78V42M22 56V65M12 74V65H32V74M50 56V74M78 56V74"/></svg>
+            <span class="process-block text-body-sm"><span class="process-block__note">Users</span><span class="process-block__part">Data</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Goals</span><span class="process-block__part">API</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Idea</span><span class="process-block__part">App</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Scope</span><span class="process-block__part">Jobs</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Risks</span><span class="process-block__part">Files</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Data</span><span class="process-block__part">AI</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Cost</span><span class="process-block__part">Auth</span></span>
+            <span class="process-block text-body-sm"><span class="process-block__note">Dates</span><span class="process-block__part">Alerts</span></span>
+            <span class="process-picture__live text-body-sm">Live</span>
+            <svg class="process-picture__pulse" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M0 24H18L24 8L31 34L37 24H62L67 14L73 24H118L124 8L131 34L137 24H162L167 14L173 24H200"/></svg>
+          </div>
+        </div>
+
+        <div class="process__controls">
+          <div class="process__tabs" role="tablist" aria-label="Process steps">
+            <button class="process-tab" type="button" role="tab" id="step-1-tab" aria-controls="step-1-panel" aria-selected="true">
+              <span class="process-tab__track" aria-hidden="true"><span class="process-tab__fill"></span></span>
+              <span class="process-tab__name text-h4">Discover</span>
+              <span class="process-tab__duration text-caption">1–2 weeks</span>
+            </button>
+            <button class="process-tab" type="button" role="tab" id="step-2-tab" aria-controls="step-2-panel" aria-selected="false" tabindex="-1">
+              <span class="process-tab__track" aria-hidden="true"><span class="process-tab__fill"></span></span>
+              <span class="process-tab__name text-h4">Architect</span>
+              <span class="process-tab__duration text-caption">1–2 weeks</span>
+            </button>
+            <button class="process-tab" type="button" role="tab" id="step-3-tab" aria-controls="step-3-panel" aria-selected="false" tabindex="-1">
+              <span class="process-tab__track" aria-hidden="true"><span class="process-tab__fill"></span></span>
+              <span class="process-tab__name text-h4">Build</span>
+              <span class="process-tab__duration text-caption">Sprints</span>
+            </button>
+            <button class="process-tab" type="button" role="tab" id="step-4-tab" aria-controls="step-4-panel" aria-selected="false" tabindex="-1">
+              <span class="process-tab__track" aria-hidden="true"><span class="process-tab__fill"></span></span>
+              <span class="process-tab__name text-h4">Launch</span>
+              <span class="process-tab__duration text-caption">1–2 weeks</span>
+            </button>
+            <button class="process-tab" type="button" role="tab" id="step-5-tab" aria-controls="step-5-panel" aria-selected="false" tabindex="-1">
+              <span class="process-tab__track" aria-hidden="true"><span class="process-tab__fill"></span></span>
+              <span class="process-tab__name text-h4">Operate</span>
+              <span class="process-tab__duration text-caption">Ongoing</span>
+            </button>
+          </div>
+          <button class="play-toggle process__toggle" type="button" aria-label="Pause process steps" hidden>
+            <svg class="play-toggle__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <svg class="play-toggle__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+          </button>
         </div>
       </div>
     </section>

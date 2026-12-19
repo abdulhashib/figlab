@@ -72,55 +72,55 @@
     });
   }
 
-  /* Process shelf ---------------------------------------------------------
-     Five steps, one open at a time (Figma "Process shelf"). Each step has a
-     toggle button (aria-expanded) and a panel (role="region"). Closed panels
-     are made inert so their text is skipped by screen readers and Tab.
-     .is-enhanced switches the CSS from the no-JS list to the shelf, and
-     data-open on the shelf drives the progress line. */
-  function initProcessShelves() {
-    document.querySelectorAll("[data-process-shelf]").forEach(function (shelf) {
-      var steps = Array.prototype.slice.call(shelf.querySelectorAll(".process-step"));
-      if (!steps.length) return;
+  /* Process ----------------------------------------------------------------
+     Five tabs (click, ←/→, Home/End) choose the step. data-step on the
+     section moves the picture (main.css). The section sends
+     "figlab:process-change" with detail.byUser, and shows the next step when
+     animations.js sends "figlab:process-next". */
+  function initProcess() {
+    var section = document.querySelector("[data-process]");
+    if (!section) return;
+    var tabs = Array.prototype.slice.call(section.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
+    if (!tabs.length || panels.indexOf(null) !== -1) return;
+    var active = 0;
 
-      function open(index) {
-        steps.forEach(function (step, i) {
-          var isOpen = i === index;
-          var toggle = step.querySelector(".process-step__toggle");
-          var body = step.querySelector(".process-step__body");
-          step.classList.toggle("is-open", isOpen);
-          if (toggle) toggle.setAttribute("aria-expanded", String(isOpen));
-          if (body) {
-            body.inert = !isOpen;
-            if (isOpen) body.removeAttribute("aria-hidden");
-            else body.setAttribute("aria-hidden", "true");
-          }
-        });
-        shelf.setAttribute("data-open", String(index + 1));
-      }
-
-      steps.forEach(function (step, i) {
-        var toggle = step.querySelector(".process-step__toggle");
-        if (!toggle) return;
-        toggle.addEventListener("click", function () {
-          if (step.classList.contains("is-open")) return;
-          open(i);
-          // On desktop the clicked bar disappears into the open panel, so move
-          // keyboard focus there instead of losing it
-          if (DESKTOP_NAV.matches) {
-            var body = step.querySelector(".process-step__body");
-            if (body) {
-              body.setAttribute("tabindex", "-1");
-              body.focus({ preventScroll: true });
-            }
-          }
-        });
+    function select(index, byUser) {
+      active = index;
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.classList.toggle("is-done", i < index);
+        panels[i].classList.toggle("is-active", on);
+        panels[i].inert = !on;
       });
+      section.setAttribute("data-step", String(index + 1));
+      section.dispatchEvent(new CustomEvent("figlab:process-change", { detail: { byUser: byUser } }));
+    }
 
-      var initial = steps.findIndex(function (s) { return s.classList.contains("is-open"); });
-      open(initial === -1 ? 0 : initial);
-      shelf.classList.add("is-enhanced");
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i, true); });
     });
+
+    section.querySelector('[role="tablist"]').addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (active + 1) % tabs.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (active - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      select(next, true);
+      tabs[next].focus({ preventScroll: true });
+    });
+
+    section.addEventListener("figlab:process-next", function () {
+      select((active + 1) % tabs.length, false);
+    });
+
+    section.classList.add("is-enhanced");
+    select(0, false);
   }
 
   /* Services ---------------------------------------------------------------
@@ -379,7 +379,7 @@
 
   initMobileMenu();
   initAiToggle();
-  initProcessShelves();
+  initProcess();
   initServices();
   initTechFilter();
   initTeam();

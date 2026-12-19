@@ -27,7 +27,7 @@ website/                ← upload everything inside this folder
     ├── js/main.js      Navigation, mobile menu, AI switch
     ├── js/animations.js  Logo marquee, hero diagram, engagement slides,
     │                     technology field, Laravel team story, founder letter,
-    │                     team strip
+    │                     team strip, process steps
     ├── images/         Logo, icons and client logos exported from Figma
     └── fonts/          Self-hosted web fonts
 ```
@@ -162,10 +162,16 @@ All are free to use under the SIL Open Font License.
   pressing ↑/↓ jumps to it. On tablets and phones the names sit above the
   chosen service. Without JavaScript all three are shown one after another.
   Photos are served as AVIF/WebP in four sizes, so phones download small files.
-- **Process section:** five steps, one open at a time. On desktop the steps
-  sit side by side and the open one slides wide; on tablets and phones they
-  stack and the open one expands underneath. The line below fills to show
-  which step is open. Without JavaScript all five steps are shown open.
+- **Process section:** one picture tells the story in five steps: loose notes
+  (Discover) line up as a system plan (Architect), become an app window
+  (Build), go live (Launch) and are looked after (Operate). It plays by
+  itself while it is on screen and waits while the pointer is on it. Clicking
+  a step (or ←/→, Home, End) shows that step and pauses; the round button
+  plays and pauses. Change the speed with `--process-step-time` in `main.css`
+  (default 6s per step). The small words in the picture are the
+  `.process-block` spans in `index.html` (one word for step 1, one for
+  step 2); keep them to about six letters so they fit on phones. With reduced
+  motion it does not play; without JavaScript all five steps are listed.
 - **Client logos:** the row scrolls slowly in a seamless loop and pauses while
   the pointer is over it. Change the speed with `--clients-speed` in
   `main.css` (time for one full loop; default 45s). To add or remove a logo,

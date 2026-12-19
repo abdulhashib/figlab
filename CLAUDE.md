@@ -11,7 +11,7 @@ CLAUDE.md and .git) is uploaded to the hosting server as-is.
 - Rules for breakpoints, type, images and interactions: page
   **"03 — Interactions & developer handoff"** (`5:462`). Follow it.
 - Components can have variants holding content for other states (for
-  example "Process shelf" `1186:806` has Step=1…5). Always check the main
+  example "Services (full screen)" has three). Always check the main
   component and its variants, not only the instance on the page.
 - Tablet/mobile frames live on "02 — Homepage / All adaptive versions"
   (`5:459`), but some are from an older design; confirm they match the
@@ -67,6 +67,9 @@ All shared styles are in `assets/css/main.css`.
 
 ## Approved changes from Figma
 
+- Process section: "the stage" (one picture that changes over five steps)
+  replaces Figma's "Process shelf" (`1186:806`). Do not change it back to
+  match Figma.
 - Team section: the portrait strip replaces Figma's "Team index"
   (`1223:3138`). Do not change it back to match Figma.
 - Hero: "From co-founders of Klasio" and the Klasio sentence replace "One of

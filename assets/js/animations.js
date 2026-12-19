@@ -7,6 +7,7 @@
  * 5. Laravel team story (auto-plays)
  * 6. Founder letter
  * 7. Team portrait strip (auto-plays)
+ * 8. Process steps (auto-play)
  */
 
 /* ==========================================================================
@@ -1512,4 +1513,64 @@
     if (performance.now() < nextAt) return;
     section.dispatchEvent(new CustomEvent("figlab:team-next"));
   }, 250);
+})();
+
+/* ==========================================================================
+   8. Process steps (auto-play)
+   The active tab's line fills with a CSS animation (--process-step-time in
+   main.css); when it is full the next step shows. It runs only while the
+   section is on screen, and waits while the pointer is on the stage or
+   keyboard focus is on a tab. Choosing a step, or the button, pauses it; the
+   button starts it again. Skipped with prefers-reduced-motion (the button
+   stays hidden). Choosing a step is in main.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var section = document.querySelector("[data-process].is-enhanced");
+  if (!section || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var stage = section.querySelector(".process__stage");
+  var tabs = section.querySelector(".process__tabs");
+  var toggle = section.querySelector(".process__toggle");
+  var visible = false, hovering = false, focused = false, paused = false;
+
+  function update() {
+    section.classList.toggle("is-paused", paused);
+    section.classList.toggle("is-running", !paused && visible && !hovering && !focused);
+    toggle.setAttribute("aria-label", paused ? "Play process steps" : "Pause process steps");
+  }
+
+  new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }, { threshold: 0.3 }).observe(stage);
+
+  stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; update(); } });
+  stage.addEventListener("pointerleave", function () { hovering = false; update(); });
+  tabs.addEventListener("focusin", function (e) { focused = e.target.matches(":focus-visible"); update(); });
+  tabs.addEventListener("focusout", function () { focused = false; update(); });
+
+  tabs.addEventListener("animationend", function (e) {
+    if (e.target.classList.contains("process-tab__fill")) section.dispatchEvent(new CustomEvent("figlab:process-next"));
+  });
+
+  /* A step the visitor chose stays, with its line full */
+  section.addEventListener("figlab:process-change", function (e) {
+    if (!e.detail.byUser) return;
+    paused = true;
+    section.classList.remove("is-playing");
+    update();
+  });
+
+  toggle.addEventListener("click", function () {
+    paused = !paused;
+    if (!paused) section.classList.add("is-playing");
+    update();
+  });
+
+  toggle.hidden = false;
+  section.classList.add("is-playing");
+  update();
 })();
