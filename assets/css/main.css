@@ -1041,13 +1041,29 @@ button {
    the same eight blocks from loose notes (1) to a system plan (2) to an app
    window (3 building, 4 live, 5 looked after). animations.js adds
    .is-playing (the active tab's line fills in --process-step-time, then the
-   next step shows) and .is-running (not paused, on screen). */
+   next step shows) and .is-running (not paused, on screen).
+   Full-viewport section: heading, stage and tabs together fill the visible
+   screen; the stage takes the height that is left. On screens too short for
+   the text the section grows, so nothing is cut off. */
 .process {
   --process-step-time: 6s;
+  display: flex;
+  min-height: var(--viewport-h);
+  padding-block: var(--space-16);
+}
+
+.process > .container {
+  display: flex;
+  flex-direction: column;
+}
+
+.process .section-head {
+  margin-bottom: var(--space-12);
 }
 
 .process__stage {
   display: grid;
+  flex: 1 0 auto;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   gap: var(--space-16);
   padding: var(--space-12);
@@ -1100,11 +1116,15 @@ button {
 /* The picture */
 .process-picture {
   position: relative;
-  align-self: center;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  min-height: calc(400 * var(--px));
   border-radius: var(--radius-sm);
   background: var(--color-bg-inverse-deep);
+}
+
+.process:not(.is-enhanced) .process-picture {
+  align-self: start;
+  aspect-ratio: 16 / 10;
 }
 
 .process-block,
@@ -3777,17 +3797,26 @@ a.site-footer__link:focus-visible {
     margin-top: 0;
   }
 
-  /* Process: the picture sits above the step's text */
+  /* Process: the picture sits above the step's text and takes the spare
+     height */
+  .process {
+    padding-block: var(--space-10);
+  }
+
+  .process .section-head {
+    margin-bottom: var(--space-6);
+  }
+
   .process__stage {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(240px, 1fr) auto;
     gap: var(--space-8);
     padding: var(--space-6);
   }
 
   .process-picture {
-    align-self: auto;
     order: -1;
-    width: 100%;
+    min-height: 0;
   }
 
   /* Technology: copy above the logo field, which keeps 7 columns */
@@ -3868,6 +3897,7 @@ a.site-footer__link:focus-visible {
   /* Process: five names have to fit in one row at 320, so they use the caption
      size (and so do the words in the picture); the duration moves from the tab into the step's text */
   .process__stage {
+    grid-template-rows: minmax(190px, 1fr) auto;
     padding: var(--space-3) var(--space-3) var(--space-6);
   }
 

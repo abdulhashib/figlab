@@ -172,6 +172,8 @@ All are free to use under the SIL Open Font License.
   `.process-block` spans in `index.html` (one word for step 1, one for
   step 2); keep them to about six letters so they fit on phones. With reduced
   motion it does not play; without JavaScript all five steps are listed.
+  The section fills the whole screen height; on screens too short for its
+  content (most phones) it grows instead.
 - **Client logos:** the row scrolls slowly in a seamless loop and pauses while
   the pointer is over it. Change the speed with `--clients-speed` in
   `main.css` (time for one full loop; default 45s). To add or remove a logo,
