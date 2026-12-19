@@ -200,11 +200,12 @@ these, so font sizes and breakpoints are never redefined per section.
 
 ## Still to do
 
-- **Link targets:** the navigation and buttons point to `#services`,
-  `#technologies`, `#portfolio`, `#about`, `#process`, `#blog` and `#contact`.
-  Only `#process`, `#services`, `#technologies`, `#team`, `#how-we-work`, `#founder` and `#contact` (the footer) exist so far; the others do not go anywhere until those
-  sections are added (or until you replace the links with real page URLs).
-- **Services / Technologies / Portfolio** show a "+" in the design, which
+- **Hidden links:** Portfolio, About and Blog are commented out in the menu
+  and footer of `index.html` (search for "Page not built yet") because those
+  pages don't exist. Once a page is ready, uncomment its links and set the
+  `href`. The hero button "See our services" was "View our work" in Figma:
+  change it back when the Portfolio page exists.
+- **Services / Technologies** show a "+" in the design, which
   suggests drop-down menus. Their contents are not in the design yet, so they
   are plain links for now.
 - **Logo strip motion is an interpretation.** Figma shows a still row that
